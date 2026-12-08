@@ -102,3 +102,9 @@ Seguir el handoff de regreso: dejar la Mac nueva lista, transcribir el audio de 
 
 - **Cloudflare (`S-6`) hecho** desde el Chrome de Juan: la regla gratis pasó de "Leaked credential check" a `AI endpoint rate limit` (`POST /api/pid-analyze`, IP, 3 cada 10 s, Block 10 s). Probado con un origen ajeno (sin costo): la 4.ª petición recibe `error code: 1015`. La 5.ª y la 6.ª pasaron igual: el conteo es aproximado por centro de datos.
 - **Aplicación a Vercel:** no estaba documentada en ningún lado. Agregada una fila con `TODO(juan)` en `yc/aplicaciones/README.md`. Si se enlazó `juanevillam/tridi`, ahora da 404: cambiar el enlace al espejo `Torpass/tridi`, no reabrir el repo privado.
+
+## Prompt: aplicación a Vercel enlaza `juanevillam/tridi`
+
+- Juan volvió a poner `juanevillam/tridi` en público: la aplicación a Vercel enlazó este repo y los evaluadores tienen que verlo hasta que respondan. Verificado: sin sesión, `yc/yc-w27-reference.md` y el audio de ZAKA dan 200.
+- Plan de Juan: cuando respondan Vercel y YC, volver a privado y borrar el espejo `Torpass/tridi`. Juan pasará la info de YC al día y le pedirá a Pastor la aplicación completa de Vercel para guardarla en `yc/aplicaciones/`.
+- Pendiente de decisión: sacar `yc/` y `docs/reuniones/` del repo público mientras tanto (`S-4`).
