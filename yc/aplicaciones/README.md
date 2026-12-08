@@ -10,3 +10,4 @@ Sirve para que cada aplicación nueva parta de la anterior y responda "qué camb
 | Batch | Enviada | Resultado |
 | --- | --- | --- |
 | Winter 2027 (W27) | — | — |
+| Vercel (programa de startups) | TODO(juan): nombre exacto del programa, fecha, quién la envió, respuestas y **qué repo se enlazó**. Si fue `juanevillam/tridi`, desde el 8 dic es privado y los evaluadores ven 404: cambiar el enlace a `github.com/Torpass/tridi` (espejo público, sincronizado solo) | — |

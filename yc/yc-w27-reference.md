@@ -45,6 +45,64 @@ We submitted an **equal 25% split** among the four co-founders, vesting over **5
 
 ---
 
+## 2b. Founder Profiles — Builds, Awards & Programs (Submitted Verbatim)
+
+> Copied from the live application on **2026-12-08** (apply.ycombinator.com, Juan's session). Contact details, phone numbers and dates of birth are on the form but deliberately **not** stored here. Every other answer in §2–§7 was checked against the live form that day and matches word for word.
+
+### Pastor Jiménez (CEO)
+- **Things built before:**
+  > - Tripealo (https://tripealo.app): the first marketplace for local tourism experiences in Venezuela. I built the web platform and the mobile app with bookings, quotes, coupons and installment payments. In 6 months since the March 2026 launch it reached 4,300+ visitors, 300+ users and 10+ partner agencies, fully bootstrapped.
+  > - Tridi (Platanus Hack 26, Caracas, 36h): it takes any video, tracks the motion and drops it into a physics sim, where a robot learns to move on its own across terrains. It exports the trained model in hardware-ready formats (ONNX). Demo: https://tridi-alpha.vercel.app/
+  > - AI business intelligence for Tripealo (Platanus Build Night, May 2026): Agents batch-analyze the prices and offers that Venezuelan travel agencies post on Instagram, to spot trends and decide what to sell and when. Monorepo with Express, BullMQ/Redis, Supabase and Next.js. https://github.com/Torpass/platanus-fina_building_night
+  > - Payroll & HR at Binaural: I lead the Payroll & HR vertical and maintain 10+ modules that run payroll for 30+ companies with 10 to 400 employees each. I turned Venezuelan labor law (salaries, severance, interest on benefits, settlements, legal reports) into code that pays real people every period, and hooked it to biometric clocks so hours punched become hours paid.
+  > - More at https://github.com/Torpass
+- **Competitions/awards:**
+  > - Winner, Hackathon Barquisimeto 2024: built the backend and deployment of a medicine donation distribution system for a local community.
+  > - Selected among 1,500+ applicants for the AlegrIA IA Labs Hackathon 2025, sponsored by Yummy, Cashea and Slash. Tripealo was born there.
+  > - Selected among 100+ applicants for Platanus Hack 26 Caracas (Oct 2026), sponsored by Supabase, Anthropic, Yummy and ElevenLabs.
+  > - Selected among 100+ applicants for Platanus Build Night (Caracas, May 26, 2026), one of only 25 hackers, sponsored by Platanus and Fina.
+- **Programs:** Platanus Hack 26 Caracas (Oct 2026); Platanus Build Night, Caracas (May 2026); AlegrIA IA Labs Hackathon 2025, a 3-day program with talks and mentorship from the founders of Cashea, Yummy and Slash.
+- **Work experience on the form:** Tripealo (CoFounder, Oct 2025–present); Binaural C.A (Odoo Developer / Product Engineer, Feb 2025–present); Alfa Asesores (Oracle Apex Developer, Sep 2024–Feb 2025).
+
+### Juan Villa (CTO)
+- **Things built before:**
+  > - Crol ERP Móvil (React Native, iOS and Android): built from scratch, design included; used by businesses across Mexico. https://apps.apple.com/mx/app/crol-erp-movil/id6743251171
+  > - Conto Pay: led the group's point-of-sale product from design to release (web app, mobile app and landing page). Its mobile app became the base of Crol ERP Móvil. Added card payments through a Bluetooth card reader.
+  > - Salvalo: co-founded. Local shops sell discounted surprise packs during their slow hours; piloting in Barquisimeto, live on iOS and Android. https://salvalo.app
+  > - Sound Shaper: my own iOS and Android music player for your MP3s, with live speed, a 5-band equalizer, effects, loopable clips, a Home Screen widget and Dynamic Island controls. https://juanevillam.com/sound-shaper
+  > - Space Explorer: a 3D space shooter that fits in 50 KB, built for Platanus Hack's arcade challenge. https://hack.platan.us/26/arcade/space-explorer
+  > - juanevillam.com: my personal site, narrated in my own voice with each word lighting up as I say it, in English, Spanish and Chinese. https://github.com/juanevillam/website
+  > - Maktub Art Fund: landing page for an art investment fund, built with Astro. https://maktubartfund.com
+- **Competitions/awards:**
+  > - Selected for Platanus Hack 26: Caracas (Oct 2026), one of 100+ hackers chosen from hundreds of applicants. Built Tridi there with my team in 36 hours.
+  > - Selected for AlegrIA, Venezuela's first vibe-coding hackathon (Oct 2025), one of about 100 people chosen from about 1,000 applicants.
+- **Programs:** Platanus Hack 26: Caracas (Oct 2026); AlegrIA hackathon at Yummy HQ, Caracas (Oct 2025); El Panal, a founder community in Barquisimeto, where I pitched Salvalo (Oct 2026); Startup Venezuela Summit, Caracas Campus (Oct 2026).
+- **Work experience on the form:** Grostify (Co-Founder, Jun 2024–present; the description is about Salvalo); Crol (Lead Frontend Developer, Feb 2022–present).
+
+### César Martínez (title on the form: CTO)
+- **Things built before:**
+  > Tridi (Platanus Hack 26, Caracas ft. Yummy): turns video into 3D human skeletons, even in crowds, and trains an open-source model that controls a simulated robot in a physics engine. https://tridi-alpha.vercel.app · Doctor Pantalla internal system + drpantalla.com · Logistics/finance SaaS with AI document extraction ·
+- **Competitions/awards:**
+  > Platanus Hack 26 Caracas (ft. Yummy): built Tridi with a 4-person team. Platanus Hack 26 Arcade Challenge: submitted "Kung Fu, No Hay Luz".
+  > Hackathon AlegrIA 2025: selected among 1,000+ applications to build Tripealo, an idea to improve tourism infrastructure in Venezuela.
+  > Barquisimeto City Advisory Center Hackathon 2024: designed a solution to organize medicine donations for the Santa Luzardo community.
+- **Programs:** Platanus Hack 26 (Caracas, ft. Yummy). Hackathon AlegrIA 2025 (selected among 1,000+ applications with Tripealo).
+
+### José Alejandro Hernández Torres (COO)
+- **Things built before:**
+  > Co-founded Tripealo (tripealo.app) to build the technological monopoly in Venezuelan tourism by solving the Cold Start Problem via a two-sided marketplace. I engineered the transactional architecture and network economics, proving real traction with scalable unit economics.
+- **Competitions/awards:**
+  > I won a hackathon in my city organized by my university.
+  > I was in top 10 on Algeria Hackathon organized by Yummy, Cashea & Slash.
+  > I was top 7 in platanus hackathon 2026 organized by Platanus, Yummy & Anthropic
+- **Programs:** Alegria Hackathon · Platanus Hackathon · Startup Venezuela Summit. Caracas - Venezuela · El panal. Barquisimeto - Venezuela
+- **Work experience on the form:** Tripealo (CFO, Oct 2025–present); Midi (Business Logic Specialist, Oct 2024–present).
+
+### Notas para la entrevista (no enviadas)
+- El formulario dice **Company URL / producto: `https://tridi-alpha.vercel.app`** (no `trytridi.com`) y "Frontend … deployed on Vercel": el espejo de Vercel tiene que seguir vivo y al día hasta la decisión.
+- "If login credentials are required…" quedó sin responder (no hace falta login). Los videos (fundadores y demo) no se ven como texto en la página; no se verificaron.
+- La pregunta "How far along" dice *live and open source*: el código abierto que ven es el repo enlazado; si se cierra antes de la decisión, esa afirmación deja de ser cierta.
+
 ## 3. Founders Section (Submitted Verbatim)
 
 ### How long have the founders known one another and how did you meet? Have any of the founders not met in person?

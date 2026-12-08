@@ -72,4 +72,13 @@
 
 ## 3. Decisiones pendientes
 
-- **Licencia de LibreDWG:** es **GPL-3.0**. Compilarla a WASM y servirla en `trytridi.com` probablemente obliga a publicar bajo GPL el código que se enlaza con ella. Alternativas: convertir en el servidor (`data/server.py` o un Worker que llame a un binario aparte, sin enlazarlo al cliente), pedir `.dxf`/`.pdf` a ZAKA (AutoCAD lo exporta en un clic), o una librería comercial (ODA Drawings SDK). **Decide Juan** antes de `J-8`.
+- **Leer `.dwg` directo (`J-8`). Decidido por Juan (8 dic): sí, convirtiendo en el servidor (opción B).** El usuario sube el `.dwg` y no nota nada distinto: el servidor lo pasa a `.dxf` con `dwg2dxf` (LibreDWG) y el navegador sigue con el parser de siempre.
+
+  | Opción | Legal | Costo | Técnico | Veredicto |
+  | --- | --- | --- | --- | --- |
+  | **A. LibreDWG en WASM dentro de trytridi.com** | GPL-3.0: al servirla al navegador la *distribuimos*, y el código que se enlaza con ella tendría que publicarse bajo GPL (y ofrecer su fuente). Riesgo real para un producto cerrado. | US$0 | Un WASM de varios MB en el navegador; el plano nunca sale del equipo. | ❌ por la licencia |
+  | **B. `dwg2dxf` en el servidor, como programa aparte** | GPL-3.0 (no AGPL): usarla en nuestro servidor no es distribuirla, y llamarla como proceso separado no contagia nuestro código. Solo hay que no modificarla o, si se modifica, no redistribuirla. | US$0 | Endpoint `POST /convert/dwg` en `data/server.py` (tu Mac hoy, nube en 2027). Probado: Horno y Intercambiadores convierten bien (121 y 16 tags). | ✅ **recomendada** |
+  | **C. SDK comercial (ODA Drawings SDK / Autodesk RealDWG)** | Licencia limpia para el cliente. | Miles de US$ al año (membresía ODA o licencia RealDWG) | La mejor fidelidad con versiones nuevas de AutoCAD. | ⏳ cuando haya clientes que lo paguen |
+  | **D. Pedir `.dxf` o `.pdf`** | Sin riesgo | US$0 | AutoCAD exporta en un clic. | ✅ ya funciona hoy, como respaldo |
+
+  **Implicaciones de B:** el plano sale del navegador hacia nuestro servidor (hoy el `.dxf` se procesa 100 % local): hay que decirlo en pantalla y borrar el archivo al convertir. Depende de que el servidor esté encendido (servicio `data/service.sh` en la Mac de Juan); si no responde, la pantalla pide `.dxf`/`.pdf`. LibreDWG lee bien R2000–R2018; con versiones más nuevas puede perder entidades, por eso el parser sigue verificando cada tag contra el archivo.

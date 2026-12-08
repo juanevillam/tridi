@@ -173,6 +173,21 @@ La física (MuJoCo WASM), las políticas ONNX preentrenadas, `/milestones` y `/s
 
 ---
 
+### 7.1 Servicio permanente en la Mac de Juan (`data/service.sh`, 8 dic 2026)
+
+- `data/service.sh install` crea el agente `launchd` `com.tridi.video-server` (`~/Library/LaunchAgents/`): corre `data/serve.sh` dentro de `caffeinate -is`, arranca al iniciar sesión, se reinicia si se cae (cada 30 s como mucho) y escribe en `~/Library/Logs/tridi-video-server.log`. `status`, `restart`, `logs` y `uninstall` hacen lo que dicen.
+- El túnel rápido usa `--protocol http2` (TCP 443): en redes que bloquean el UDP de QUIC no conectaba y Cloudflare respondía 530.
+- Límite: con la tapa cerrada y sin monitor externo la Mac duerme igual. Migrar a una máquina en la nube se evalúa a inicios de 2027.
+
+### 7.2 Espejo público `Torpass/tridi` (`.github/workflows/mirror.yml`)
+
+- En cada push a `main`, copia el árbol al espejo **sin** `yc/`, `docs/reuniones/` ni `.github/workflows/`, y conserva los archivos propios del espejo (entrega de Platanus Hack). Vercel (`tridi-alpha.vercel.app`) se despliega desde ese espejo.
+- Autenticación: deploy key SSH con escritura en `Torpass/tridi` (la agrega su admin, Pastor); la privada vive en el secreto `MIRROR_DEPLOY_KEY` de `juanevillam/tridi`. Sin ese secreto el job se salta.
+
+### 7.3 Dependencias
+
+- Dependabot: alertas activas; PRs automáticos de seguridad apagados en todos los repos de Juan. Las actualizaciones se revisan y aplican a mano.
+
 ## 8. Comandos de Verificación Rápida de Producción
 
 ```bash
@@ -222,7 +237,15 @@ dig @1.1.1.1 +short DS trytridi.com
 | Origen permitido en `functions/api/pid-analyze.js` (`trytridi.com`, previews `*.tridi-18p.pages.dev`, el espejo `tridi-alpha.vercel.app` —que no tiene API propia y llama a la de producción— y `localhost`) | Que otra web use nuestra cuota desde el navegador de sus visitantes (403 `origin_not_allowed`) | ✅ en código |
 | Topes de payload (80 tags, 1.200 caracteres de notas, 6 MiB de imagen, `max_tokens`) | Llamadas caras | ✅ en código |
 | Caché por hash en el navegador | Pagar dos veces lo mismo | ✅ en código |
-| Regla de *rate limiting* de Cloudflare para `POST /api/pid-analyze` por IP | Scripts que falsifican el `Origin` y repiten | pendiente: el plan Free permite 1 regla y la ocupa "Leaked credential check"; reemplazarla requiere el OK de Juan |
+| Regla de *rate limiting* de Cloudflare para `POST /api/pid-analyze` por IP | Scripts que falsifican el `Origin` y repiten | ✅ activa desde el 8 dic (`AI endpoint rate limit`; la 4.ª petición en 10 s recibe `1015`) |
 | *Credit limit* de la llave en OpenRouter (Pastor) | Todo lo demás: es el único tope duro de dinero | pendiente (Pastor) |
 
 **Estado en producción (8 dic 2026, tras el ship `8ab2c58`):** origen permitido activo (otro origen o sin origen → 403). La IA no funcionaba desde antes porque **OpenRouter retiró `google/gemini-2.5-flash`** (respuesta 404 "no provider serves this model anymore"), no por la llave. Se cambió a `anthropic/claude-haiku-5.5` con respaldo en `models[]`. Cloudflare tapa los 502 de la función con su propia página; por eso los fallos de OpenRouter ahora salen como 503 JSON con `upstreamStatus` y quedan en *Workers & Pages → tridi → deployment → Functions → Real-time logs*.
+
+**Regla de rate limiting (plan Free, 1 regla; Pro cuesta ~US$20–25/mes por dominio y solo da 2):** *trytridi.com → Security → Security rules → Rate limiting rules →* editar "Leaked credential check" (protege formularios de login; trytridi.com no tiene) y dejarla así:
+
+- **Nombre:** `AI endpoint rate limit`.
+- **Si la petición coincide:** *Custom expression* `(http.request.uri.path eq "/api/pid-analyze" and http.request.method eq "POST")`.
+- **Con las mismas características:** IP (fija en Free).
+- **Cuando la tasa supera:** 3 peticiones por 10 segundos. Una persona sube un plano a la vez; un script en bucle queda en ≤ 18 llamadas por minuto por IP.
+- **Acción:** *Block* durante 10 segundos (lo máximo en Free).

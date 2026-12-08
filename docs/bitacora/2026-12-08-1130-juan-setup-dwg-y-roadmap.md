@@ -81,3 +81,37 @@ Seguir el handoff de regreso: dejar la Mac nueva lista, transcribir el audio de 
 - **Horno real en el Assembler (contra producción):** 200, 10.715 tokens, **US$0,0016**, 3 s. La narrativa ya es de horno (permisivos, purga, encendido del quemador, temperatura, paro con blowdown). La matriz causa-efecto pone `FV-1806G` como tag en todas las filas: anotado en `P-4`.
 - **Caché:** la segunda subida volvió a cobrar (US$0,0012) porque la pantalla reenviaba el objetivo que la IA infirió. Arreglado: solo se envía lo que escribe el usuario. Verificado: 2 subidas, 0 llamadas, "from cache, no charge · $0.0000". También se arregló que la etiqueta salía como HTML escapado.
 - Gasto total de pruebas hoy: ~US$0,0035.
+
+## Prompt: mensaje para Pastor, espejo automático, Cloudflare, Dependabot, servidor, DWG
+
+- **Hallazgo grave:** `juanevillam/tridi` es **público** desde su creación (27 oct). Sin sesión se lee `yc/` y el audio de la reunión con ZAKA (`docs/reuniones/`, 42 MB). La aplicación a YC no enlaza este repo, así que cerrarlo no rompe nada. Historial revisado: sin secretos. Pendiente del OK de Juan (`S-4`).
+- **Dependabot (`S-7`):** como en `portfolio`: alertas activas, PRs automáticos de seguridad apagados en `tridi` y `platanus-ideas` (los únicos que los tenían). PR #52 cerrado.
+- **Espejo (`S-5`):** `.github/workflows/mirror.yml` sincroniza `main` → `Torpass/tridi` sin `yc/`, `docs/reuniones/` ni workflows, conservando los archivos de Platanus Hack. Prueba en seco: 274 archivos, sin rutas privadas. No pude crear la deploy key: el modo automático bloquea crear credenciales sin el OK explícito de Juan. Juan no es admin del espejo: Pastor tiene que agregar la llave pública.
+- **Servidor de video (`S-3a`):** `data/service.sh` instala un agente `launchd` (arranca al iniciar sesión, se reinicia, `caffeinate`). Instalado y corriendo. El túnel no conectaba (530) porque esta red bloquea QUIC: forzado `--protocol http2`. `health: ok` desde internet y gist actualizado. Instalado `cloudflared` 2026.12.0 con brew.
+- **Cloudflare (`S-6`):** Pro se cobra por dominio y solo sube de 1 a 2 reglas; no vale la pena para esto. Recomendado reemplazar la regla gratis "Leaked credential check" (sin login en trytridi.com). Pide el OK de Juan porque apaga una protección.
+- **DWG (`J-8`):** recomendado convertir en el servidor con `dwg2dxf` como programa aparte (sin riesgo GPL, US$0). Tabla en `industrial-calidad-y-escala.md` §3.
+
+## Prompt: repo privado, llave del espejo, Cloudflare, DWG
+
+- Juan pasó `juanevillam/tridi` a privado: verificado (`yc/README.md` sin sesión → 404). La aplicación a YC solo enlaza perfiles de GitHub; `yc/legal-y-equity.md` siempre lo planeó privado. Lo público es el espejo `Torpass/tridi`. `S-4` cerrada.
+- **Cloudflare:** decidido usar la regla gratis (no Pro). No pude aplicarla: la extensión de Chrome dejó de conectar. Pasos exactos en `infra-and-security.md` §9 (`S-6`).
+- **DWG:** decidido convertir en el servidor (`J-8`), registrado en ROADMAP e `industrial-calidad-y-escala.md`. La implementación queda para la sesión del roadmap.
+- Sigue sin ship: el modo automático bloqueó `scripts/ship.sh` sin un OK explícito en el mensaje.
+
+## Prompt: aplicación a Vercel, regla de Cloudflare desde Chrome, llave del espejo
+
+- **Cloudflare (`S-6`) hecho** desde el Chrome de Juan: la regla gratis pasó de "Leaked credential check" a `AI endpoint rate limit` (`POST /api/pid-analyze`, IP, 3 cada 10 s, Block 10 s). Probado con un origen ajeno (sin costo): la 4.ª petición recibe `error code: 1015`. La 5.ª y la 6.ª pasaron igual: el conteo es aproximado por centro de datos.
+- **Aplicación a Vercel:** no estaba documentada en ningún lado. Agregada una fila con `TODO(juan)` en `yc/aplicaciones/README.md`. Si se enlazó `juanevillam/tridi`, ahora da 404: cambiar el enlace al espejo `Torpass/tridi`, no reabrir el repo privado.
+
+## Prompt: aplicación a Vercel enlaza `juanevillam/tridi`
+
+- Juan volvió a poner `juanevillam/tridi` en público: la aplicación a Vercel enlazó este repo y los evaluadores tienen que verlo hasta que respondan. Verificado: sin sesión, `yc/yc-w27-reference.md` y el audio de ZAKA dan 200.
+- Plan de Juan: cuando respondan Vercel y YC, volver a privado y borrar el espejo `Torpass/tridi`. Juan pasará la info de YC al día y le pedirá a Pastor la aplicación completa de Vercel para guardarla en `yc/aplicaciones/`.
+- Pendiente de decisión: sacar `yc/` y `docs/reuniones/` del repo público mientras tanto (`S-4`).
+
+## Prompt: aplicación de YC desde el navegador; el repo sigue público por ahora
+
+- Juan decide dejar `juanevillam/tridi` público hasta que respondan YC y Vercel; después se decide entre un repo público para aplicaciones y uno privado.
+- Leída la aplicación W27 en `apply.ycombinator.com` (Chrome de Juan). Las 23 respuestas de las secciones Founders, Company, Progress, Idea, Equity y Curious coinciden palabra por palabra con `yc/yc-w27-reference.md`, igual que las de "hack" y "most impressive" de cada fundador.
+- Agregada la §2b con lo que faltaba (cosas construidas, premios, programas, experiencia), **sin** teléfonos, correos ni fechas de nacimiento, porque el repo es público.
+- Notas para la entrevista: el formulario enlaza `tridi-alpha.vercel.app` como URL y producto, y dice *live and open source*: el espejo de Vercel debe seguir al día y el código abierto hasta la decisión.
