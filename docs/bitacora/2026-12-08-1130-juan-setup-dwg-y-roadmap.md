@@ -1,0 +1,46 @@
+---
+persona: Juan
+rama: juan/mobile-viewport-and-assembler
+sesion: bf0788e0-912f-4f65-be8c-729140b6b238
+inicio: 2026-12-08 11:30
+estado: en curso
+---
+
+# Mac nueva, verificación de la rama, DWG reales de ZAKA y ROADMAP por vertical
+
+## Objetivo
+
+Seguir el handoff de regreso: dejar la Mac nueva lista, transcribir el audio de Pastor, verificar en el navegador lo de la sesión anterior ([`2026-12-08-1040-juan-regreso-movil-y-assembler.md`](2026-12-08-1040-juan-regreso-movil-y-assembler.md)), probar los 2 DWG nuevos de ZAKA, responder las 2 preguntas de Ale y reorganizar el ROADMAP por vertical.
+
+## Qué se hizo
+
+- **Mac (global, fuera del repo):** `brew install fnm uv ffmpeg whisper-cpp libredwg` (Homebrew y `gh` ya estaban); Node `22.23.3` (el de `.node-version`) y `22.23.5` (default de `fnm`) con npm `11.21.3`; `~/.npmrc` con `ignore-scripts=true` y `min-release-age=3`; `~/.zshrc` con `fnm env --use-on-cd` y la función `transcribe` (ffmpeg → wav mono 16 kHz → `whisper-cli -l es` → `.txt` junto al audio); modelo `~/.cache/whisper/ggml-large-v3-turbo.bin` (1,6 GB, Hugging Face `ggerganov/whisper.cpp`). `npm ci` en `web/`, `physics/`, `data/live/` y `uv sync` en `data/` y `training/`. Git del repo con `juanestebanvillamemdoza@gmail.com` (la identidad de los 264 commits anteriores).
+- **Audio de Pastor (3 dic):** transcrito con `transcribe`; copia en [`../reuniones/2026-12-03-audio-pastor-transcripcion-raw.txt`](../reuniones/2026-12-03-audio-pastor-transcripcion-raw.txt). Dice: canvas más grande e interactivo para P&ID grandes, validar que lo que se muestra sea correcto, y que **la generación 3D (`P-2`) la está iterando él en el viaje**.
+- **Visor (`web/src/pid-viewport.js`, commit `bd2ce8a`):** el límite de pan exigía 1/3 del dibujo en pantalla, así que un tag en el borde (WT-131, esquina superior derecha) no se podía centrar desde las tablas; ahora cualquier punto del plano llega al centro del visor. El HUD decía "120 lines" con aristas inferidas; ahora dice "conexiones inferidas" / "inferred connections".
+- **Parser (`physics/src/pid_assembler.js`, `physics/components/isa_standard.json`, `physics/scripts/check-assembler.mjs`, commit `3be67b5`):** lectura de bloques con atributos `FUNCION + LAZO` (VEPICA/PDVSA), equipos `E-101A`/`F-404-G` en TEXT, verificación por partes, nombres e I/O derivados de las letras ISA-5.1, válvulas por servicio (`SDV`, `BDV`, `MOV`, `PSV`…), tablas ISA completas y test de regresión sintético. **Es código de Pastor (`physics/`): commit aparte; avisarle.**
+- **Docs:** [`../industrial-calidad-y-escala.md`](../industrial-calidad-y-escala.md) (respuesta a Ale), [`../ROADMAP.md`](../ROADMAP.md) §4 reorganizado por vertical + compartido (nuevas `J-8`…`J-14`, `A-3`, `R-1`, `S-1`…`S-3`), Capa 2 en [`../architecture-and-sim2real.md`](../architecture-and-sim2real.md), índice en [`../README.md`](../README.md).
+
+## Qué funcionó
+
+- `npm --prefix physics run check`, `npm --prefix web run check` y `npm --prefix web run build`: verdes (antes y después de los cambios).
+- **Navegador, 390×844:** en `/`, `/rovers` e `/industrial` cada capítulo mide 844 px, todas las tarjetas terminan en y = 820 y el capítulo siguiente empieza en 844.
+- **Navegador, 1440×900, `#/assembler` con 449 tags sintéticos:** SVG 3.216×1.476, 0 solapes entre los 449 nodos, zoom con botones y Ctrl+rueda, arrastre, ajustar, y centrado desde la tabla (WT-131, P-100 y SC-131 quedan a ±1 px del centro tras el arreglo).
+- **DWG de ZAKA** (`dwg2dxf` → DXF): Horno F-404-G **0 → 121 tags** (67 I/O: 30 DI, 12 DO, 16 AI, 9 AO), Intercambiadores E-101 **0 → 16 tags**, ambos 100 % verificados contra la fuente; el Horno renderiza en el Assembler con sus coordenadas reales. HUD sin desbordes en ES/EN a 390 px.
+
+## Qué no funcionó
+
+- `curl` del modelo de Whisper cortó por HTTP/2 (`exit 92`); se reanudó con `--http1.1 -C -`.
+- `preview_start` no encontraba `npm` (la app no hereda el PATH de `fnm`). Se apuntó `.claude/launch.json` a `/opt/homebrew/bin/fnm exec --using=22.23.3 npm …` **solo en local** (`git update-index --skip-worktree`), porque el archivo está versionado y la ruta absoluta rompería a los demás.
+- La emulación de Chrome no reproduce la barra dinámica de Safari: el arreglo `100lvh`/`100dvh` sigue sin probarse en un iPhone real (`J-14`).
+
+## Decisiones
+
+- Los planos de ZAKA **no** entran al repo (son del cliente); el test usa un DXF sintético con la misma estructura.
+- No se toca la generación 3D (`P-2`): Pastor la está trabajando.
+- `J-8` (`.dwg` directo) queda frenada hasta decidir la licencia: LibreDWG es GPL-3.0.
+- Indicadores locales, elementos primarios y alarmas no suman I/O; `ZIO/ZIC` no duplican a `ZSO/ZSC`.
+
+## Sigue
+
+- Juan: aprobar y `scripts/ship.sh` de la rama; avisar a Pastor del cambio en `pid_assembler.js`; decidir la licencia para `J-8`; `J-9` (narrativa por proceso real) y `J-10` (tuberías reales) antes de mostrarle el FDS a un ingeniero independiente (`A-3`, Ale).
+- Levantar el servidor de video (`data/serve.sh`) y medir el lag de la cámara por QR (`J-13`).
