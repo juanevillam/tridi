@@ -108,3 +108,10 @@ Seguir el handoff de regreso: dejar la Mac nueva lista, transcribir el audio de 
 - Juan volvió a poner `juanevillam/tridi` en público: la aplicación a Vercel enlazó este repo y los evaluadores tienen que verlo hasta que respondan. Verificado: sin sesión, `yc/yc-w27-reference.md` y el audio de ZAKA dan 200.
 - Plan de Juan: cuando respondan Vercel y YC, volver a privado y borrar el espejo `Torpass/tridi`. Juan pasará la info de YC al día y le pedirá a Pastor la aplicación completa de Vercel para guardarla en `yc/aplicaciones/`.
 - Pendiente de decisión: sacar `yc/` y `docs/reuniones/` del repo público mientras tanto (`S-4`).
+
+## Prompt: aplicación de YC desde el navegador; el repo sigue público por ahora
+
+- Juan decide dejar `juanevillam/tridi` público hasta que respondan YC y Vercel; después se decide entre un repo público para aplicaciones y uno privado.
+- Leída la aplicación W27 en `apply.ycombinator.com` (Chrome de Juan). Las 23 respuestas de las secciones Founders, Company, Progress, Idea, Equity y Curious coinciden palabra por palabra con `yc/yc-w27-reference.md`, igual que las de "hack" y "most impressive" de cada fundador.
+- Agregada la §2b con lo que faltaba (cosas construidas, premios, programas, experiencia), **sin** teléfonos, correos ni fechas de nacimiento, porque el repo es público.
+- Notas para la entrevista: el formulario enlaza `tridi-alpha.vercel.app` como URL y producto, y dice *live and open source*: el espejo de Vercel debe seguir al día y el código abierto hasta la decisión.
