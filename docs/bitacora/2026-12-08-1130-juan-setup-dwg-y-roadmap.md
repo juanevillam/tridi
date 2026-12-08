@@ -62,3 +62,12 @@ Seguir el handoff de regreso: dejar la Mac nueva lista, transcribir el audio de 
 - Checks de physics y web + build: pasan. No verificado en navegador el HUD con caché: necesita una respuesta real de IA (localmente no hay `.env`).
 - **Rate limiting en Cloudflare:** `wrangler login` no da permisos de WAF; se hace desde el dashboard en el panel del navegador. Esperando a que Juan inicie sesión.
 - **Pastor:** mensaje de WhatsApp para poner *credit limit* a la llave en OpenRouter y avisarle del cambio en `pid_assembler.js`.
+
+## Prompt: espejo de Vercel, una llamada real con el Horno, Cloudflare, roadmap
+
+- **Vercel:** `tridi-alpha.vercel.app/api/pid-analyze` da 404 (Vercel no corre `functions/`), así que ahí la IA nunca funcionó. Ahora en `*.vercel.app` el Assembler llama a `https://trytridi.com/api/pid-analyze` y ese origen está permitido (`85a6963`).
+- **La llamada con el Horno falló:** desde la página local (fetch redirigido a producción) y desde Node, producción devuelve 502 en 1,3 s. Con una llamada mínima de 1 tag pasa lo mismo. En los *Real-time logs* de Cloudflare (Chrome de Juan): la función termina "ok" en 46 ms con status 502 → **OpenRouter rechaza la llave** al instante. No se cobró nada. El 25 nov sí funcionaba (200, US$0,0015). No se pudo ver "desde caché" en pantalla por esto.
+- Cloudflare tapa los 502 de la función con su propia página; por eso no se veía el motivo. Arreglado: los fallos de OpenRouter salen como 503 JSON con `upstreamStatus` y `console.error`. Probado offline con 401/403/429/500.
+- **Rate limiting:** el plan Free permite 1 regla y la ocupa "Leaked credential check". No la reemplacé sin el OK de Juan.
+- Hallazgo en `sanitizeAiPidSpec` (código de Pastor): con los nodos del Horno convierte `ZIC-1806G` en `TK-1806G`. Anotado como `P-4`.
+- ROADMAP: `P-3` (Pastor revisa la llave, credit limit, Activity) y `P-4`. El mensaje para Pastor queda como tarea, no se envía.

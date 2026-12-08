@@ -219,8 +219,10 @@ dig @1.1.1.1 +short DS trytridi.com
 
 | Capa | Qué frena | Estado |
 | --- | --- | --- |
-| Origen permitido en `functions/api/pid-analyze.js` (`trytridi.com`, previews `*.tridi-18p.pages.dev`, `localhost`) | Que otra web use nuestra cuota desde el navegador de sus visitantes (403 `origin_not_allowed`) | ✅ en código |
+| Origen permitido en `functions/api/pid-analyze.js` (`trytridi.com`, previews `*.tridi-18p.pages.dev`, el espejo `tridi-alpha.vercel.app` —que no tiene API propia y llama a la de producción— y `localhost`) | Que otra web use nuestra cuota desde el navegador de sus visitantes (403 `origin_not_allowed`) | ✅ en código |
 | Topes de payload (80 tags, 1.200 caracteres de notas, 6 MiB de imagen, `max_tokens`) | Llamadas caras | ✅ en código |
 | Caché por hash en el navegador | Pagar dos veces lo mismo | ✅ en código |
-| Regla de *rate limiting* de Cloudflare para `POST /api/pid-analyze` por IP | Scripts que falsifican el `Origin` y repiten | ver abajo |
+| Regla de *rate limiting* de Cloudflare para `POST /api/pid-analyze` por IP | Scripts que falsifican el `Origin` y repiten | pendiente: el plan Free permite 1 regla y la ocupa "Leaked credential check"; reemplazarla requiere el OK de Juan |
 | *Credit limit* de la llave en OpenRouter (Pastor) | Todo lo demás: es el único tope duro de dinero | pendiente (Pastor) |
+
+**Estado en producción (8 dic 2026):** el deploy vivo es del 26 nov, sin estas defensas: CORS `*`, sin límite de frecuencia. Además, OpenRouter rechaza la llave en ~46 ms (sin cobro; ver `P-3` en el ROADMAP), así que hoy nadie puede gastar la cuota, pero tampoco funciona la IA. Antes de este cambio Cloudflare tapaba el motivo: la función devolvía 502 y Cloudflare lo reemplaza por su página de error. Ahora los fallos de OpenRouter salen como 503 JSON con `upstreamStatus` y quedan en *Workers & Pages → tridi → deployment → Functions → Real-time logs*.
