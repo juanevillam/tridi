@@ -182,6 +182,40 @@ assert(aliasDag.nodes.some((n) => n.tag === 'AT-05'), 'expected pH Sensor for TA
 assert(aliasDag.nodes.some((n) => n.tag === 'LT-12'), 'expected Level sensors footnote -> LT-12');
 assert(aliasDag.sourceVerification.verified, `aliasDag verifyPidSources failed: ${JSON.stringify(aliasDag.sourceVerification)}`);
 
+// Verify block-attribute instrument bubbles (PDVSA / VEPICA FUNCION + LAZO), PDVSA equipment TEXT
+// labels, and letter-derived ISA classes (local gauges carry no PLC I/O; BLOCKS-section ATTDEFs are ignored).
+const attrDxf = [
+  '0', 'SECTION', '2', 'BLOCKS',
+  '0', 'BLOCK', '2', 'PG060', '0', 'ATTDEF', '2', 'FUNCION', '1', 'XX', '0', 'ATTDEF', '2', 'LAZO', '1', '999', '0', 'ENDBLK',
+  '0', 'ENDSEC',
+  '0', 'SECTION', '2', 'ENTITIES',
+  '0', 'INSERT', '8', 'INST', '2', 'PG060', '66', '1', '10', '10.0', '20', '5.0',
+  '0', 'ATTRIB', '2', 'FUNCION', '1', 'TI', '0', 'ATTRIB', '2', 'LAZO', '1', '1807G', '0', 'SEQEND',
+  '0', 'INSERT', '8', 'INST', '2', 'PG060', '66', '1', '10', '20.0', '20', '5.0',
+  '0', 'ATTRIB', '2', 'FUNCION', '1', 'PDT', '0', 'ATTRIB', '2', 'LAZO', '1', '1913', '0', 'SEQEND',
+  '0', 'INSERT', '8', 'INST', '2', 'PG060', '66', '1', '10', '30.0', '20', '5.0',
+  '0', 'ATTRIB', '2', 'FUNCION', '1', 'ZSO', '0', 'ATTRIB', '2', 'LAZO', '1', '1806G', '0', 'SEQEND',
+  '0', 'INSERT', '8', 'INST', '2', 'PG060', '66', '1', '10', '40.0', '20', '5.0',
+  '0', 'ATTRIB', '2', 'FUNCION', '1', 'PLC', '0', 'ATTRIB', '2', 'LAZO', '1', '7', '0', 'SEQEND',
+  '0', 'INSERT', '8', 'INST', '2', 'PG065', '66', '1', '10', '50.0', '20', '5.0',
+  '0', 'ATTRIB', '2', 'FUNCION', '1', 'SDV', '0', 'ATTRIB', '2', 'LAZO', '1', '', '0', 'SEQEND',
+  '0', 'TEXT', '8', 'EQUIPO', '10', '0.0', '20', '0.0', '1', 'E-101A',
+  '0', 'ENDSEC', '0', 'EOF',
+].join('\n');
+const attrDag = parseDxfPid(attrDxf, { fileName: 'pdvsa_attrib.dxf' });
+const attrTags = attrDag.nodes.map((n) => n.tag).sort();
+assert(
+  JSON.stringify(attrTags) === JSON.stringify(['E-101A', 'PDT-1913', 'TI-1807G', 'ZSO-1806G']),
+  `attributed inserts: expected E-101A, PDT-1913, TI-1807G, ZSO-1806G (no PLC, no empty loop, no ATTDEF), got ${attrTags.join(', ')}`,
+);
+assert(attrDag.sourceVerification.verified, `attributed inserts should verify by parts: ${JSON.stringify(attrDag.sourceVerification)}`);
+const attrNode = (tag) => attrDag.nodes.find((n) => n.tag === tag);
+assert(attrNode('TI-1807G')?.ioRequirements.length === 0 && attrNode('TI-1807G')?.isaNameEs === 'Indicador de temperatura', 'TI is a local indicator with no PLC I/O');
+assert(attrNode('PDT-1913')?.ioRequirements[0]?.type === 'AI' && attrNode('PDT-1913')?.isaName === 'Pressure Differential Transmitter', 'PDT is one AI');
+assert(attrNode('ZSO-1806G')?.ioRequirements[0]?.type === 'DI' && attrNode('ZSO-1806G')?.isaNameEs === 'Interruptor de posición abierta', 'ZSO is one DI (open limit switch)');
+assert(attrNode('E-101A')?.category === 'equipment', 'E-101A is equipment');
+assert(attrDag.ioSummary.totalIoPoints === 2, `attributed inserts I/O should be AI + DI = 2, got ${attrDag.ioSummary.totalIoPoints}`);
+
 // Verify Hybrid OpenRouter sanitizer + AI-driven narrative/PLC injection (mus3o pattern)
 const rawAiOutput = {
   projectId: 'CIP_PASTEURIZER_TEST',
