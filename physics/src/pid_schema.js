@@ -3,7 +3,11 @@
 // Note: Avoid `import ... with { type: 'json' }` here because Cloudflare Pages wrangler@3.90
 // bundles `functions/` with an older esbuild that rejects import attributes.
 
-export const DEFAULT_OPENROUTER_MODEL = 'google/gemini-2.5-flash';
+// google/gemini-2.5-flash was retired by OpenRouter (Dec 2026: "no provider serves this model anymore"),
+// which silently broke every AI call. Claude Haiku 5.5 is cheaper ($0.10/$0.50 per M tokens), reads images
+// and supports strict json_schema. The fallback is tried by OpenRouter only if the primary is unavailable.
+export const DEFAULT_OPENROUTER_MODEL = 'anthropic/claude-haiku-5.5';
+export const FALLBACK_OPENROUTER_MODEL = 'google/gemini-3.1-flash-lite';
 
 // Closed 16-class ISA-5.1 prefix catalog (verified in sync with physics/components/isa_standard.json by check-assembler.mjs).
 export const ISA_TAG_CATALOG = {
@@ -27,6 +31,8 @@ export const ISA_TAG_CATALOG = {
 
 // Approximate USD per 1M tokens for fallback cost estimation when OpenRouter omits `usage.cost`.
 const MODEL_PRICING_PER_M = {
+  'anthropic/claude-haiku-5.5': { input: 0.1, output: 0.5 },
+  'google/gemini-3.1-flash-lite': { input: 0.25, output: 1.5 },
   'google/gemini-2.5-flash': { input: 0.3, output: 2.5 },
   'google/gemini-2.5-flash-lite': { input: 0.1, output: 0.4 },
   'google/gemini-2.0-flash-001': { input: 0.1, output: 0.4 },
@@ -388,6 +394,11 @@ export function estimateOpenRouterCostUsd(model = DEFAULT_OPENROUTER_MODEL, usag
  *   - `vision`: imageDataUrl (`data:image/jpeg;base64,...`) from `.png`/`.jpg` or scanned `.pdf`
  *   - `text`: compact deterministic summary from `.dxf` or vector `.pdf` (~500 tokens input)
  */
+// OpenRouter tries these in order when a model is down or retired (one billed call either way).
+function openRouterModels(model) {
+  return model === FALLBACK_OPENROUTER_MODEL ? [model] : [model, FALLBACK_OPENROUTER_MODEL];
+}
+
 export function buildOpenRouterPayload({
   mode = 'text',
   model = DEFAULT_OPENROUTER_MODEL,
@@ -405,6 +416,7 @@ export function buildOpenRouterPayload({
   if (mode === 'vision' && imageDataUrl) {
     return {
       model,
+      models: openRouterModels(model),
       temperature: 0.1,
       max_tokens: 4500,
       reasoning: { effort: 'none' },
@@ -445,6 +457,7 @@ export function buildOpenRouterPayload({
 
   return {
     model,
+    models: openRouterModels(model),
     temperature: 0.1,
     max_tokens: 3000,
     reasoning: { effort: 'none' },

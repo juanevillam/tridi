@@ -202,10 +202,10 @@ dig @1.1.1.1 +short DS trytridi.com
 - Los planos de ejemplo del Assembler **no** llaman a la IA (se parsean en el navegador).
 - **Subir otra vez el mismo archivo con las mismas opciones no cobra:** la respuesta se guarda en el navegador (`localStorage`, clave SHA-256 del payload, últimas 12) y el HUD muestra "desde caché, sin costo". Un error nunca se guarda.
 
-**Cuánto cuesta (modelo `google/gemini-2.5-flash`: US$0,30 por millón de tokens de entrada, US$2,50 de salida):**
+**Cuánto cuesta (modelo `anthropic/claude-haiku-5.5`: US$0,10 por millón de tokens de entrada, US$0,50 de salida; si no está disponible, OpenRouter usa `google/gemini-3.1-flash-lite` a US$0,25/1,50):**
 
-- Texto: se envían como mucho 80 tags y 60 líneas, y la salida está topada en 3.000 tokens → **≤ ~US$0,009 por llamada**, sin importar si el plano tiene 100 o 3.000 tags.
-- Visión: salida topada en 4.500 tokens → **~US$0,012–0,015 por llamada**.
+- Texto: se envían como mucho 80 tags y 60 líneas, y la salida está topada en 3.000 tokens → **≤ ~US$0,002 por llamada** con Haiku (≤ ~US$0,005 con el respaldo), sin importar si el plano tiene 100 o 3.000 tags.
+- Visión: salida topada en 4.500 tokens → **≤ ~US$0,003 por llamada** con Haiku (≤ ~US$0,008 con el respaldo).
 - El costo real de cada llamada sale en la telemetría del HUD (`usage.costUsd`).
 
 **Reglas para probar:**
@@ -225,4 +225,4 @@ dig @1.1.1.1 +short DS trytridi.com
 | Regla de *rate limiting* de Cloudflare para `POST /api/pid-analyze` por IP | Scripts que falsifican el `Origin` y repiten | pendiente: el plan Free permite 1 regla y la ocupa "Leaked credential check"; reemplazarla requiere el OK de Juan |
 | *Credit limit* de la llave en OpenRouter (Pastor) | Todo lo demás: es el único tope duro de dinero | pendiente (Pastor) |
 
-**Estado en producción (8 dic 2026):** el deploy vivo es del 26 nov, sin estas defensas: CORS `*`, sin límite de frecuencia. Además, OpenRouter rechaza la llave en ~46 ms (sin cobro; ver `P-3` en el ROADMAP), así que hoy nadie puede gastar la cuota, pero tampoco funciona la IA. Antes de este cambio Cloudflare tapaba el motivo: la función devolvía 502 y Cloudflare lo reemplaza por su página de error. Ahora los fallos de OpenRouter salen como 503 JSON con `upstreamStatus` y quedan en *Workers & Pages → tridi → deployment → Functions → Real-time logs*.
+**Estado en producción (8 dic 2026, tras el ship `8ab2c58`):** origen permitido activo (otro origen o sin origen → 403). La IA no funcionaba desde antes porque **OpenRouter retiró `google/gemini-2.5-flash`** (respuesta 404 "no provider serves this model anymore"), no por la llave. Se cambió a `anthropic/claude-haiku-5.5` con respaldo en `models[]`. Cloudflare tapa los 502 de la función con su propia página; por eso los fallos de OpenRouter ahora salen como 503 JSON con `upstreamStatus` y quedan en *Workers & Pages → tridi → deployment → Functions → Real-time logs*.
