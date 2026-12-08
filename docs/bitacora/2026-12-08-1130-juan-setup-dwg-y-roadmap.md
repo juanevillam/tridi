@@ -1,0 +1,73 @@
+---
+persona: Juan
+rama: juan/mobile-viewport-and-assembler
+sesion: bf0788e0-912f-4f65-be8c-729140b6b238
+inicio: 2026-12-08 11:30
+estado: en curso
+---
+
+# Mac nueva, verificación de la rama, DWG reales de ZAKA y ROADMAP por vertical
+
+## Objetivo
+
+Seguir el handoff de regreso: dejar la Mac nueva lista, transcribir el audio de Pastor, verificar en el navegador lo de la sesión anterior ([`2026-12-08-1040-juan-regreso-movil-y-assembler.md`](2026-12-08-1040-juan-regreso-movil-y-assembler.md)), probar los 2 DWG nuevos de ZAKA, responder las 2 preguntas de Ale y reorganizar el ROADMAP por vertical.
+
+## Qué se hizo
+
+- **Mac (global, fuera del repo):** `brew install fnm uv ffmpeg whisper-cpp libredwg` (Homebrew y `gh` ya estaban); Node `22.23.3` (el de `.node-version`) y `22.23.5` (default de `fnm`) con npm `11.21.3`; `~/.npmrc` con `ignore-scripts=true` y `min-release-age=3`; `~/.zshrc` con `fnm env --use-on-cd` y la función `transcribe` (ffmpeg → wav mono 16 kHz → `whisper-cli -l es` → `.txt` junto al audio); modelo `~/.cache/whisper/ggml-large-v3-turbo.bin` (1,6 GB, Hugging Face `ggerganov/whisper.cpp`). `npm ci` en `web/`, `physics/`, `data/live/` y `uv sync` en `data/` y `training/`. Git del repo con `juanestebanvillamemdoza@gmail.com` (la identidad de los 264 commits anteriores).
+- **Audio de Pastor (3 dic):** transcrito con `transcribe`; copia en [`../reuniones/2026-12-03-audio-pastor-transcripcion-raw.txt`](../reuniones/2026-12-03-audio-pastor-transcripcion-raw.txt). Dice: canvas más grande e interactivo para P&ID grandes, validar que lo que se muestra sea correcto, y que **la generación 3D (`P-2`) la está iterando él en el viaje**.
+- **Visor (`web/src/pid-viewport.js`, commit `bd2ce8a`):** el límite de pan exigía 1/3 del dibujo en pantalla, así que un tag en el borde (WT-131, esquina superior derecha) no se podía centrar desde las tablas; ahora cualquier punto del plano llega al centro del visor. El HUD decía "120 lines" con aristas inferidas; ahora dice "conexiones inferidas" / "inferred connections".
+- **Parser (`physics/src/pid_assembler.js`, `physics/components/isa_standard.json`, `physics/scripts/check-assembler.mjs`, commit `3be67b5`):** lectura de bloques con atributos `FUNCION + LAZO` (VEPICA/PDVSA), equipos `E-101A`/`F-404-G` en TEXT, verificación por partes, nombres e I/O derivados de las letras ISA-5.1, válvulas por servicio (`SDV`, `BDV`, `MOV`, `PSV`…), tablas ISA completas y test de regresión sintético. **Es código de Pastor (`physics/`): commit aparte; avisarle.**
+- **Docs:** [`../industrial-calidad-y-escala.md`](../industrial-calidad-y-escala.md) (respuesta a Ale), [`../ROADMAP.md`](../ROADMAP.md) §4 reorganizado por vertical + compartido (nuevas `J-8`…`J-14`, `A-3`, `R-1`, `S-1`…`S-3`), Capa 2 en [`../architecture-and-sim2real.md`](../architecture-and-sim2real.md), índice en [`../README.md`](../README.md).
+
+## Qué funcionó
+
+- `npm --prefix physics run check`, `npm --prefix web run check` y `npm --prefix web run build`: verdes (antes y después de los cambios).
+- **Navegador, 390×844:** en `/`, `/rovers` e `/industrial` cada capítulo mide 844 px, todas las tarjetas terminan en y = 820 y el capítulo siguiente empieza en 844.
+- **Navegador, 1440×900, `#/assembler` con 449 tags sintéticos:** SVG 3.216×1.476, 0 solapes entre los 449 nodos, zoom con botones y Ctrl+rueda, arrastre, ajustar, y centrado desde la tabla (WT-131, P-100 y SC-131 quedan a ±1 px del centro tras el arreglo).
+- **DWG de ZAKA** (`dwg2dxf` → DXF): Horno F-404-G **0 → 121 tags** (67 I/O: 30 DI, 12 DO, 16 AI, 9 AO), Intercambiadores E-101 **0 → 16 tags**, ambos 100 % verificados contra la fuente; el Horno renderiza en el Assembler con sus coordenadas reales. HUD sin desbordes en ES/EN a 390 px.
+
+## Qué no funcionó
+
+- `curl` del modelo de Whisper cortó por HTTP/2 (`exit 92`); se reanudó con `--http1.1 -C -`.
+- `preview_start` no encontraba `npm` (la app no hereda el PATH de `fnm`). Se apuntó `.claude/launch.json` a `/opt/homebrew/bin/fnm exec --using=22.23.3 npm …` **solo en local** (`git update-index --skip-worktree`), porque el archivo está versionado y la ruta absoluta rompería a los demás.
+- La emulación de Chrome no reproduce la barra dinámica de Safari: el arreglo `100lvh`/`100dvh` sigue sin probarse en un iPhone real (`J-14`).
+
+## Decisiones
+
+- Los planos de ZAKA **no** entran al repo (son del cliente); el test usa un DXF sintético con la misma estructura.
+- No se toca la generación 3D (`P-2`): Pastor la está trabajando.
+- `J-8` (`.dwg` directo) queda frenada hasta decidir la licencia: LibreDWG es GPL-3.0.
+- Indicadores locales, elementos primarios y alarmas no suman I/O; `ZIO/ZIC` no duplican a `ZSO/ZSC`.
+
+## Sigue
+
+- Juan: aprobar y `scripts/ship.sh` de la rama; avisar a Pastor del cambio en `pid_assembler.js`; decidir la licencia para `J-8`; `J-9` (narrativa por proceso real) y `J-10` (tuberías reales) antes de mostrarle el FDS a un ingeniero independiente (`A-3`, Ale).
+- Levantar el servidor de video (`data/serve.sh`) y medir el lag de la cámara por QR (`J-13`).
+
+## Prompt: OPENROUTER_API_KEY ya está en Cloudflare (probar sin quemar cuota)
+
+- Confirmado gratis: `GET https://trytridi.com/api/pid-analyze` → `configured: true`. `P-1` marcado como hecho en el ROADMAP.
+- Revisado el costo: cada subida de `.dxf`/`.pdf` hace 1 llamada de texto y cada imagen 1 de visión; no hay caché por archivo. Salida topada en 4.500 tokens (~US$0,011); un plano de ~120 tags ≈ US$0,01 y uno de 3.000 ≈ US$0,05–0,07.
+- Riesgo encontrado: el endpoint es público (CORS `*`, sin límite de frecuencia ni autenticación).
+- Escritas las reglas de prueba y las mitigaciones pendientes en `infra-and-security.md` §9. Corregido `industrial-calidad-y-escala.md`: la plantilla de batching es la ruta sin IA; la narrativa con IA de producción aún no está validada con ZAKA.
+- Sigue: credit limit en la llave de OpenRouter (Juan, en el panel), rate limiting en Cloudflare, caché por hash del archivo y una sola llamada medida con el Horno.
+
+## Prompt: cerrar pendientes de OpenRouter (código, Cloudflare, mensaje a Pastor)
+
+- **Corrección de costos:** el modo texto ya manda como mucho 80 tags y 60 líneas con `max_tokens: 3000` → ≤ ~US$0,009 por llamada sin importar el tamaño del plano. Mi estimado anterior (US$0,05–0,07 para 3.000 tags) estaba mal. Visión ≈ US$0,012–0,015.
+- **Caché en el navegador (`060cace`, `physics/src/pid_assembler.js`, código de Pastor):** `callHybridPidApi` guarda las respuestas buenas en `localStorage` con clave SHA-256 del payload (últimas 12). Repetir el mismo archivo con las mismas opciones no cobra; los errores no se guardan. Test con `fetch` falso en `check-assembler.mjs`.
+- **Origen permitido (`3a6fa44`, `functions/api/pid-analyze.js`):** solo `trytridi.com`, previews `*.tridi-18p.pages.dev` y `localhost`; lo demás recibe 403 `origin_not_allowed`. CORS ya no es `*`. Probado en Node con origen ajeno, sin origen y con trytridi.com, sin llave (US$0). El HUD muestra "desde caché, sin costo".
+- `infra-and-security.md` §9 reescrita con costos corregidos y la tabla de defensas.
+- Checks de physics y web + build: pasan. No verificado en navegador el HUD con caché: necesita una respuesta real de IA (localmente no hay `.env`).
+- **Rate limiting en Cloudflare:** `wrangler login` no da permisos de WAF; se hace desde el dashboard en el panel del navegador. Esperando a que Juan inicie sesión.
+- **Pastor:** mensaje de WhatsApp para poner *credit limit* a la llave en OpenRouter y avisarle del cambio en `pid_assembler.js`.
+
+## Prompt: espejo de Vercel, una llamada real con el Horno, Cloudflare, roadmap
+
+- **Vercel:** `tridi-alpha.vercel.app/api/pid-analyze` da 404 (Vercel no corre `functions/`), así que ahí la IA nunca funcionó. Ahora en `*.vercel.app` el Assembler llama a `https://trytridi.com/api/pid-analyze` y ese origen está permitido (`85a6963`).
+- **La llamada con el Horno falló:** desde la página local (fetch redirigido a producción) y desde Node, producción devuelve 502 en 1,3 s. Con una llamada mínima de 1 tag pasa lo mismo. En los *Real-time logs* de Cloudflare (Chrome de Juan): la función termina "ok" en 46 ms con status 502 → **OpenRouter rechaza la llave** al instante. No se cobró nada. El 25 nov sí funcionaba (200, US$0,0015). No se pudo ver "desde caché" en pantalla por esto.
+- Cloudflare tapa los 502 de la función con su propia página; por eso no se veía el motivo. Arreglado: los fallos de OpenRouter salen como 503 JSON con `upstreamStatus` y `console.error`. Probado offline con 401/403/429/500.
+- **Rate limiting:** el plan Free permite 1 regla y la ocupa "Leaked credential check". No la reemplacé sin el OK de Juan.
+- Hallazgo en `sanitizeAiPidSpec` (código de Pastor): con los nodos del Horno convierte `ZIC-1806G` en `TK-1806G`. Anotado como `P-4`.
+- ROADMAP: `P-3` (Pastor revisa la llave, credit limit, Activity) y `P-4`. El mensaje para Pastor queda como tarea, no se envía.

@@ -379,6 +379,14 @@
   .rovers-landing .rovers-sensors,
   .rovers-landing .rovers-s2r {
     height: 100svh;
+    height: 100lvh; /* see landing.css: phone chapters = large viewport, sticky = dynamic */
+  }
+
+  .rovers-landing .rovers-design .sticky,
+  .rovers-landing .rovers-sensors .sticky,
+  .rovers-landing .rovers-s2r .sticky {
+    height: 100svh;
+    height: 100dvh;
   }
 
   .rovers-landing .rovers-design-caption,

@@ -320,6 +320,7 @@
   .industrial-landing .ind-chapter-val,
   .industrial-landing .ind-chapter-policy {
     height: 100svh;
+    height: 100lvh; /* see landing.css: phone chapters = large viewport, sticky = dynamic */
     min-height: 620px;
   }
 

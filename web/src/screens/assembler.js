@@ -22,6 +22,14 @@ import { appHeaderHTML, mountAppHeader } from '../header.js';
 import { lang, onLang } from '../i18n.js';
 import { A, T, t, title } from './strings/assembler.js';
 
+// Only Cloudflare Pages runs functions/api/pid-analyze.js. The Vercel mirror (tridi-alpha.vercel.app)
+// serves the same build without that API, so it calls production, which allows its origin.
+function pidAnalyzeEndpoint() {
+  const host = typeof location !== 'undefined' ? location.hostname : '';
+  return host.endsWith('.vercel.app') ? 'https://trytridi.com/api/pid-analyze' : '/api/pid-analyze';
+}
+import { attachPidViewport, createPidView } from '../pid-viewport.js';
+
 export { title };
 
 const LAB4_DEFAULT_INO = `// Luigi Lab IV — Original Sketch (with blocking pulseIn & delay to audit)
@@ -163,6 +171,9 @@ export function mount(root) {
   let pdfPageCount = 1;
   let pdfPageNumber = 1;
   let selectedTag = null;
+  const pidView = createPidView(); // pan/zoom camera of the 2D schematic, kept across re-renders
+  let detachViewport = () => {};
+  let focusTagOnRender = null;
   let pidTab = 'p1io'; // 'p1io' | 'p3' | 'p2'
   let plcDialect = 'scl'; // 'scl' | 'l5k'
   let cadPreset = 'luigi_lab4';
@@ -452,6 +463,7 @@ export function mount(root) {
     render();
     try {
       const extracted = await extractBlueprintFromUpload(file, {
+        apiEndpoint: pidAnalyzeEndpoint(),
         lang: lang(),
         processGoal,
         pdfPage,
@@ -628,7 +640,7 @@ export function mount(root) {
       currentSteps = getPlantSequenceSteps(dag, docs, activeAiSpec);
       const liveSig = getLiveDiagramSignals(dag, currentSteps);
       const usageSummary = activeAiUsage
-        ? `${activeAiUsage.model} · 1 call · ${activeAiUsage.totalTokens.toLocaleString('en-US')} tok · $${Number(activeAiUsage.costUsd || 0).toFixed(4)} · ${(Number(activeAiUsage.latencyMs || 0) / 1000).toFixed(1)}s`
+        ? `${activeAiUsage.model} · ${activeAiUsage.cached ? T('aiUsageCached') : '1 call'} · ${activeAiUsage.totalTokens.toLocaleString('en-US')} tok · $${Number(activeAiUsage.costUsd || 0).toFixed(4)} · ${(Number(activeAiUsage.latencyMs || 0) / 1000).toFixed(1)}s`
         : '';
 
       contentEl.innerHTML = `
@@ -667,7 +679,11 @@ export function mount(root) {
                 </div>
                 <div class="asm-hud-card">
                   <span>${T('hudTopologyLabel')}</span>
-                  <b id="asm-hud-topo">${dag.nodes.length} tags · ${dag.edges.length} lines</b>
+                  <b id="asm-hud-topo">${
+                    dag.edges.some((e) => e.layer === 'PID_INFERRED_TOPO')
+                      ? T('hudTopologyInferred', { tags: dag.nodes.length })
+                      : T('hudTopologyRead', { tags: dag.nodes.length, lines: dag.edges.length })
+                  }</b>
                 </div>
               </div>
               <div id="asm-svg-holder">${renderPidSchematicSvg(dag, {
@@ -804,8 +820,24 @@ export function mount(root) {
           </div>
         </details>`;
 
+      detachViewport();
+      detachViewport = attachPidViewport(contentEl.querySelector('#asm-svg-holder'), pidView, {
+        focusTag: focusTagOnRender,
+        labels: {
+          zoomIn: t('vpZoomIn'),
+          zoomOut: t('vpZoomOut'),
+          fit: t('vpFit'),
+          fitShort: t('vpFitShort'),
+          fullscreen: t('vpFullscreen'),
+          hint: t('vpHint'),
+        },
+      });
+      focusTagOnRender = null;
+
       const selectTag = (nextTag, { scrollToHero = false } = {}) => {
         selectedTag = selectedTag === nextTag ? null : nextTag;
+        // Picked from a table or a link: bring it into view. Picked on the drawing: keep the camera.
+        if (selectedTag && scrollToHero) focusTagOnRender = selectedTag;
         render();
         if (selectedTag && scrollToHero) {
           const hero = contentEl.querySelector('#asm-hero-schematic');
@@ -1144,6 +1176,7 @@ export function mount(root) {
   });
 
   return () => {
+    detachViewport();
     clearInterval(ticker);
     clearTimeout(copyTimer);
     clearPreviewUrl();

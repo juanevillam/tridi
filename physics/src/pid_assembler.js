@@ -728,22 +728,240 @@ function normalizeIndustrialToken(rawToken = '') {
   return null;
 }
 
+// Single-letter equipment designations used on PDVSA / Latin-American P&IDs (E-101A, F-404G, V-201).
+// ISA-5.1 instruments always have 2+ letters, so a 1-letter prefix outside the catalog is equipment.
+const EQUIPMENT_CLASSES = {
+  E: { name: 'Heat Exchanger', es: 'Intercambiador de calor', kind: 'tank' },
+  F: { name: 'Fired Heater / Furnace', es: 'Horno / Calentador a fuego', kind: 'tank' },
+  V: { name: 'Pressure Vessel / Drum', es: 'Recipiente / Tambor', kind: 'tank' },
+  K: { name: 'Compressor', es: 'Compresor', kind: 'motor' },
+};
+for (const [prefix, eq] of Object.entries(EQUIPMENT_CLASSES)) {
+  EQUIPMENT_CLASSES[prefix] = {
+    prefix,
+    category: 'equipment',
+    isaName: eq.name,
+    isaNameEs: eq.es,
+    ioRequirements: [], // passive equipment: its instruments carry the I/O
+    failSafe: 'Per equipment datasheet',
+    plcBlock: 'None (passive equipment)',
+    geometry3d: { kind: eq.kind, radius: 0.16, height: 0.44, color: [0.55, 0.6, 0.66, 1] },
+  };
+}
+
+const FUNCTION_NOUNS = {
+  A: ['Alarm', 'Alarma'],
+  C: ['Controller', 'Controlador'],
+  E: ['Primary Element', 'Elemento primario'],
+  G: ['Gauge', 'Visor local'],
+  H: ['High', 'Alta'],
+  I: ['Indicator', 'Indicador'],
+  K: ['Control Station', 'Estación de control'],
+  L: ['Low', 'Baja'],
+  O: ['Orifice', 'Orificio'],
+  R: ['Recorder', 'Registrador'],
+  S: ['Switch', 'Interruptor'],
+  T: ['Transmitter', 'Transmisor'],
+  U: ['Multifunction', 'Multifunción'],
+  V: ['Valve', 'Válvula'],
+  Y: ['Relay / Solenoid', 'Relé / Solenoide'],
+  Z: ['Final Element', 'Elemento final'],
+};
+
+/**
+ * Builds an ISA-5.1 class for an instrument prefix that is not in the curated catalog (TI, PDI, ZIC,
+ * PALL...) from its letters, instead of a generic "4-20 mA process element". The I/O follows what the
+ * letters say the device is: a local gauge or indicator (TI, PI, PG) has no PLC I/O; a transmitter
+ * is one AI; a switch or limit switch is one DI; an on/off valve or solenoid is one DO; a controller
+ * output is one AO. Alarm letters (TAH, PALL) are functions of an existing loop and add no I/O.
+ */
+// Valves named by service rather than by measured variable (ISA-5.1 Table 1 notes / API RP 14C):
+// the first letter is not a process variable, so they cannot be derived letter by letter.
+const NAMED_VALVES = {
+  SDV: ['Shutdown Valve', 'Válvula de parada (shutdown)', 'DO'],
+  ESDV: ['Emergency Shutdown Valve', 'Válvula de parada de emergencia', 'DO'],
+  BDV: ['Blowdown Valve', 'Válvula de despresurización (blowdown)', 'DO'],
+  MOV: ['Motor-Operated Valve', 'Válvula motorizada', 'DO'],
+  PSV: ['Pressure Safety Valve', 'Válvula de seguridad por presión', null],
+  PRV: ['Pressure Relief Valve', 'Válvula de alivio de presión', null],
+  TSV: ['Thermal Safety Valve', 'Válvula de alivio térmico', null],
+};
+
+function deriveIsaClassFromLetters(prefix) {
+  const named = NAMED_VALVES[prefix];
+  if (named) {
+    const [isaName, isaNameEs, io] = named;
+    return {
+      prefix,
+      category: io ? 'actuator' : 'safety_device',
+      isaName,
+      isaNameEs,
+      // Self-acting relief valves (PSV/PRV/TSV) are mechanical: no PLC I/O.
+      ioRequirements: io ? [{ suffix: 'CMD', type: 'DO', signal: '24 VDC', description: `${isaName} open/close command` }] : [],
+      failSafe: io ? 'De-energize to safe position (fail-closed / fail-open per service)' : 'Self-acting at set pressure',
+      plcBlock: io ? 'FB_Valve_Standard' : 'None (self-acting)',
+      geometry3d: { kind: 'valve', radius: 0.045, length: 0.1, color: [0.85, 0.3, 0.25, 1] },
+    };
+  }
+  const letters = String(prefix || '').split('');
+  const first = ISA_STANDARD.firstLetters[letters[0]];
+  let rest = letters.slice(1);
+  const modifiers = ISA_STANDARD.variableModifiers ?? {};
+  // A modifier letter only counts as one when a function letter follows it (PDT, FQI). S is "safety"
+  // only before V/E (PSV, PSE); elsewhere it is a switch (PSHH, ZSO).
+  const isModifier = rest.length >= 2 && modifiers[rest[0]] && (rest[0] !== 'S' || rest[1] === 'V' || rest[1] === 'E');
+  const modifier = isModifier ? modifiers[rest[0]] : null;
+  if (modifier) rest = rest.slice(1);
+  // Position switches / indicators end in O or C for "open" / "closed" (ZSO, ZSC, ZIO, ZIC).
+  let state = null;
+  if (letters[0] === 'Z' && rest.length >= 2 && (rest.at(-1) === 'O' || rest.at(-1) === 'C') && 'SI'.includes(rest.at(-2))) {
+    state = rest.at(-1) === 'O' ? ['Open', 'abierta'] : ['Closed', 'cerrada'];
+    rest = rest.slice(0, -1);
+  }
+  // H / L (high / low) and open / closed qualify the function: in Spanish they go after the variable.
+  const QUALIFIERS = new Set(['H', 'L']);
+  const fnLetters = rest.join('').endsWith('CV') ? [...rest.slice(0, -2), 'CV'] : rest;
+  const nouns = fnLetters
+    .filter((l) => !QUALIFIERS.has(l))
+    .map((l) => (l === 'CV' ? ['Control Valve', 'Válvula de control'] : FUNCTION_NOUNS[l]))
+    .filter(Boolean);
+  const qualifiers = rest.filter((l) => QUALIFIERS.has(l)).map((l) => FUNCTION_NOUNS[l]);
+  if (state) qualifiers.push(state);
+  const has = (l) => rest.includes(l);
+  const variable = first?.variable ?? `Variable ${letters[0] ?? '?'}`;
+  const variableEs = (first?.es ?? `Variable ${letters[0] ?? '?'}`).split(/ \(| \//)[0].toLowerCase();
+  const isaName = [variable.split(' /')[0].replace(' (manual)', ''), modifier?.modifier, ...nouns.map((n) => n[0]), ...qualifiers.map((q) => q[0])]
+    .filter(Boolean)
+    .join(' ');
+  const esNouns = nouns.map((n, k) => (k === 0 ? n[1] : n[1].toLowerCase())).join(' ') || 'Elemento';
+  const esTail = [modifier?.es.toLowerCase(), ...qualifiers.map((q) => q[1].toLowerCase())].filter(Boolean).join(' ');
+  const isaNameEs = letters[0] === 'H' ? `${esNouns} manual${esTail ? ` ${esTail}` : ''}` : `${esNouns} de ${variableEs}${esTail ? ` ${esTail}` : ''}`;
+
+  let ioRequirements = [];
+  let category = 'indicator';
+  let plcBlock = 'None (field-only)';
+  let kind = 'sensor';
+  if (has('T')) {
+    ioRequirements = [{ suffix: 'PV', type: 'AI', signal: '4-20 mA', description: `${variable} transmitter signal` }];
+    category = 'sensor';
+    plcBlock = 'FB_Analog_Scale';
+  } else if (has('C')) {
+    ioRequirements = [{ suffix: 'CO', type: 'AO', signal: '4-20 mA', description: `${variable} controller output` }];
+    category = fnLetters.includes('CV') ? 'actuator' : 'controller';
+    plcBlock = 'FB_Analog_Scale';
+    if (fnLetters.includes('CV')) kind = 'valve';
+  } else if (has('V') || has('Y') || (has('Z') && letters[0] !== 'Z')) {
+    ioRequirements = [{ suffix: 'CMD', type: 'DO', signal: '24 VDC', description: 'On/off command to final element' }];
+    category = 'actuator';
+    plcBlock = 'FB_Valve_Standard';
+    kind = 'valve';
+  } else if (has('S')) {
+    // Only the switch is a physical input. ZI / ZIO / ZIC are the operator-side indication of the
+    // same ZSO / ZSC contacts, so counting them too would double the DI list.
+    ioRequirements = [{ suffix: 'STS', type: 'DI', signal: '24 VDC dry contact', description: `${variable} switch / position status` }];
+    category = 'safety_switch';
+    plcBlock = 'None (direct DI)';
+  } else if (has('A')) {
+    category = 'alarm';
+    plcBlock = 'None (alarm on existing loop)';
+  }
+  return {
+    prefix: prefix || 'EQ',
+    category,
+    isaName: isaName || `ISA-5.1 Process Element (${prefix || 'GENERIC'})`,
+    isaNameEs,
+    ioRequirements,
+    failSafe: category === 'actuator' ? 'De-energize to safe position' : 'N/A (no final element)',
+    plcBlock,
+    geometry3d: { kind, radius: 0.045, length: 0.1, color: [0.6, 0.65, 0.7, 1] },
+  };
+}
+
+// Attribute names that hold the ISA function letters and the loop number on block-based instrument
+// bubbles (PDVSA / VEPICA: FUNCION + LAZO; other CAD libraries use English or short names).
+const ATTR_FUNCTION_KEYS = new Set(['FUNCION', 'FUNCTION', 'FUNC', 'TAG_FUNC', 'ISA', 'LETRAS', 'LETTERS', 'IDENT', 'INST', 'TAGPREFIX']);
+const ATTR_LOOP_KEYS = new Set(['LAZO', 'LOOP', 'LOOP_NO', 'LOOPNO', 'NUMERO', 'NUMBER', 'TAG_NO', 'TAGNO', 'NUM', 'NO', 'TAGNUMBER']);
+// Function values that sit in instrument bubbles but are systems, not ISA instruments.
+const NON_INSTRUMENT_FUNCTIONS = new Set(['PLC', 'DCS', 'SIS', 'ESD', 'HMI', 'I/P', 'P/I']);
+
+/**
+ * Collects instruments drawn as block INSERTs whose tag is split across attributes (FUNCION=TI,
+ * LAZO=1807G -> TI-1807G). Only the ENTITIES section counts: ATTDEFs in BLOCKS are templates.
+ */
+function collectAttributedInserts(pairs) {
+  const found = [];
+  let section = '';
+  let insert = null;
+  let attrib = null;
+  const flushAttrib = () => {
+    if (insert && attrib?.name) insert.attrs[attrib.name.toUpperCase()] = attrib.value ?? '';
+    attrib = null;
+  };
+  const flushInsert = () => {
+    flushAttrib();
+    if (!insert) return;
+    let func = '';
+    let loop = '';
+    for (const [k, v] of Object.entries(insert.attrs)) {
+      if (!func && ATTR_FUNCTION_KEYS.has(k)) func = String(v).trim().toUpperCase();
+      if (!loop && ATTR_LOOP_KEYS.has(k)) loop = String(v).trim().toUpperCase();
+    }
+    // ISA function: 2-4 letters (classifyIsaTag reads at most 4). Loop: alphanumeric with a digit.
+    if (/^[A-Z]{2,4}$/.test(func) && !NON_INSTRUMENT_FUNCTIONS.has(func) && /^[A-Z0-9]{1,8}$/.test(loop) && /\d/.test(loop)) {
+      found.push({
+        type: 'INSERT',
+        layer: insert.layer,
+        block: insert.block,
+        x: insert.x,
+        y: insert.y,
+        tag: `${func}-${loop}`,
+        sourceLabel: `${func} ${loop}`,
+        sourceParts: [func, loop],
+      });
+    }
+    insert = null;
+  };
+  for (let i = 0; i < pairs.length; i++) {
+    const [code, val] = pairs[i];
+    if (code === 0) {
+      if (val === 'SECTION') {
+        flushInsert();
+        section = pairs[i + 1]?.[0] === 2 ? pairs[i + 1][1] : '';
+        continue;
+      }
+      if (val === 'ATTRIB' && insert) {
+        flushAttrib();
+        attrib = { name: '', value: '' };
+        continue;
+      }
+      flushInsert();
+      if (val === 'INSERT' && section === 'ENTITIES') insert = { attrs: {}, x: 0, y: 0, block: '', layer: '' };
+      continue;
+    }
+    if (attrib) {
+      if (code === 2) attrib.name = val;
+      else if (code === 1) attrib.value = val;
+    } else if (insert) {
+      if (code === 2) insert.block = val;
+      else if (code === 8) insert.layer = val;
+      else if (code === 10) insert.x = Number(val) || 0;
+      else if (code === 20) insert.y = Number(val) || 0;
+    }
+  }
+  flushInsert();
+  return found;
+}
+
+// Equipment labels written as plain TEXT on PDVSA-style sheets: E-101A, F-404-G, V-201.
+const EQUIPMENT_TEXT_RE = /^([EFVK])-(\d{2,4})(?:-?([A-Z]))?$/;
+
 function classifyIsaTag(tag) {
   const clean = String(tag || '').trim().toUpperCase();
   const match = clean.match(/^([A-Z]{1,4})-?([A-Z0-9]+)$/);
   const rawPrefix = match ? match[1] : clean.replace(/[^A-Z]/g, '');
   const prefix = ALIAS_PREFIX_MAP[rawPrefix]?.prefix ?? rawPrefix;
   const loopNumber = match ? match[2] : '100';
-  const catalog = ISA_STANDARD.tagClasses[prefix] ?? {
-    prefix: prefix || 'EQ',
-    category: 'instrument',
-    isaName: `ISA-5.1 Process Element (${prefix || 'GENERIC'})`,
-    isaNameEs: `Elemento de proceso ISA-5.1 (${prefix || 'GENÉRICO'})`,
-    ioRequirements: [{ suffix: 'PV', type: 'AI', signal: '4-20 mA', description: 'Process variable signal' }],
-    failSafe: 'Standard fail-safe state',
-    plcBlock: 'FB_Analog_Scale',
-    geometry3d: { kind: 'sensor', radius: 0.045, length: 0.1, color: [0.6, 0.65, 0.7, 1] },
-  };
+  const catalog = ISA_STANDARD.tagClasses[prefix] ?? EQUIPMENT_CLASSES[prefix] ?? deriveIsaClassFromLetters(prefix);
   const firstLetter = ISA_STANDARD.firstLetters[prefix[0]] ?? null;
   const succeeding = prefix.length > 1 ? (ISA_STANDARD.succeedingLetters[prefix.slice(-1)] ?? null) : null;
   return {
@@ -830,6 +1048,11 @@ export function parseDxfPid(dxfText = '', { fileName = 'custom_pid.dxf', process
       } else if (currentEntity.type === 'INSERT') {
         currentEntity.tag = val;
         currentEntity.sourceLabel = val;
+      } else if ((currentEntity.type === 'TEXT' || currentEntity.type === 'MTEXT') && EQUIPMENT_TEXT_RE.test(val.toUpperCase())) {
+        const [, letter, number, train] = val.toUpperCase().match(EQUIPMENT_TEXT_RE);
+        currentEntity.tag = `${letter}-${number}${train ?? ''}`;
+        currentEntity.sourceLabel = val;
+        currentEntity.description = `${EQUIPMENT_CLASSES[letter].isaName} ${val}`;
       } else {
         const norm = normalizeIndustrialToken(val);
         if (norm) {
@@ -854,6 +1077,8 @@ export function parseDxfPid(dxfText = '', { fileName = 'custom_pid.dxf', process
   if ((currentEntity?.type === 'LINE' || currentEntity?.type === 'LWPOLYLINE') && currentEntity.from && currentEntity.to) {
     rawEdges.push({ from: currentEntity.from, to: currentEntity.to, layer: currentEntity.layer || 'PID_PIPING' });
   }
+  // Instrument bubbles whose tag is split across block attributes (FUNCION + LAZO).
+  rawNodes.push(...collectAttributedInserts(pairs));
 
   // Deduplicate nodes by normalized ISA tag while preserving first-seen coordinates and descriptions
   if (rawNodes.length > 0) {
@@ -861,7 +1086,7 @@ export function parseDxfPid(dxfText = '', { fileName = 'custom_pid.dxf', process
     for (const n of rawNodes) {
       const normTag = classifyIsaTag(n.tag).tag;
       if (!deduped.has(normTag)) {
-        deduped.set(normTag, { ...n, tag: normTag, sourceLabel: n.sourceLabel || n.tag });
+        deduped.set(normTag, { ...n, tag: normTag, sourceLabel: n.sourceLabel || n.tag, sourceParts: n.sourceParts });
       }
     }
     rawNodes.length = 0;
@@ -929,6 +1154,7 @@ export function parseDxfPid(dxfText = '', { fileName = 'custom_pid.dxf', process
     return {
       ...meta,
       sourceLabel: n.sourceLabel || meta.tag,
+      ...(n.sourceParts ? { sourceParts: n.sourceParts } : {}),
       layer: n.layer || 'PID_DEFAULT',
       block: n.block || `ISA_${meta.prefix}`,
       x: Number(n.x ?? 0),
@@ -996,8 +1222,15 @@ export function parseDxfPid(dxfText = '', { fileName = 'custom_pid.dxf', process
 
   // mus3o verifySources pattern: verify every DAG node came strictly from the source .dxf / blueprint
   const dxfSourceString = String(dxfText).toUpperCase();
+  const sourceValueLines = new Set(pairs.map(([, v]) => v.toUpperCase()));
   const unverifiedTags = nodes
-    .filter((n) => !dxfSourceString.includes(n.tag.toUpperCase()) && !dxfSourceString.includes(String(n.sourceLabel || '').toUpperCase()))
+    .filter(
+      (n) =>
+        !dxfSourceString.includes(n.tag.toUpperCase()) &&
+        !dxfSourceString.includes(String(n.sourceLabel || '').toUpperCase()) &&
+        // A tag composed from block attributes is real when each part is a whole DXF value line.
+        !(n.sourceParts?.length && n.sourceParts.every((part) => sourceValueLines.has(part))),
+    )
     .map((n) => n.tag);
   const sourceVerification = {
     verified: unverifiedTags.length === 0 && nodes.length > 0,
@@ -1908,16 +2141,80 @@ async function resizeImageToJpegDataUrl(file, maxDim = 1600, quality = 0.86) {
   return `data:${file.type || 'image/jpeg'};base64,${btoa(bin)}`;
 }
 
-async function callHybridPidApi(endpoint, payload) {
-  const res = await fetch(endpoint, {
+// Every /api/pid-analyze call is billed. The same file with the same options builds the same payload,
+// so a successful answer is reused instead of paying again (re-uploads, page reloads, demos).
+const AI_CACHE_PREFIX = 'tridi.pidAi.v1.';
+// ~12 answers of a few KB each stay far below the ~5 MB localStorage quota; oldest are dropped first.
+const AI_CACHE_MAX_ENTRIES = 12;
+const memoryAiCache = new Map();
+
+function aiCacheStorage() {
+  try {
+    return typeof localStorage !== 'undefined' ? localStorage : null;
+  } catch {
+    return null; // Safari private mode and sandboxed iframes throw on access.
+  }
+}
+
+async function hashPayload(body) {
+  const subtle = globalThis.crypto?.subtle;
+  if (!subtle) return null;
+  const digest = await subtle.digest('SHA-256', new TextEncoder().encode(body));
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function readAiCache(key) {
+  if (memoryAiCache.has(key)) return memoryAiCache.get(key);
+  const store = aiCacheStorage();
+  try {
+    const raw = store?.getItem(AI_CACHE_PREFIX + key);
+    return raw ? JSON.parse(raw).data : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeAiCache(key, data) {
+  memoryAiCache.set(key, data);
+  const store = aiCacheStorage();
+  if (!store) return;
+  try {
+    const entries = [];
+    for (let i = 0; i < store.length; i += 1) {
+      const k = store.key(i);
+      if (!k?.startsWith(AI_CACHE_PREFIX)) continue;
+      try {
+        entries.push({ k, at: JSON.parse(store.getItem(k)).at || 0 });
+      } catch {
+        entries.push({ k, at: 0 });
+      }
+    }
+    entries.sort((a, b) => a.at - b.at);
+    while (entries.length >= AI_CACHE_MAX_ENTRIES) store.removeItem(entries.shift().k);
+    store.setItem(AI_CACHE_PREFIX + key, JSON.stringify({ at: Date.now(), data }));
+  } catch {
+    // Quota full: the in-memory copy still saves repeat calls in this tab.
+  }
+}
+
+export async function callHybridPidApi(endpoint, payload, { fetchImpl = globalThis.fetch } = {}) {
+  const body = JSON.stringify(payload);
+  const key = await hashPayload(`${endpoint}\n${body}`).catch(() => null);
+  const cached = key ? readAiCache(key) : null;
+  if (cached?.ok) {
+    // Nothing was billed this time: report 0 cost so the HUD telemetry stays honest.
+    return { ...cached, usage: cached.usage ? { ...cached.usage, cached: true, costUsd: 0, latencyMs: 0 } : null };
+  }
+  const res = await fetchImpl(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
+    body,
   });
   const data = await res.json().catch(() => ({ ok: false, errorCode: 'invalid_response' }));
   if (!res.ok || !data.ok) {
     return { ok: false, errorCode: data.errorCode || 'upstream_error', message: data.message || `HTTP ${res.status}` };
   }
+  if (key) writeAiCache(key, data);
   return data;
 }
 

@@ -112,6 +112,20 @@ export const { T, t, A } = dict({
     es: 'Topología real',
     en: 'Live topology',
   },
+  hudTopologyRead: {
+    es: '{tags} tags · {lines} líneas',
+    en: '{tags} tags · {lines} lines',
+  },
+  // The drawing gave no tagged pipe ends, so lines are a left-to-right order, not real piping.
+  hudTopologyInferred: {
+    es: '{tags} tags · conexiones inferidas',
+    en: '{tags} tags · inferred connections',
+  },
+  // Same file uploaded again: the AI answer came from the browser cache, nothing was billed.
+  aiUsageCached: {
+    es: 'desde caché, sin costo',
+    en: 'from cache, no charge',
+  },
   pidFaultSensorBtn: {
     es: '⚡ Falla: Alarma / Sensor',
     en: '⚡ Fault: Sensor / Interlock',
@@ -159,6 +173,15 @@ export const { T, t, A } = dict({
   printPdfBtn: {
     es: 'Imprimir / Guardar PDF',
     en: 'Print / Save PDF',
+  },
+  vpZoomIn: { es: 'Acercar', en: 'Zoom in' },
+  vpZoomOut: { es: 'Alejar', en: 'Zoom out' },
+  vpFit: { es: 'Ajustar el plano completo', en: 'Fit the whole drawing' },
+  vpFitShort: { es: 'Ajustar', en: 'Fit' },
+  vpFullscreen: { es: 'Pantalla completa', en: 'Fullscreen' },
+  vpHint: {
+    es: 'Arrastra para moverte · pellizca o Ctrl + rueda para hacer zoom',
+    en: 'Drag to pan · pinch or Ctrl + scroll to zoom',
   },
   heroDiagramBar: {
     es: 'ESQUEMA P&ID 2D INTERACTIVO Y ENCLAVAMIENTOS EN VIVO · ANSI/ISA-5.1',

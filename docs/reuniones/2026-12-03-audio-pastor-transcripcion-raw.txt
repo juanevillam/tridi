@@ -1,0 +1,4 @@
+O sea, aquí lo que hace falta, que bueno, no me dio chance de hacerlo en la semana, es mejorar un poco esta interfaz para hacer el canvas un poco más grande e interactivo.
+Ya está bastante interactivo, pero hay que hacerlo un poco más interactivo para que con PIDs grandes nada se vea mucho mejor y mucho más intuitivo.
+También la cuestión de verificar bien el tema de, o sea, verificar bien el tema de que lo que se está mostrando ahí es a ciencia cierta chévere, o sea, que está correcto, que bueno, eso yo intuyo que sí, pero hay que validarlo.
+Y bueno, lo de la generación 3D, tuve un par de iteraciones, espero terminarlo en el viaje, pero bueno, tampoco prometo mucho, entonces ese es como el estatus general.
