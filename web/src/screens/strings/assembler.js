@@ -112,6 +112,15 @@ export const { T, t, A } = dict({
     es: 'Topología real',
     en: 'Live topology',
   },
+  hudTopologyRead: {
+    es: '{tags} tags · {lines} líneas',
+    en: '{tags} tags · {lines} lines',
+  },
+  // The drawing gave no tagged pipe ends, so lines are a left-to-right order, not real piping.
+  hudTopologyInferred: {
+    es: '{tags} tags · conexiones inferidas',
+    en: '{tags} tags · inferred connections',
+  },
   pidFaultSensorBtn: {
     es: '⚡ Falla: Alarma / Sensor',
     en: '⚡ Fault: Sensor / Interlock',

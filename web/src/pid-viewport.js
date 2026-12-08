@@ -54,11 +54,12 @@ export function attachPidViewport(holder, view, { labels = {}, focusTag = null }
     const r = box();
     const fit = fitScale();
     view.scale = Math.min(MAX_SCALE, Math.max(fit * MIN_SCALE_FACTOR, view.scale));
-    // Keep at least a third of the drawing on screen.
+    // Any point of the drawing may reach the viewport center (so a tag on the sheet's edge can be
+    // centered from the tables), but no further: half the viewport always shows drawing.
     const sw = w * view.scale;
     const sh = h * view.scale;
-    view.tx = Math.min(r.width - sw / 3, Math.max(-sw + sw / 3, view.tx));
-    view.ty = Math.min(r.height - sh / 3, Math.max(-sh + sh / 3, view.ty));
+    view.tx = Math.min(r.width / 2, Math.max(r.width / 2 - sw, view.tx));
+    view.ty = Math.min(r.height / 2, Math.max(r.height / 2 - sh, view.ty));
     // A drawing smaller than the viewport on an axis stays centered on that axis.
     if (sw <= r.width) view.tx = (r.width - sw) / 2;
     if (sh <= r.height) view.ty = (r.height - sh) / 2;

@@ -671,7 +671,11 @@ export function mount(root) {
                 </div>
                 <div class="asm-hud-card">
                   <span>${T('hudTopologyLabel')}</span>
-                  <b id="asm-hud-topo">${dag.nodes.length} tags · ${dag.edges.length} lines</b>
+                  <b id="asm-hud-topo">${
+                    dag.edges.some((e) => e.layer === 'PID_INFERRED_TOPO')
+                      ? T('hudTopologyInferred', { tags: dag.nodes.length })
+                      : T('hudTopologyRead', { tags: dag.nodes.length, lines: dag.edges.length })
+                  }</b>
                 </div>
               </div>
               <div id="asm-svg-holder">${renderPidSchematicSvg(dag, {
