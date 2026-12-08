@@ -193,26 +193,34 @@ dig @1.1.1.1 +short DS trytridi.com
 
 ## 9. Costo de OpenRouter (`/api/pid-analyze`) y cómo probar sin quemar cuota
 
-`OPENROUTER_API_KEY` está activa en Cloudflare Pages (`tridi`, producción). Cada llamada es pagada, así que se prueba con cabeza.
+`OPENROUTER_API_KEY` está activa en Cloudflare Pages (`tridi`, producción). Cada llamada se cobra en la cuenta de OpenRouter, así que las pruebas se planean.
 
-**Qué dispara una llamada pagada hoy:**
+**Qué dispara una llamada pagada:**
 
-- Cada subida de `.dxf` o `.pdf` vectorial en `#/assembler` hace **1 llamada de texto** (enriquecimiento de FDS). No hay caché: subir el mismo archivo dos veces cobra dos veces.
+- Cada subida de `.dxf` o `.pdf` vectorial en `#/assembler` hace **1 llamada de texto** (enriquecimiento del FDS).
 - Cada foto (`.png`/`.jpg`/`.webp`) o PDF escaneado hace **1 llamada de visión** (imagen reducida a ≤ 1600 px).
 - Los planos de ejemplo del Assembler **no** llaman a la IA (se parsean en el navegador).
+- **Subir otra vez el mismo archivo con las mismas opciones no cobra:** la respuesta se guarda en el navegador (`localStorage`, clave SHA-256 del payload, últimas 12) y el HUD muestra "desde caché, sin costo". Un error nunca se guarda.
 
 **Cuánto cuesta (modelo `google/gemini-2.5-flash`: US$0,30 por millón de tokens de entrada, US$2,50 de salida):**
 
-- Salida acotada a `max_tokens: 4500` → como mucho ~US$0,011 por llamada.
-- La entrada crece con los tags enviados: un plano de ~120 tags queda en ~US$0,01 por llamada; uno de 3.000 tags puede llegar a ~US$0,05–0,07, porque hoy se mandan **todos** los nodos.
-- El costo real de cada llamada sale en la telemetría del HUD del Assembler (`usage.costUsd`).
+- Texto: se envían como mucho 80 tags y 60 líneas, y la salida está topada en 3.000 tokens → **≤ ~US$0,009 por llamada**, sin importar si el plano tiene 100 o 3.000 tags.
+- Visión: salida topada en 4.500 tokens → **~US$0,012–0,015 por llamada**.
+- El costo real de cada llamada sale en la telemetría del HUD (`usage.costUsd`).
 
 **Reglas para probar:**
 
 1. **Comprobar la llave gratis:** `curl -s https://trytridi.com/api/pid-analyze` devuelve `"configured": true` sin llamar a OpenRouter.
 2. **Probar el parser y el render sin IA:** `npm --prefix physics run check` y los planos de ejemplo cuestan US$0. La IA solo se prueba cuando cambia el prompt, el esquema o el modelo.
-3. **Una llamada por cambio, no por iteración:** con un plano chico (pocos tags) y guardando la respuesta JSON para comparar después, en vez de volver a subir el mismo archivo.
-4. **Nada de loops ni pruebas automáticas contra producción:** ningún E2E ni script debe hacer `POST /api/pid-analyze` real.
-5. **Tope duro en OpenRouter:** poner un *credit limit* a la llave en el panel de OpenRouter (Keys → editar). Es la única defensa que no depende del código.
+3. **Una llamada por cambio, no por iteración:** con un plano chico; repetir la subida sale de caché.
+4. **Nada de loops ni pruebas automáticas contra producción:** ningún E2E ni script hace `POST /api/pid-analyze` real (los tests usan un `fetch` falso).
 
-**Riesgo abierto:** el endpoint es público (`Access-Control-Allow-Origin: *`, sin límite de frecuencia ni autenticación). Cualquiera que lo descubra puede gastar la cuota. Mitigaciones pendientes: límite de frecuencia por IP en Cloudflare (*Security → WAF → Rate limiting rules*) para `/api/pid-analyze`, restringir el origen a `trytridi.com` y caché por hash del archivo.
+**Defensas contra abuso (el endpoint es público):**
+
+| Capa | Qué frena | Estado |
+| --- | --- | --- |
+| Origen permitido en `functions/api/pid-analyze.js` (`trytridi.com`, previews `*.tridi-18p.pages.dev`, `localhost`) | Que otra web use nuestra cuota desde el navegador de sus visitantes (403 `origin_not_allowed`) | ✅ en código |
+| Topes de payload (80 tags, 1.200 caracteres de notas, 6 MiB de imagen, `max_tokens`) | Llamadas caras | ✅ en código |
+| Caché por hash en el navegador | Pagar dos veces lo mismo | ✅ en código |
+| Regla de *rate limiting* de Cloudflare para `POST /api/pid-analyze` por IP | Scripts que falsifican el `Origin` y repiten | ver abajo |
+| *Credit limit* de la llave en OpenRouter (Pastor) | Todo lo demás: es el único tope duro de dinero | pendiente (Pastor) |

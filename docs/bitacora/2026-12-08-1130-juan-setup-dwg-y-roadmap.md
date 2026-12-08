@@ -52,3 +52,13 @@ Seguir el handoff de regreso: dejar la Mac nueva lista, transcribir el audio de 
 - Riesgo encontrado: el endpoint es público (CORS `*`, sin límite de frecuencia ni autenticación).
 - Escritas las reglas de prueba y las mitigaciones pendientes en `infra-and-security.md` §9. Corregido `industrial-calidad-y-escala.md`: la plantilla de batching es la ruta sin IA; la narrativa con IA de producción aún no está validada con ZAKA.
 - Sigue: credit limit en la llave de OpenRouter (Juan, en el panel), rate limiting en Cloudflare, caché por hash del archivo y una sola llamada medida con el Horno.
+
+## Prompt: cerrar pendientes de OpenRouter (código, Cloudflare, mensaje a Pastor)
+
+- **Corrección de costos:** el modo texto ya manda como mucho 80 tags y 60 líneas con `max_tokens: 3000` → ≤ ~US$0,009 por llamada sin importar el tamaño del plano. Mi estimado anterior (US$0,05–0,07 para 3.000 tags) estaba mal. Visión ≈ US$0,012–0,015.
+- **Caché en el navegador (`060cace`, `physics/src/pid_assembler.js`, código de Pastor):** `callHybridPidApi` guarda las respuestas buenas en `localStorage` con clave SHA-256 del payload (últimas 12). Repetir el mismo archivo con las mismas opciones no cobra; los errores no se guardan. Test con `fetch` falso en `check-assembler.mjs`.
+- **Origen permitido (`3a6fa44`, `functions/api/pid-analyze.js`):** solo `trytridi.com`, previews `*.tridi-18p.pages.dev` y `localhost`; lo demás recibe 403 `origin_not_allowed`. CORS ya no es `*`. Probado en Node con origen ajeno, sin origen y con trytridi.com, sin llave (US$0). El HUD muestra "desde caché, sin costo".
+- `infra-and-security.md` §9 reescrita con costos corregidos y la tabla de defensas.
+- Checks de physics y web + build: pasan. No verificado en navegador el HUD con caché: necesita una respuesta real de IA (localmente no hay `.env`).
+- **Rate limiting en Cloudflare:** `wrangler login` no da permisos de WAF; se hace desde el dashboard en el panel del navegador. Esperando a que Juan inicie sesión.
+- **Pastor:** mensaje de WhatsApp para poner *credit limit* a la llave en OpenRouter y avisarle del cambio en `pid_assembler.js`.
