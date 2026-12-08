@@ -129,3 +129,8 @@ Seguir el handoff de regreso: dejar la Mac nueva lista, transcribir el audio de 
 - El fallo del correo (21:04) fue por la llave: Pastor no la había agregado. Ya la agregó: relanzado el job, sincronizó `Torpass/tridi` (`dab45ee`) sin `yc/` ni `docs/reuniones/`. Vercel sirve el mismo bundle que trytridi.com (`index-E4QsA_N9.js`).
 - Encontrado: en Vercel `/industrial` (y cualquier ruta que no sea `/`) daba 404 al entrar directo o recargar, porque `vercel.json` no tenía la redirección SPA que Cloudflare Pages hace sola. Agregado `rewrites` → `/index.html` (Vercel sirve primero los archivos reales, así que los assets no cambian).
 - No se manda el mensaje del roadmap al equipo: Juan lo hará cuando termine las iteraciones.
+
+## Prompt: Pastor confirmó la llave; la aplicación de Vercel se perdió
+
+- Pastor confirmó que agregó la deploy key (ya verificado con la sincronización `dab45ee`).
+- La aplicación a Vercel no se puede recuperar: Vercel no muestra aplicaciones pasadas, no hubo correo con el contenido y Pastor no tiene copia. Anotado en `yc/aplicaciones/README.md`, con la lección de guardar `respuestas.md` el mismo día del envío.
