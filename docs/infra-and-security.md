@@ -237,7 +237,7 @@ dig @1.1.1.1 +short DS trytridi.com
 | Origen permitido en `functions/api/pid-analyze.js` (`trytridi.com`, previews `*.tridi-18p.pages.dev`, el espejo `tridi-alpha.vercel.app` —que no tiene API propia y llama a la de producción— y `localhost`) | Que otra web use nuestra cuota desde el navegador de sus visitantes (403 `origin_not_allowed`) | ✅ en código |
 | Topes de payload (80 tags, 1.200 caracteres de notas, 6 MiB de imagen, `max_tokens`) | Llamadas caras | ✅ en código |
 | Caché por hash en el navegador | Pagar dos veces lo mismo | ✅ en código |
-| Regla de *rate limiting* de Cloudflare para `POST /api/pid-analyze` por IP | Scripts que falsifican el `Origin` y repiten | decidido usar la regla gratis (`S-6`): ver abajo |
+| Regla de *rate limiting* de Cloudflare para `POST /api/pid-analyze` por IP | Scripts que falsifican el `Origin` y repiten | ✅ activa desde el 8 dic (`AI endpoint rate limit`; la 4.ª petición en 10 s recibe `1015`) |
 | *Credit limit* de la llave en OpenRouter (Pastor) | Todo lo demás: es el único tope duro de dinero | pendiente (Pastor) |
 
 **Estado en producción (8 dic 2026, tras el ship `8ab2c58`):** origen permitido activo (otro origen o sin origen → 403). La IA no funcionaba desde antes porque **OpenRouter retiró `google/gemini-2.5-flash`** (respuesta 404 "no provider serves this model anymore"), no por la llave. Se cambió a `anthropic/claude-haiku-5.5` con respaldo en `models[]`. Cloudflare tapa los 502 de la función con su propia página; por eso los fallos de OpenRouter ahora salen como 503 JSON con `upstreamStatus` y quedan en *Workers & Pages → tridi → deployment → Functions → Real-time logs*.

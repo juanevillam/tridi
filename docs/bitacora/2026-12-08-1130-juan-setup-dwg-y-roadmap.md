@@ -97,3 +97,8 @@ Seguir el handoff de regreso: dejar la Mac nueva lista, transcribir el audio de 
 - **Cloudflare:** decidido usar la regla gratis (no Pro). No pude aplicarla: la extensión de Chrome dejó de conectar. Pasos exactos en `infra-and-security.md` §9 (`S-6`).
 - **DWG:** decidido convertir en el servidor (`J-8`), registrado en ROADMAP e `industrial-calidad-y-escala.md`. La implementación queda para la sesión del roadmap.
 - Sigue sin ship: el modo automático bloqueó `scripts/ship.sh` sin un OK explícito en el mensaje.
+
+## Prompt: aplicación a Vercel, regla de Cloudflare desde Chrome, llave del espejo
+
+- **Cloudflare (`S-6`) hecho** desde el Chrome de Juan: la regla gratis pasó de "Leaked credential check" a `AI endpoint rate limit` (`POST /api/pid-analyze`, IP, 3 cada 10 s, Block 10 s). Probado con un origen ajeno (sin costo): la 4.ª petición recibe `error code: 1015`. La 5.ª y la 6.ª pasaron igual: el conteo es aproximado por centro de datos.
+- **Aplicación a Vercel:** no estaba documentada en ningún lado. Agregada una fila con `TODO(juan)` en `yc/aplicaciones/README.md`. Si se enlazó `juanevillam/tridi`, ahora da 404: cambiar el enlace al espejo `Torpass/tridi`, no reabrir el repo privado.
