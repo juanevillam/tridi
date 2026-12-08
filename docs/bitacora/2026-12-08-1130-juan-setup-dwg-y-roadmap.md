@@ -115,3 +115,11 @@ Seguir el handoff de regreso: dejar la Mac nueva lista, transcribir el audio de 
 - Leída la aplicación W27 en `apply.ycombinator.com` (Chrome de Juan). Las 23 respuestas de las secciones Founders, Company, Progress, Idea, Equity y Curious coinciden palabra por palabra con `yc/yc-w27-reference.md`, igual que las de "hack" y "most impressive" de cada fundador.
 - Agregada la §2b con lo que faltaba (cosas construidas, premios, programas, experiencia), **sin** teléfonos, correos ni fechas de nacimiento, porque el repo es público.
 - Notas para la entrevista: el formulario enlaza `tridi-alpha.vercel.app` como URL y producto, y dice *live and open source*: el espejo de Vercel debe seguir al día y el código abierto hasta la decisión.
+
+## Prompt: llave del espejo creada, ship, mensajes al equipo
+
+- Juan creó la deploy key: `MIRROR_DEPLOY_KEY` está en los secretos (21:01 UTC) y le mandó la llave pública a Pastor.
+- **Ship `c7a2dcc`:** servicio de video, workflow del espejo, regla de Cloudflare y la verificación de la aplicación YC. Deploy a Cloudflare OK.
+- El primer "Sync public mirror" falló con `Permission denied (publickey)`: es lo esperado hasta que Pastor agregue la llave en `Torpass/tridi`. Después: `gh run rerun 48161028993` o "Run workflow" en Actions.
+- El repo sigue público por decisión de Juan; a futuro se separará en uno público y uno privado.
+- Mensajes para Pastor (aplicación completa de Vercel) y para el equipo (roadmap actual).
