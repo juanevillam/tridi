@@ -160,6 +160,15 @@ export const { T, t, A } = dict({
     es: 'Imprimir / Guardar PDF',
     en: 'Print / Save PDF',
   },
+  vpZoomIn: { es: 'Acercar', en: 'Zoom in' },
+  vpZoomOut: { es: 'Alejar', en: 'Zoom out' },
+  vpFit: { es: 'Ajustar el plano completo', en: 'Fit the whole drawing' },
+  vpFitShort: { es: 'Ajustar', en: 'Fit' },
+  vpFullscreen: { es: 'Pantalla completa', en: 'Fullscreen' },
+  vpHint: {
+    es: 'Arrastra para moverte · pellizca o Ctrl + rueda para hacer zoom',
+    en: 'Drag to pan · pinch or Ctrl + scroll to zoom',
+  },
   heroDiagramBar: {
     es: 'ESQUEMA P&ID 2D INTERACTIVO Y ENCLAVAMIENTOS EN VIVO · ANSI/ISA-5.1',
     en: 'LIVE INTERACTIVE 2D P&ID SCHEMATIC & INTERLOCKS · ANSI/ISA-5.1',

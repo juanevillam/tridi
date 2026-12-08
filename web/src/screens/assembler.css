@@ -336,6 +336,131 @@
   max-height: 360px;
 }
 
+/* Pan / zoom viewport around the plant-sized schematic (web/src/pid-viewport.js) */
+#asm-svg-holder.pid-vp {
+  position: relative;
+  height: clamp(420px, 68vh, 780px);
+  overflow: hidden;
+  border: 1px solid rgb(241 243 238 / 0.08);
+  border-radius: 8px;
+  background: #0b0d11;
+  cursor: grab;
+  touch-action: pan-y; /* one finger still scrolls the page vertically; pinch/drag handled in JS */
+  user-select: none;
+}
+
+#asm-svg-holder.pid-vp.is-zoomed {
+  touch-action: none; /* zoomed in: one finger pans the drawing */
+}
+
+#asm-svg-holder.pid-vp.is-panning {
+  cursor: grabbing;
+}
+
+#asm-svg-holder.pid-vp:fullscreen,
+#asm-svg-holder.pid-vp.is-pseudo-full {
+  height: 100vh;
+  height: 100dvh;
+  border-radius: 0;
+  touch-action: none;
+}
+
+#asm-svg-holder.pid-vp.is-pseudo-full {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+
+.pid-vp-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.pid-vp-stage .asm-pid-svg {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.pid-vp-controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgb(10 12 16 / 0.86);
+}
+
+.pid-vp-controls button {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: rgb(241 243 238 / 0.06);
+  color: var(--ink);
+  font: 600 13px/1 var(--mono);
+  cursor: pointer;
+}
+
+.pid-vp-controls button:hover,
+.pid-vp-controls button:focus-visible {
+  border-color: var(--signal);
+  outline: none;
+}
+
+.pid-vp-zoom {
+  min-width: 44px;
+  padding: 0 4px;
+  font: 500 11px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--muted);
+}
+
+.pid-vp-hint {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  z-index: 2;
+  margin: 0;
+  font: 500 10.5px/1.2 var(--mono);
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+@media (max-width: 860px) {
+  #asm-svg-holder.pid-vp {
+    height: clamp(360px, 62svh, 560px);
+  }
+}
+
+@media print {
+  #asm-svg-holder.pid-vp {
+    height: auto;
+    overflow: visible;
+  }
+
+  .pid-vp-stage {
+    position: static;
+    transform: none !important;
+  }
+
+  .pid-vp-stage .asm-pid-svg {
+    width: 100% !important;
+    height: auto !important;
+  }
+}
+
 /* Dynamic 2D P&ID SVG piping & interactive ISA-5.1 nodes */
 .asm-svg-edge {
   stroke: #505866;

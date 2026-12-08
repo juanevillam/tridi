@@ -1987,10 +1987,22 @@ html.is-landing.lenis body {
   display: none !important;
 }
 
+/* Phones: each chapter is one LARGE viewport (browser bars hidden) so scroll-snap lands on a full
+   screen with no strip of the next chapter showing below the card, and the sticky frame is the
+   DYNAMIC viewport so every card sits on the visible bottom edge whether Safari's bar is expanded
+   or collapsed. Only the sticky frame follows the bar; chapter heights (scroll positions) and the
+   fixed canvas (.film, 100lvh) never resize, so there is no scroll jump and no canvas clear. */
 @media (max-width: 860px) {
+  .hero,
   .capture,
   .gym,
   .policy {
     height: 100svh;
+    height: 100lvh;
+  }
+
+  .landing .sticky {
+    height: 100svh;
+    height: 100dvh;
   }
 }

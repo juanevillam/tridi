@@ -61,19 +61,22 @@ function hasMeaningfulCoordinates(nodes) {
  * Uses true blueprint (x, y) coordinates when available with deterministic repulsion relaxation,
  * or falls back to a clean 5-lane ISA process flow layout for coordinate-less blueprints.
  */
-export function buildPidDiagramLayout(dag, { width = 940 } = {}) {
+export function buildPidDiagramLayout(dag, { width: minWidth = 940 } = {}) {
   const rawNodes = Array.isArray(dag?.nodes) ? dag.nodes : [];
   const rawEdges = Array.isArray(dag?.edges) ? dag.edges : [];
   const count = rawNodes.length;
 
-  // Adaptive canvas height so 8-node mixers stay compact and 48-node pilot plants stay legible.
-  const height = count <= 12 ? 410 : count <= 24 ? 510 : count <= 36 ? 590 : 660;
+  // The canvas GROWS with the plant instead of squeezing it: small mixers keep the compact
+  // 940-wide card, while real ZAKA drawings (hundreds of tags) get a canvas sized so every symbol
+  // keeps its readable footprint (~1 cell per tag). The web viewer pans/zooms it (pid-viewport.js).
+  const baseHeight = count <= 12 ? 410 : count <= 24 ? 510 : count <= 36 ? 590 : 660;
   const padX = 64;
   const padTop = 62;
   const padBottom = 48;
-  const usableW = Math.max(240, width - padX * 2);
-  const usableH = Math.max(180, height - padTop - padBottom);
-
+  const minGapX = count > 30 ? 80 : 94;
+  const minGapY = count > 30 ? 58 : 74;
+  let width = minWidth;
+  let height = baseHeight;
   const useCoords = hasMeaningfulCoordinates(rawNodes);
   let positioned = [];
 
@@ -92,6 +95,15 @@ export function buildPidDiagramLayout(dag, { width = 940 } = {}) {
     }
     const spanX = Math.max(0.01, maxX - minX);
     const spanY = Math.max(0.01, maxY - minY);
+
+    // Keep the drawing's own aspect ratio and give each tag ~1.35 x 1.5 of its minimum gap.
+    const aspect = Math.min(3.2, Math.max(0.6, spanX / spanY));
+    const area = count * (minGapX * 1.35) * (minGapY * 1.5);
+    const fitW = Math.sqrt(area * aspect);
+    width = Math.max(minWidth, Math.round(fitW + padX * 2));
+    height = Math.max(baseHeight, Math.round(area / fitW + padTop + padBottom));
+    const usableW = width - padX * 2;
+    const usableH = height - padTop - padBottom;
 
     positioned = rawNodes.map((n, idx) => {
       const spec = getVisualSpec(n);
@@ -114,9 +126,7 @@ export function buildPidDiagramLayout(dag, { width = 940 } = {}) {
     });
 
     // Deterministic overlap relaxation: guarantees readable spacing without scrambling topology.
-    const minGapX = count > 30 ? 80 : 94;
-    const minGapY = count > 30 ? 58 : 74;
-    const iterations = 48;
+    const iterations = count > 300 ? 28 : 48; // O(n^2) per pass: fewer passes for 300+ tag plants
     for (let iter = 0; iter < iterations; iter++) {
       for (let i = 0; i < positioned.length; i++) {
         for (let j = i + 1; j < positioned.length; j++) {
@@ -162,16 +172,33 @@ export function buildPidDiagramLayout(dag, { width = 940 } = {}) {
     }
     const activeLanes = lanes.filter((arr) => arr.length > 0);
     const colCount = Math.max(1, activeLanes.length);
+    // Rows per sub-column grow with the plant (6 for pilot plants, ~sqrt for 400-tag drawings).
+    const maxPerCol = Math.max(6, Math.ceil(Math.sqrt(count / 2)));
+    const subColW = 86;
+    const laneGap = 70;
+    const laneWidths = activeLanes.map((laneNodes) => Math.ceil(laneNodes.length / maxPerCol) * subColW);
+    const packedW = laneWidths.reduce((a, b) => a + b, 0) + laneGap * (colCount - 1) + padX * 2;
+    width = Math.max(minWidth, packedW);
+    const tallest = Math.min(maxPerCol, Math.max(...activeLanes.map((l) => l.length), 1));
+    height = Math.max(baseHeight, padTop + padBottom + (tallest - 1) * 78);
+    const usableW = width - padX * 2;
+    const usableH = height - padTop - padBottom;
+    // Small plants spread lanes evenly across the card; big ones pack lanes by their real width.
+    const spread = packedW <= minWidth;
+    let cursor = padX;
     activeLanes.forEach((laneNodes, colIdx) => {
-      const laneCenterX =
-        colCount === 1 ? width / 2 : padX + (colIdx / (colCount - 1)) * usableW;
-      const maxPerCol = 6;
+      const laneCenterX = spread
+        ? colCount === 1
+          ? width / 2
+          : padX + (colIdx / (colCount - 1)) * usableW
+        : cursor + laneWidths[colIdx] / 2;
+      cursor += laneWidths[colIdx] + laneGap;
       const subCols = Math.ceil(laneNodes.length / maxPerCol);
       laneNodes.forEach((n, idx) => {
         const subCol = Math.floor(idx / maxPerCol);
         const rowInSub = idx % maxPerCol;
         const rowsHere = Math.min(maxPerCol, laneNodes.length - subCol * maxPerCol);
-        const offsetX = subCols > 1 ? (subCol - (subCols - 1) / 2) * 86 : 0;
+        const offsetX = subCols > 1 ? (subCol - (subCols - 1) / 2) * subColW : 0;
         const cy =
           rowsHere === 1
             ? padTop + usableH / 2
@@ -317,7 +344,7 @@ export function renderPidSchematicSvg(
     compact = false,
   } = {},
 ) {
-  const layout = buildPidDiagramLayout(dag, { width: 940 });
+  const layout = buildPidDiagramLayout(dag);
   const activeSet = new Set(activeTags);
   const faultSet = new Set(faultTags);
   const selectedNeighbors = new Set();
@@ -383,7 +410,7 @@ export function renderPidSchematicSvg(
 
   const svgClass = compact ? 'asm-pid-svg asm-pid-svg--compact' : 'asm-pid-svg asm-pid-svg--dynamic';
   return `
-    <svg class="${svgClass}" viewBox="0 0 ${layout.width} ${layout.height}" role="img" aria-label="${esc(ariaLabel)}" data-node-count="${layout.nodes.length}" data-edge-count="${layout.edges.length}">
+    <svg class="${svgClass}" viewBox="0 0 ${layout.width} ${layout.height}" data-w="${layout.width}" data-h="${layout.height}" role="img" aria-label="${esc(ariaLabel)}" data-node-count="${layout.nodes.length}" data-edge-count="${layout.edges.length}">
       <defs>
         <pattern id="pid-grid-${uid}" width="28" height="28" patternUnits="userSpaceOnUse">
           <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgb(241 243 238 / 0.04)" stroke-width="1"/>

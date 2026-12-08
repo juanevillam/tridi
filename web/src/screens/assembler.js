@@ -21,6 +21,7 @@ import {
 import { appHeaderHTML, mountAppHeader } from '../header.js';
 import { lang, onLang } from '../i18n.js';
 import { A, T, t, title } from './strings/assembler.js';
+import { attachPidViewport, createPidView } from '../pid-viewport.js';
 
 export { title };
 
@@ -163,6 +164,9 @@ export function mount(root) {
   let pdfPageCount = 1;
   let pdfPageNumber = 1;
   let selectedTag = null;
+  const pidView = createPidView(); // pan/zoom camera of the 2D schematic, kept across re-renders
+  let detachViewport = () => {};
+  let focusTagOnRender = null;
   let pidTab = 'p1io'; // 'p1io' | 'p3' | 'p2'
   let plcDialect = 'scl'; // 'scl' | 'l5k'
   let cadPreset = 'luigi_lab4';
@@ -804,8 +808,24 @@ export function mount(root) {
           </div>
         </details>`;
 
+      detachViewport();
+      detachViewport = attachPidViewport(contentEl.querySelector('#asm-svg-holder'), pidView, {
+        focusTag: focusTagOnRender,
+        labels: {
+          zoomIn: t('vpZoomIn'),
+          zoomOut: t('vpZoomOut'),
+          fit: t('vpFit'),
+          fitShort: t('vpFitShort'),
+          fullscreen: t('vpFullscreen'),
+          hint: t('vpHint'),
+        },
+      });
+      focusTagOnRender = null;
+
       const selectTag = (nextTag, { scrollToHero = false } = {}) => {
         selectedTag = selectedTag === nextTag ? null : nextTag;
+        // Picked from a table or a link: bring it into view. Picked on the drawing: keep the camera.
+        if (selectedTag && scrollToHero) focusTagOnRender = selectedTag;
         render();
         if (selectedTag && scrollToHero) {
           const hero = contentEl.querySelector('#asm-hero-schematic');
@@ -1144,6 +1164,7 @@ export function mount(root) {
   });
 
   return () => {
+    detachViewport();
     clearInterval(ticker);
     clearTimeout(copyTimer);
     clearPreviewUrl();
