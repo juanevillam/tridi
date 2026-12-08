@@ -90,3 +90,10 @@ Seguir el handoff de regreso: dejar la Mac nueva lista, transcribir el audio de 
 - **Servidor de video (`S-3a`):** `data/service.sh` instala un agente `launchd` (arranca al iniciar sesión, se reinicia, `caffeinate`). Instalado y corriendo. El túnel no conectaba (530) porque esta red bloquea QUIC: forzado `--protocol http2`. `health: ok` desde internet y gist actualizado. Instalado `cloudflared` 2026.12.0 con brew.
 - **Cloudflare (`S-6`):** Pro se cobra por dominio y solo sube de 1 a 2 reglas; no vale la pena para esto. Recomendado reemplazar la regla gratis "Leaked credential check" (sin login en trytridi.com). Pide el OK de Juan porque apaga una protección.
 - **DWG (`J-8`):** recomendado convertir en el servidor con `dwg2dxf` como programa aparte (sin riesgo GPL, US$0). Tabla en `industrial-calidad-y-escala.md` §3.
+
+## Prompt: repo privado, llave del espejo, Cloudflare, DWG
+
+- Juan pasó `juanevillam/tridi` a privado: verificado (`yc/README.md` sin sesión → 404). La aplicación a YC solo enlaza perfiles de GitHub; `yc/legal-y-equity.md` siempre lo planeó privado. Lo público es el espejo `Torpass/tridi`. `S-4` cerrada.
+- **Cloudflare:** decidido usar la regla gratis (no Pro). No pude aplicarla: la extensión de Chrome dejó de conectar. Pasos exactos en `infra-and-security.md` §9 (`S-6`).
+- **DWG:** decidido convertir en el servidor (`J-8`), registrado en ROADMAP e `industrial-calidad-y-escala.md`. La implementación queda para la sesión del roadmap.
+- Sigue sin ship: el modo automático bloqueó `scripts/ship.sh` sin un OK explícito en el mensaje.

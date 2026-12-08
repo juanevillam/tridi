@@ -72,7 +72,7 @@
 
 ## 3. Decisiones pendientes
 
-- **Leer `.dwg` directo (`J-8`). Recomendación: sí, convirtiendo en el servidor.** El usuario sube el `.dwg` y no nota nada distinto: el servidor lo pasa a `.dxf` con `dwg2dxf` (LibreDWG) y el navegador sigue con el parser de siempre.
+- **Leer `.dwg` directo (`J-8`). Decidido por Juan (8 dic): sí, convirtiendo en el servidor (opción B).** El usuario sube el `.dwg` y no nota nada distinto: el servidor lo pasa a `.dxf` con `dwg2dxf` (LibreDWG) y el navegador sigue con el parser de siempre.
 
   | Opción | Legal | Costo | Técnico | Veredicto |
   | --- | --- | --- | --- | --- |
