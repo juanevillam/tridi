@@ -121,6 +121,11 @@ export const { T, t, A } = dict({
     es: '{tags} tags · conexiones inferidas',
     en: '{tags} tags · inferred connections',
   },
+  // Same file uploaded again: the AI answer came from the browser cache, nothing was billed.
+  aiUsageCached: {
+    es: 'desde caché, sin costo',
+    en: 'from cache, no charge',
+  },
   pidFaultSensorBtn: {
     es: '⚡ Falla: Alarma / Sensor',
     en: '⚡ Fault: Sensor / Interlock',

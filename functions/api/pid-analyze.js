@@ -13,12 +13,27 @@ const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const MAX_PAYLOAD_BYTES = 6 * 1024 * 1024; // 6 MiB safety cap for base64 images
 const REQUEST_TIMEOUT_MS = 45_000;
 
-const CORS_HEADERS = {
-  'Access-Control-Allow-Origin': '*',
+const BASE_HEADERS = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type',
   'Content-Type': 'application/json; charset=utf-8',
+  Vary: 'Origin',
 };
+
+// Every call is billed to the OpenRouter key, so only Tridi's own pages may call it from a browser.
+// Production, Cloudflare Pages preview deploys (<hash>.tridi-18p.pages.dev) and local dev servers.
+// A script can forge Origin, so this stops other websites, not determined abusers: the Cloudflare
+// rate-limiting rule and the key's credit limit cover those (docs/infra-and-security.md §9).
+const ALLOWED_ORIGIN_RE =
+  /^https:\/\/((www\.)?trytridi\.com|([a-z0-9-]+\.)?tridi-18p\.pages\.dev)$|^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
+
+export function isAllowedOrigin(origin) {
+  return typeof origin === 'string' && ALLOWED_ORIGIN_RE.test(origin);
+}
+
+function corsHeaders(origin) {
+  return isAllowedOrigin(origin) ? { ...BASE_HEADERS, 'Access-Control-Allow-Origin': origin } : { ...BASE_HEADERS };
+}
 
 /**
  * Shared request processor usable both in Cloudflare Pages Functions (`onRequestPost`)
@@ -155,7 +170,7 @@ export async function handlePidAnalyzePayload(body, env = {}) {
       data: {
         ok: false,
         errorCode: isAbort ? 'timeout' : 'analysis_failed',
-        message: isAbort ? 'OpenRouter analysis timed out after 28 s.' : String(err?.message || err),
+        message: isAbort ? `OpenRouter analysis timed out after ${REQUEST_TIMEOUT_MS / 1000} s.` : String(err?.message || err),
       },
     };
   } finally {
@@ -163,8 +178,9 @@ export async function handlePidAnalyzePayload(body, env = {}) {
   }
 }
 
-export function onRequestOptions() {
-  return new Response(null, { status: 204, headers: CORS_HEADERS });
+export function onRequestOptions(context) {
+  const origin = context?.request?.headers?.get('origin') || '';
+  return new Response(null, { status: 204, headers: corsHeaders(origin) });
 }
 
 export function onRequestGet(context) {
@@ -179,7 +195,7 @@ export function onRequestGet(context) {
     {
       status: 405,
       headers: {
-        ...CORS_HEADERS,
+        ...corsHeaders(context.request?.headers?.get('origin') || ''),
         Allow: 'POST, OPTIONS',
       },
     },
@@ -188,11 +204,20 @@ export function onRequestGet(context) {
 
 export async function onRequestPost(context) {
   const { request, env } = context;
+  const origin = request.headers.get('origin') || '';
+  const headers = corsHeaders(origin);
+  // Browsers always send Origin on a POST from fetch(), so a missing or foreign Origin is not our UI.
+  if (!isAllowedOrigin(origin)) {
+    return new Response(
+      JSON.stringify({ ok: false, errorCode: 'origin_not_allowed', message: 'This endpoint only serves trytridi.com.' }),
+      { status: 403, headers },
+    );
+  }
   const contentLength = Number(request.headers.get('content-length') || 0);
   if (contentLength > MAX_PAYLOAD_BYTES) {
     return new Response(
       JSON.stringify({ ok: false, errorCode: 'payload_too_large', message: 'Blueprint payload exceeds 6 MB limit.' }),
-      { status: 413, headers: CORS_HEADERS },
+      { status: 413, headers },
     );
   }
 
@@ -202,13 +227,13 @@ export async function onRequestPost(context) {
   } catch {
     return new Response(
       JSON.stringify({ ok: false, errorCode: 'invalid_json', message: 'Request body must be valid JSON.' }),
-      { status: 400, headers: CORS_HEADERS },
+      { status: 400, headers },
     );
   }
 
   const result = await handlePidAnalyzePayload(body, env);
   return new Response(JSON.stringify(result.data), {
     status: result.status,
-    headers: CORS_HEADERS,
+    headers,
   });
 }

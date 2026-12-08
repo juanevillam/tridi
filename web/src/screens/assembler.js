@@ -632,7 +632,7 @@ export function mount(root) {
       currentSteps = getPlantSequenceSteps(dag, docs, activeAiSpec);
       const liveSig = getLiveDiagramSignals(dag, currentSteps);
       const usageSummary = activeAiUsage
-        ? `${activeAiUsage.model} · 1 call · ${activeAiUsage.totalTokens.toLocaleString('en-US')} tok · $${Number(activeAiUsage.costUsd || 0).toFixed(4)} · ${(Number(activeAiUsage.latencyMs || 0) / 1000).toFixed(1)}s`
+        ? `${activeAiUsage.model} · ${activeAiUsage.cached ? T('aiUsageCached') : '1 call'} · ${activeAiUsage.totalTokens.toLocaleString('en-US')} tok · $${Number(activeAiUsage.costUsd || 0).toFixed(4)} · ${(Number(activeAiUsage.latencyMs || 0) / 1000).toFixed(1)}s`
         : '';
 
       contentEl.innerHTML = `
