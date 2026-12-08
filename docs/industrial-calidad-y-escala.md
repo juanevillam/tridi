@@ -26,7 +26,7 @@
 
 ### Lo que está mal o es engañoso (en orden de gravedad)
 
-1. **La narrativa de control y la matriz causa-efecto son una plantilla de batching.** Para el horno F-404-G el FDS dice "tara de báscula y dosificación gravimétrica", "agitación", "descarga a empacadora". Eso es falso para un horno. Sin `OPENROUTER_API_KEY` en producción (`P-1`), todo DXF cae en esa plantilla. **Un ingeniero lo descarta en la página 3.** → tarea `J-9`.
+1. **La narrativa de control y la matriz causa-efecto son una plantilla de batching.** Para el horno F-404-G el FDS dice "tara de báscula y dosificación gravimétrica", "agitación", "descarga a empacadora". Eso es falso para un horno. Esto pasa sin IA (local, o si la llamada falla). En producción la llave ya está activa (`P-1`), así que trytridi.com genera la narrativa con IA, pero esa salida todavía no la validamos con los planos de ZAKA. **Un ingeniero lo descarta en la página 3.** → tarea `J-9`.
 2. **Las tuberías son inferidas, no leídas.** Si el dibujo no trae extremos de línea etiquetados (los planos reales nunca los traen), el parser encadena los tags de izquierda a derecha. Antes el HUD decía "120 lines" como si fueran reales; desde hoy dice "conexiones inferidas". Leer la tubería real (unir `LINE`/`LWPOLYLINE` a los símbolos por geometría) es `J-10`.
 3. **El schedule no está agrupado por lazo.** Un ingeniero lee por lazo (`TT-1807G`, `TI-1807G`, `TAHH-1807G`, `TIC-1807G` juntos) y por área; hoy salen en el orden en que aparecen en el archivo.
 4. **Falta lo que el plano sí dice y no leemos:** número de línea (`8" P 008 001 AA1`), servicio, rangos (`0-300 PSI`, `0-300 °F`), notas, título y número de plano (`PP-002032-011-16201-D0028`). Todo está en el DXF como texto.

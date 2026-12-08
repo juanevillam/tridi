@@ -44,3 +44,11 @@ Seguir el handoff de regreso: dejar la Mac nueva lista, transcribir el audio de 
 
 - Juan: aprobar y `scripts/ship.sh` de la rama; avisar a Pastor del cambio en `pid_assembler.js`; decidir la licencia para `J-8`; `J-9` (narrativa por proceso real) y `J-10` (tuberías reales) antes de mostrarle el FDS a un ingeniero independiente (`A-3`, Ale).
 - Levantar el servidor de video (`data/serve.sh`) y medir el lag de la cámara por QR (`J-13`).
+
+## Prompt: OPENROUTER_API_KEY ya está en Cloudflare (probar sin quemar cuota)
+
+- Confirmado gratis: `GET https://trytridi.com/api/pid-analyze` → `configured: true`. `P-1` marcado como hecho en el ROADMAP.
+- Revisado el costo: cada subida de `.dxf`/`.pdf` hace 1 llamada de texto y cada imagen 1 de visión; no hay caché por archivo. Salida topada en 4.500 tokens (~US$0,011); un plano de ~120 tags ≈ US$0,01 y uno de 3.000 ≈ US$0,05–0,07.
+- Riesgo encontrado: el endpoint es público (CORS `*`, sin límite de frecuencia ni autenticación).
+- Escritas las reglas de prueba y las mitigaciones pendientes en `infra-and-security.md` §9. Corregido `industrial-calidad-y-escala.md`: la plantilla de batching es la ruta sin IA; la narrativa con IA de producción aún no está validada con ZAKA.
+- Sigue: credit limit en la llave de OpenRouter (Juan, en el panel), rate limiting en Cloudflare, caché por hash del archivo y una sola llamada medida con el Horno.

@@ -80,7 +80,7 @@
 - [ ] **`J-11` · Juan · FDS por capas para planos grandes:** resumen de 1 página + un capítulo por lazo + tablas completas como anexos CSV/Excel (449 tags hoy ≈ 32 páginas de tabla plana).
 - [ ] **`J-12` · Juan · Juego de hojas = proyecto:** subir varias hojas, unir tags repetidos y resolver flechas de continuación (así llega una planta completa).
 - [ ] **`J-8` · Juan · Aceptar `.dwg` directo en el Assembler:** LibreDWG es **GPL-3.0**; decidir antes entre conversión en servidor, pedir `.dxf`/`.pdf` o SDK comercial (ver §3 de [`industrial-calidad-y-escala.md`](industrial-calidad-y-escala.md)).
-- [ ] **`P-1` · Pastor + Juan · `OPENROUTER_API_KEY` en Cloudflare Pages (`tridi`)** y *Retry deployment*, para activar la ruta con IA en `trytridi.com`.
+- [x] **`P-1` · Pastor + Juan · `OPENROUTER_API_KEY` en Cloudflare Pages (`tridi`)**: activa en producción (confirmado el 8 dic con `GET /api/pid-analyze` → `configured: true`, sin gastar). Reglas para probar sin quemar cuota en [`infra-and-security.md`](infra-and-security.md) §9.
 - [ ] **`P-2` · Pastor · Plano en 3D desde el plano subido + escena multi-silo (22 silos → 6 empacadoras):** conectar "Abrir simulación 3D" al XML MuJoCo compilado del plano cargado. *Pastor lo está iterando en su viaje (audio del 3 dic).*
 - [ ] **`A-1` · Ale · Segunda sesión con el Ing. José González (ZAKA)** con sus planos reales (`0713(HAR)`, Horno F-404-G, Intercambiadores E-101) corriendo en `#/assembler`.
 - [ ] **`A-3` · Ale (+ Juan prepara el paquete) · Validación externa del FDS por un ingeniero de instrumentación y control independiente de ZAKA**, con rúbrica (tags, nombres, I/O, narrativa, ¿lo firmaría como borrador?). Mostrarlo **después** de `J-9` y `J-10`.

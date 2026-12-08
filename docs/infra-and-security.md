@@ -190,3 +190,29 @@ dig @1.1.1.1 +short TXT _dmarc.trytridi.com
 dig @1.1.1.1 +short MX trytridi.com
 dig @1.1.1.1 +short DS trytridi.com
 ```
+
+## 9. Costo de OpenRouter (`/api/pid-analyze`) y cómo probar sin quemar cuota
+
+`OPENROUTER_API_KEY` está activa en Cloudflare Pages (`tridi`, producción). Cada llamada es pagada, así que se prueba con cabeza.
+
+**Qué dispara una llamada pagada hoy:**
+
+- Cada subida de `.dxf` o `.pdf` vectorial en `#/assembler` hace **1 llamada de texto** (enriquecimiento de FDS). No hay caché: subir el mismo archivo dos veces cobra dos veces.
+- Cada foto (`.png`/`.jpg`/`.webp`) o PDF escaneado hace **1 llamada de visión** (imagen reducida a ≤ 1600 px).
+- Los planos de ejemplo del Assembler **no** llaman a la IA (se parsean en el navegador).
+
+**Cuánto cuesta (modelo `google/gemini-2.5-flash`: US$0,30 por millón de tokens de entrada, US$2,50 de salida):**
+
+- Salida acotada a `max_tokens: 4500` → como mucho ~US$0,011 por llamada.
+- La entrada crece con los tags enviados: un plano de ~120 tags queda en ~US$0,01 por llamada; uno de 3.000 tags puede llegar a ~US$0,05–0,07, porque hoy se mandan **todos** los nodos.
+- El costo real de cada llamada sale en la telemetría del HUD del Assembler (`usage.costUsd`).
+
+**Reglas para probar:**
+
+1. **Comprobar la llave gratis:** `curl -s https://trytridi.com/api/pid-analyze` devuelve `"configured": true` sin llamar a OpenRouter.
+2. **Probar el parser y el render sin IA:** `npm --prefix physics run check` y los planos de ejemplo cuestan US$0. La IA solo se prueba cuando cambia el prompt, el esquema o el modelo.
+3. **Una llamada por cambio, no por iteración:** con un plano chico (pocos tags) y guardando la respuesta JSON para comparar después, en vez de volver a subir el mismo archivo.
+4. **Nada de loops ni pruebas automáticas contra producción:** ningún E2E ni script debe hacer `POST /api/pid-analyze` real.
+5. **Tope duro en OpenRouter:** poner un *credit limit* a la llave en el panel de OpenRouter (Keys → editar). Es la única defensa que no depende del código.
+
+**Riesgo abierto:** el endpoint es público (`Access-Control-Allow-Origin: *`, sin límite de frecuencia ni autenticación). Cualquiera que lo descubra puede gastar la cuota. Mitigaciones pendientes: límite de frecuencia por IP en Cloudflare (*Security → WAF → Rate limiting rules*) para `/api/pid-analyze`, restringir el origen a `trytridi.com` y caché por hash del archivo.
