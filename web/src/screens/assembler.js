@@ -161,7 +161,10 @@ export function mount(root) {
   let techOpen = false;
   let sampleId = '01_batch_mixer.dxf';
   let dxfText = PID_SAMPLE_DXFS[sampleId].dxf;
-  let processGoal = '';
+  let processGoal = ''; // goal shown in the document (typed, inferred by the AI, or the sample's)
+  // Only what the user typed goes to the AI. Sending back the goal the AI inferred on the last upload
+  // changed the payload, so re-uploading the same file missed the cache and was billed again.
+  let userGoal = '';
   let uploadErrorKey = null;
   let uploadStageKey = null;
   let activeAiSpec = null;
@@ -465,7 +468,7 @@ export function mount(root) {
       const extracted = await extractBlueprintFromUpload(file, {
         apiEndpoint: pidAnalyzeEndpoint(),
         lang: lang(),
-        processGoal,
+        processGoal: userGoal,
         pdfPage,
         forceVision,
         renderPdfToImage: lazyRenderPdfToImage,
@@ -505,10 +508,9 @@ export function mount(root) {
       simState.stepIdx = 0;
       simState.faultSensor = false;
       simState.faultDrive = false;
-      if (!processGoal.trim()) {
-        processGoal =
-          extracted.processGoal || `Automated ISA-5.1 / ISA-88 engineering specification for ${file.name}`;
-      }
+      processGoal = userGoal.trim()
+        ? userGoal
+        : extracted.processGoal || `Automated ISA-5.1 / ISA-88 engineering specification for ${file.name}`;
       pidStep = 'result';
       render();
     } catch {
@@ -550,7 +552,7 @@ export function mount(root) {
                 type="text"
                 id="asm-goal-input"
                 class="asm-input"
-                value="${esc(processGoal)}"
+                value="${esc(userGoal)}"
                 ${A({ placeholder: 'dropGoalPlaceholder' })}
               />
             </div>
@@ -571,7 +573,7 @@ export function mount(root) {
         const goalIn = contentEl.querySelector('#asm-goal-input');
         if (goalIn) {
           goalIn.oninput = () => {
-            processGoal = goalIn.value;
+            userGoal = goalIn.value;
           };
         }
 
@@ -640,7 +642,7 @@ export function mount(root) {
       currentSteps = getPlantSequenceSteps(dag, docs, activeAiSpec);
       const liveSig = getLiveDiagramSignals(dag, currentSteps);
       const usageSummary = activeAiUsage
-        ? `${activeAiUsage.model} · ${activeAiUsage.cached ? T('aiUsageCached') : '1 call'} · ${activeAiUsage.totalTokens.toLocaleString('en-US')} tok · $${Number(activeAiUsage.costUsd || 0).toFixed(4)} · ${(Number(activeAiUsage.latencyMs || 0) / 1000).toFixed(1)}s`
+        ? `${activeAiUsage.model} · ${activeAiUsage.cached ? t('aiUsageCached') : '1 call'} · ${activeAiUsage.totalTokens.toLocaleString('en-US')} tok · $${Number(activeAiUsage.costUsd || 0).toFixed(4)} · ${(Number(activeAiUsage.latencyMs || 0) / 1000).toFixed(1)}s`
         : '';
 
       contentEl.innerHTML = `
