@@ -21,6 +21,13 @@ import {
 import { appHeaderHTML, mountAppHeader } from '../header.js';
 import { lang, onLang } from '../i18n.js';
 import { A, T, t, title } from './strings/assembler.js';
+
+// Only Cloudflare Pages runs functions/api/pid-analyze.js. The Vercel mirror (tridi-alpha.vercel.app)
+// serves the same build without that API, so it calls production, which allows its origin.
+function pidAnalyzeEndpoint() {
+  const host = typeof location !== 'undefined' ? location.hostname : '';
+  return host.endsWith('.vercel.app') ? 'https://trytridi.com/api/pid-analyze' : '/api/pid-analyze';
+}
 import { attachPidViewport, createPidView } from '../pid-viewport.js';
 
 export { title };
@@ -456,6 +463,7 @@ export function mount(root) {
     render();
     try {
       const extracted = await extractBlueprintFromUpload(file, {
+        apiEndpoint: pidAnalyzeEndpoint(),
         lang: lang(),
         processGoal,
         pdfPage,

@@ -21,11 +21,12 @@ const BASE_HEADERS = {
 };
 
 // Every call is billed to the OpenRouter key, so only Tridi's own pages may call it from a browser.
-// Production, Cloudflare Pages preview deploys (<hash>.tridi-18p.pages.dev) and local dev servers.
+// Production, Cloudflare Pages preview deploys (<hash>.tridi-18p.pages.dev), the Vercel mirror that
+// must stay in step with trytridi.com (tridi-alpha.vercel.app, it has no API of its own) and local dev.
 // A script can forge Origin, so this stops other websites, not determined abusers: the Cloudflare
 // rate-limiting rule and the key's credit limit cover those (docs/infra-and-security.md §9).
 const ALLOWED_ORIGIN_RE =
-  /^https:\/\/((www\.)?trytridi\.com|([a-z0-9-]+\.)?tridi-18p\.pages\.dev)$|^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
+  /^https:\/\/((www\.)?trytridi\.com|([a-z0-9-]+\.)?tridi-18p\.pages\.dev|tridi-alpha\.vercel\.app)$|^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
 
 export function isAllowedOrigin(origin) {
   return typeof origin === 'string' && ALLOWED_ORIGIN_RE.test(origin);
@@ -109,11 +110,24 @@ export async function handlePidAnalyzePayload(body, env = {}) {
     const rawResp = await res.json().catch(() => ({}));
 
     if (!res.ok) {
+      // Shows in Cloudflare Pages real-time logs, without the key or the request body.
+      console.error(`OpenRouter HTTP ${res.status}: ${rawResp?.error?.message || 'no message'}`);
+      // 401 = key invalid or revoked, 402 = no credits, 403 = the key's credit limit was reached.
+      const errorCode =
+        res.status === 402
+          ? 'insufficient_credits'
+          : res.status === 401
+            ? 'upstream_auth'
+            : res.status === 403
+              ? 'upstream_key_limit'
+              : 'upstream_error';
       return {
-        status: res.status === 402 ? 402 : 502,
+        // Never 502/504: Cloudflare replaces those bodies with its own error page and the UI loses the reason.
+        status: res.status === 402 ? 402 : 503,
         data: {
           ok: false,
-          errorCode: res.status === 402 ? 'insufficient_credits' : 'upstream_error',
+          errorCode,
+          upstreamStatus: res.status,
           message: rawResp?.error?.message || `OpenRouter returned HTTP ${res.status}`,
         },
       };
@@ -122,7 +136,7 @@ export async function handlePidAnalyzePayload(body, env = {}) {
     const content = rawResp?.choices?.[0]?.message?.content;
     if (!content) {
       return {
-        status: 502,
+        status: 503,
         data: { ok: false, errorCode: 'empty_ai_response', message: 'Model returned an empty response.' },
       };
     }
@@ -166,7 +180,7 @@ export async function handlePidAnalyzePayload(body, env = {}) {
   } catch (err) {
     const isAbort = err?.name === 'AbortError';
     return {
-      status: isAbort ? 504 : 500,
+      status: 503,
       data: {
         ok: false,
         errorCode: isAbort ? 'timeout' : 'analysis_failed',
