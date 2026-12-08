@@ -71,3 +71,13 @@ Seguir el handoff de regreso: dejar la Mac nueva lista, transcribir el audio de 
 - **Rate limiting:** el plan Free permite 1 regla y la ocupa "Leaked credential check". No la reemplacé sin el OK de Juan.
 - Hallazgo en `sanitizeAiPidSpec` (código de Pastor): con los nodos del Horno convierte `ZIC-1806G` en `TK-1806G`. Anotado como `P-4`.
 - ROADMAP: `P-3` (Pastor revisa la llave, credit limit, Activity) y `P-4`. El mensaje para Pastor queda como tarea, no se envía.
+
+## Prompt: pull, auditoría, ship, prueba real con el Horno
+
+- **Remoto:** `origin/main` seguía en `e7b863e` (26 nov). Pastor no subió nada a `juanevillam/tridi` ni a `Torpass/tridi` (último commit del espejo: 15 nov). El fallo de la IA no era por falta de pull.
+- **Auditoría de release: GO.** Checks de physics y web, build limpio (300 archivos, 202 MB, ninguno > 24 MiB), `_headers` completos, 0 vulnerabilidades npm, nada de `yc/` en el diff, rutas `/`, `/rovers`, `/industrial`, `/simulations`, `/assembler`, `/milestones` y `/delivery` montan. Únicos errores en consola: el sondeo al servidor de video local (`127.0.0.1:8000`), apagado. Avisos: GitHub reporta 61 alertas de Dependabot (11 moderadas, 50 bajas) en `main`, y el PR #52 de dependabot (uv) sigue abierto; no hay `apple-touch-icon`.
+- **Ship 1 (`8ab2c58`):** deploy OK. Producción ya bloquea otro origen o sin origen (403) y acepta `tridi-alpha.vercel.app`.
+- **Causa real de la caída de la IA:** OpenRouter retiró `google/gemini-2.5-flash` (404 "no provider serves this model anymore"). No era la llave. **Ship 2 (`8b1fc8c`):** modelo `anthropic/claude-haiku-5.5` (US$0,10/0,50 por millón) con respaldo `google/gemini-3.1-flash-lite` en `models[]`. Llamada mínima: 200, US$0,0007.
+- **Horno real en el Assembler (contra producción):** 200, 10.715 tokens, **US$0,0016**, 3 s. La narrativa ya es de horno (permisivos, purga, encendido del quemador, temperatura, paro con blowdown). La matriz causa-efecto pone `FV-1806G` como tag en todas las filas: anotado en `P-4`.
+- **Caché:** la segunda subida volvió a cobrar (US$0,0012) porque la pantalla reenviaba el objetivo que la IA infirió. Arreglado: solo se envía lo que escribe el usuario. Verificado: 2 subidas, 0 llamadas, "from cache, no charge · $0.0000". También se arregló que la etiqueta salía como HTML escapado.
+- Gasto total de pruebas hoy: ~US$0,0035.
