@@ -2141,16 +2141,80 @@ async function resizeImageToJpegDataUrl(file, maxDim = 1600, quality = 0.86) {
   return `data:${file.type || 'image/jpeg'};base64,${btoa(bin)}`;
 }
 
-async function callHybridPidApi(endpoint, payload) {
-  const res = await fetch(endpoint, {
+// Every /api/pid-analyze call is billed. The same file with the same options builds the same payload,
+// so a successful answer is reused instead of paying again (re-uploads, page reloads, demos).
+const AI_CACHE_PREFIX = 'tridi.pidAi.v1.';
+// ~12 answers of a few KB each stay far below the ~5 MB localStorage quota; oldest are dropped first.
+const AI_CACHE_MAX_ENTRIES = 12;
+const memoryAiCache = new Map();
+
+function aiCacheStorage() {
+  try {
+    return typeof localStorage !== 'undefined' ? localStorage : null;
+  } catch {
+    return null; // Safari private mode and sandboxed iframes throw on access.
+  }
+}
+
+async function hashPayload(body) {
+  const subtle = globalThis.crypto?.subtle;
+  if (!subtle) return null;
+  const digest = await subtle.digest('SHA-256', new TextEncoder().encode(body));
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function readAiCache(key) {
+  if (memoryAiCache.has(key)) return memoryAiCache.get(key);
+  const store = aiCacheStorage();
+  try {
+    const raw = store?.getItem(AI_CACHE_PREFIX + key);
+    return raw ? JSON.parse(raw).data : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeAiCache(key, data) {
+  memoryAiCache.set(key, data);
+  const store = aiCacheStorage();
+  if (!store) return;
+  try {
+    const entries = [];
+    for (let i = 0; i < store.length; i += 1) {
+      const k = store.key(i);
+      if (!k?.startsWith(AI_CACHE_PREFIX)) continue;
+      try {
+        entries.push({ k, at: JSON.parse(store.getItem(k)).at || 0 });
+      } catch {
+        entries.push({ k, at: 0 });
+      }
+    }
+    entries.sort((a, b) => a.at - b.at);
+    while (entries.length >= AI_CACHE_MAX_ENTRIES) store.removeItem(entries.shift().k);
+    store.setItem(AI_CACHE_PREFIX + key, JSON.stringify({ at: Date.now(), data }));
+  } catch {
+    // Quota full: the in-memory copy still saves repeat calls in this tab.
+  }
+}
+
+export async function callHybridPidApi(endpoint, payload, { fetchImpl = globalThis.fetch } = {}) {
+  const body = JSON.stringify(payload);
+  const key = await hashPayload(`${endpoint}\n${body}`).catch(() => null);
+  const cached = key ? readAiCache(key) : null;
+  if (cached?.ok) {
+    // Nothing was billed this time: report 0 cost so the HUD telemetry stays honest.
+    return { ...cached, usage: cached.usage ? { ...cached.usage, cached: true, costUsd: 0, latencyMs: 0 } : null };
+  }
+  const res = await fetchImpl(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
+    body,
   });
   const data = await res.json().catch(() => ({ ok: false, errorCode: 'invalid_response' }));
   if (!res.ok || !data.ok) {
     return { ok: false, errorCode: data.errorCode || 'upstream_error', message: data.message || `HTTP ${res.status}` };
   }
+  if (key) writeAiCache(key, data);
   return data;
 }
 

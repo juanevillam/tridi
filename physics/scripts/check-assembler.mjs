@@ -11,6 +11,7 @@ import {
 } from '../components/index.js';
 import { classifyStlMeshes, generateMujocoXml, parseArduinoSketch } from '../src/assembler.js';
 import {
+  callHybridPidApi,
   extractBlueprintFromUpload,
   extractEmbeddedJpegFromPdfBytes,
   generateIsaEngineeringDocs,
@@ -322,6 +323,30 @@ assert(
 );
 console.log('J-6 pid_assembler: parsed 01_batch_mixer.dxf, 02_silo_packaging.dxf & 06_pilot_plant_hydromet.dxf + flexible plant aliases + hybrid OpenRouter schema + scanned PDF + dynamic 2D P&ID SVG verified');
 
+
+// Billed AI calls: an identical payload is answered from the cache (0 cost), a failure is never cached.
+{
+  let calls = 0;
+  const okFetch = async () => {
+    calls += 1;
+    return { ok: true, json: async () => ({ ok: true, spec: { nodes: [] }, usage: { costUsd: 0.004, latencyMs: 900 } }) };
+  };
+  const failFetch = async () => {
+    calls += 1;
+    return { ok: false, status: 402, json: async () => ({ ok: false, errorCode: 'insufficient_credits' }) };
+  };
+  const payload = { mode: 'text', fileName: 'cache-probe.dxf', extractedNodes: [{ tag: 'TT-101' }] };
+  const first = await callHybridPidApi('/api/pid-analyze', payload, { fetchImpl: okFetch });
+  const second = await callHybridPidApi('/api/pid-analyze', { ...payload }, { fetchImpl: okFetch });
+  await callHybridPidApi('/api/pid-analyze', { ...payload, lang: 'es' }, { fetchImpl: okFetch });
+  assert(first.usage.costUsd === 0.004 && !first.usage.cached, 'first AI call should be billed and not cached');
+  assert(second.usage.cached === true && second.usage.costUsd === 0, 'repeat AI call should come from cache at 0 cost');
+  assert(calls === 2, `expected 2 billed calls (repeat cached, new lang billed), got ${calls}`);
+  const failPayload = { mode: 'text', fileName: 'cache-fail.dxf', extractedNodes: [{ tag: 'PT-1' }] };
+  await callHybridPidApi('/api/pid-analyze', failPayload, { fetchImpl: failFetch });
+  await callHybridPidApi('/api/pid-analyze', failPayload, { fetchImpl: failFetch });
+  assert(calls === 4, `failed AI calls must not be cached, got ${calls} calls`);
+}
 sim.delete();
 if (failures.length) {
   console.error(`check-assembler failed: ${failures.join('; ')}`);
