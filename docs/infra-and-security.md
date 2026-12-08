@@ -173,6 +173,21 @@ La física (MuJoCo WASM), las políticas ONNX preentrenadas, `/milestones` y `/s
 
 ---
 
+### 7.1 Servicio permanente en la Mac de Juan (`data/service.sh`, 8 dic 2026)
+
+- `data/service.sh install` crea el agente `launchd` `com.tridi.video-server` (`~/Library/LaunchAgents/`): corre `data/serve.sh` dentro de `caffeinate -is`, arranca al iniciar sesión, se reinicia si se cae (cada 30 s como mucho) y escribe en `~/Library/Logs/tridi-video-server.log`. `status`, `restart`, `logs` y `uninstall` hacen lo que dicen.
+- El túnel rápido usa `--protocol http2` (TCP 443): en redes que bloquean el UDP de QUIC no conectaba y Cloudflare respondía 530.
+- Límite: con la tapa cerrada y sin monitor externo la Mac duerme igual. Migrar a una máquina en la nube se evalúa a inicios de 2027.
+
+### 7.2 Espejo público `Torpass/tridi` (`.github/workflows/mirror.yml`)
+
+- En cada push a `main`, copia el árbol al espejo **sin** `yc/`, `docs/reuniones/` ni `.github/workflows/`, y conserva los archivos propios del espejo (entrega de Platanus Hack). Vercel (`tridi-alpha.vercel.app`) se despliega desde ese espejo.
+- Autenticación: deploy key SSH con escritura en `Torpass/tridi` (la agrega su admin, Pastor); la privada vive en el secreto `MIRROR_DEPLOY_KEY` de `juanevillam/tridi`. Sin ese secreto el job se salta.
+
+### 7.3 Dependencias
+
+- Dependabot: alertas activas; PRs automáticos de seguridad apagados en todos los repos de Juan. Las actualizaciones se revisan y aplican a mano.
+
 ## 8. Comandos de Verificación Rápida de Producción
 
 ```bash

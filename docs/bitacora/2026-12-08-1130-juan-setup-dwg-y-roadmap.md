@@ -81,3 +81,12 @@ Seguir el handoff de regreso: dejar la Mac nueva lista, transcribir el audio de 
 - **Horno real en el Assembler (contra producción):** 200, 10.715 tokens, **US$0,0016**, 3 s. La narrativa ya es de horno (permisivos, purga, encendido del quemador, temperatura, paro con blowdown). La matriz causa-efecto pone `FV-1806G` como tag en todas las filas: anotado en `P-4`.
 - **Caché:** la segunda subida volvió a cobrar (US$0,0012) porque la pantalla reenviaba el objetivo que la IA infirió. Arreglado: solo se envía lo que escribe el usuario. Verificado: 2 subidas, 0 llamadas, "from cache, no charge · $0.0000". También se arregló que la etiqueta salía como HTML escapado.
 - Gasto total de pruebas hoy: ~US$0,0035.
+
+## Prompt: mensaje para Pastor, espejo automático, Cloudflare, Dependabot, servidor, DWG
+
+- **Hallazgo grave:** `juanevillam/tridi` es **público** desde su creación (27 oct). Sin sesión se lee `yc/` y el audio de la reunión con ZAKA (`docs/reuniones/`, 42 MB). La aplicación a YC no enlaza este repo, así que cerrarlo no rompe nada. Historial revisado: sin secretos. Pendiente del OK de Juan (`S-4`).
+- **Dependabot (`S-7`):** como en `portfolio`: alertas activas, PRs automáticos de seguridad apagados en `tridi` y `platanus-ideas` (los únicos que los tenían). PR #52 cerrado.
+- **Espejo (`S-5`):** `.github/workflows/mirror.yml` sincroniza `main` → `Torpass/tridi` sin `yc/`, `docs/reuniones/` ni workflows, conservando los archivos de Platanus Hack. Prueba en seco: 274 archivos, sin rutas privadas. No pude crear la deploy key: el modo automático bloquea crear credenciales sin el OK explícito de Juan. Juan no es admin del espejo: Pastor tiene que agregar la llave pública.
+- **Servidor de video (`S-3a`):** `data/service.sh` instala un agente `launchd` (arranca al iniciar sesión, se reinicia, `caffeinate`). Instalado y corriendo. El túnel no conectaba (530) porque esta red bloquea QUIC: forzado `--protocol http2`. `health: ok` desde internet y gist actualizado. Instalado `cloudflared` 2026.12.0 con brew.
+- **Cloudflare (`S-6`):** Pro se cobra por dominio y solo sube de 1 a 2 reglas; no vale la pena para esto. Recomendado reemplazar la regla gratis "Leaked credential check" (sin login en trytridi.com). Pide el OK de Juan porque apaga una protección.
+- **DWG (`J-8`):** recomendado convertir en el servidor con `dwg2dxf` como programa aparte (sin riesgo GPL, US$0). Tabla en `industrial-calidad-y-escala.md` §3.
