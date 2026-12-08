@@ -123,3 +123,9 @@ Seguir el handoff de regreso: dejar la Mac nueva lista, transcribir el audio de 
 - El primer "Sync public mirror" falló con `Permission denied (publickey)`: es lo esperado hasta que Pastor agregue la llave en `Torpass/tridi`. Después: `gh run rerun 48161028993` o "Run workflow" en Actions.
 - El repo sigue público por decisión de Juan; a futuro se separará en uno público y uno privado.
 - Mensajes para Pastor (aplicación completa de Vercel) y para el equipo (roadmap actual).
+
+## Prompt: el job del espejo falló
+
+- El fallo del correo (21:04) fue por la llave: Pastor no la había agregado. Ya la agregó: relanzado el job, sincronizó `Torpass/tridi` (`dab45ee`) sin `yc/` ni `docs/reuniones/`. Vercel sirve el mismo bundle que trytridi.com (`index-E4QsA_N9.js`).
+- Encontrado: en Vercel `/industrial` (y cualquier ruta que no sea `/`) daba 404 al entrar directo o recargar, porque `vercel.json` no tenía la redirección SPA que Cloudflare Pages hace sola. Agregado `rewrites` → `/index.html` (Vercel sirve primero los archivos reales, así que los assets no cambian).
+- No se manda el mensaje del roadmap al equipo: Juan lo hará cuando termine las iteraciones.
