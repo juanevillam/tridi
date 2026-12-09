@@ -165,3 +165,8 @@ Follow the return handoff: get the new Mac ready, transcribe Pastor's audio, ver
 - Footer (`web/src/navigation.js`): César removed from the team column; it now lists Pastor, Juan and Ale (checked in the browser, no console errors). The milestones photo caption ("all four founders") stays: it describes a past photo.
 - Vercel `/industrial` 404 solved without Pastor: the Vercel project builds from `web/`, so it reads `web/vercel.json`, not the root `vercel.json` where the rewrite was added on 2026-12-08. That is why the headers applied but the rewrite did not. Added the SPA rewrite to `web/vercel.json`; noted in `docs/infra-and-security.md` §6.1. Confirm `tridi-alpha.vercel.app/industrial` returns 200 after the mirror deploys.
 - Release checks before the ship: `physics` check, `web` check and build OK; `web/dist` 300 files, 202 MB, none > 24 MiB, no maps, keys or `yc/` content.
+
+## Prompt: Vercel X answers confirmed by Juan
+
+- Juan confirmed: full-time was **not** marked; Pastor heard about Vercel X on **X (Twitter)**; his X handle is not saved on purpose. "Venezuela's largest factories" is true: ZAKA Systems works with Polar and PDVSA. Recorded in `yc/applications/vercel-x/answers.md` and as a design-partner row in `yc/truth-today.md`.
+- Still open, low priority: the unlisted video link and the exact send date (`TODO(pastor)`). No message to Pastor or Ale is needed now.
