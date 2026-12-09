@@ -142,3 +142,9 @@ Seguir el handoff de regreso: dejar la Mac nueva lista, transcribir el audio de 
 - Revisión de afirmaciones de Vercel: "461 bytes of C" son 461 bytes de **RAM** (22 %), no de código; "30-year Rockwell engineer" respaldado por `reunion-zaka.md` ("casi 30 años"); "largest factories" sin respaldo (`TODO(ale)`); el borrador tenía placeholders (X handle, enlace del video, full-time, cómo nos enteramos): `TODO(pastor)` qué se puso.
 - César dejó el equipo (salió del video de Vercel por falta de tiempo). Fundadores hoy: Pastor, Juan y Ale. W27 queda como se envió, con cuatro. Actualizados AGENTS.md, CONTRIBUTING.md, `docs/estado.md`, `docs/ROADMAP.md` (`S-1`, `S-2` sin César), `yc/README.md`, `yc/verdad-hoy.md`, `yc/fundadores.md` y la skill `tridi`. `web/` pasa a Juan.
 - Pendiente de decisión: el pie de la web (`web/src/navigation.js`) todavía lista a César entre los cofundadores; no se tocó mientras YC decide.
+
+## Prompt: ship
+
+- Verificado antes: `physics` check, `web` check y build OK; `web/dist` = 300 archivos, 202 MB, ninguno > 24 MiB; los `media/yc-*.mp4` ya estaban en `main` (son de la landing, no de `yc/`).
+- **Ship `2af2102`** (Vercel X, guiones de los videos, equipo de tres, rewrite SPA de Vercel). Deploy a Cloudflare y sincronización del espejo OK (`Torpass/tridi` `7118ef4`, sin `yc/`). `trytridi.com/industrial` da 200.
+- **No resuelto:** `tridi-alpha.vercel.app/industrial` sigue en 404. Vercel marca el deploy de `7118ef4` como completado (proyecto `torpass-projects/tridi`) y el dominio sirve las cabeceras de `vercel.json`, pero no el rewrite. Lo más probable es que `tridi-alpha` apunte a otro proyecto o a un deploy anterior. Hace falta que Pastor lo revise en su cuenta de Vercel (Domains del proyecto y qué deploy está en Production).
