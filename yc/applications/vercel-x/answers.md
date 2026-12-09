@@ -10,7 +10,7 @@ The email and personal contact details are left out: the repo is public while we
 | --- | --- |
 | Name | Pastor Jimenez (applicant) |
 | Company name | Tridi |
-| X profile | `https://x.com/YOUR_HANDLE` in the draft: `TODO(pastor)` what was actually entered |
+| X profile | Pastor's own X handle (not saved here on purpose: he knows it, and we add it if it is ever needed) |
 | GitHub | https://github.com/Torpass |
 | Other profile | https://tripealo.app |
 
@@ -37,7 +37,7 @@ The email and personal contact details are left out: the repo is public while we
 
 | Field | Answer |
 | --- | --- |
-| Working on this full-time? | "Yes / No (select your current status)" in the draft: `TODO(pastor)` what was checked |
+| Working on this full-time? | **No** (Pastor did not mark full-time; confirmed by Juan, 2026-12-09) |
 | Anyone besides you participating? | Yes |
 | Participant 2 | Juan Villa (https://github.com/juanevillam) |
 | Participant 3 | Jose Alejandro Hernandez Torres (LinkedIn `alehernandezt`) |
@@ -49,7 +49,7 @@ César does not appear as a participant: he was not going to travel.
 
 > We have built products together across hackathons and startups. Pastor built the agentic AI stack at the top Odoo partner in Venezuela, cutting dev cost by 73 percent in two months, and cofounded Tripealo. Juan built Crol ERP Movil from scratch for Mexico and cofounded Salvalo. Ale ran vendor events at 12 and founded my-commerce. Cesar digitized his family stores and built an earthquake aid tracker. In four weeks we took Tridi from a hackathon MVP to real hardware.
 
-**One-minute video:** `https://youtu.be/UNLISTED_VIDEO_LINK` in the draft (upload `tridi-vercel-x-intro-subtitled.mp4` as unlisted). `TODO(pastor)`: the real link.
+**One-minute video:** <https://youtu.be/n8-JYfCwq2w> (unlisted on YouTube; the file is `tridi-vercel-x-intro-subtitled.mp4`).
 
 ## 5. Funding
 
@@ -77,11 +77,11 @@ César does not appear as a participant: he was not going to travel.
 
 > Tridi has four equal cofounders: Pastor, Juan, Ale, and Cesar. Pastor, Juan, and Ale will attend San Francisco in person while Cesar supports remotely. In four weeks since Platanus Hack in Caracas, we shipped live 3D demos at trytridi.com, humanoid balance and imitation policies in the browser, our first physical robot transfer compiled to 461 bytes of C running over two minutes with zero crashes on an Arduino, and a live P&ID to PLC pipeline with a 30-year Rockwell engineer.
 
-**How did you hear about Vercel X?** "X/social (or select the option that applies)" in the draft: `TODO(pastor)` what was checked.
+**How did you hear about Vercel X?** **X (Twitter)** (confirmed by Juan, 2026-12-09).
 
 ## Review against what we know (Dec 9, 2026)
 
 - **"four equal cofounders… Cesar supports remotely"**: it was true when sent. César is no longer a founder (see [`../README.md`](../README.md)). If Vercel asks, the honest answer is that the team is now three: Pastor, Juan and Ale, the same three participants that were listed.
 - **"461 bytes of C"**: the 461 bytes are the **RAM** the policy uses on the Arduino (22 %), not the code size; Flash is 9.5 KB ([`docs/luigi-sim2real-case.md`](../../../docs/luigi-sim2real-case.md)). Say it correctly if it comes up in an interview.
-- **"30-year Rockwell engineer"** and **"Venezuela's largest factories"** (video): José González, ZAKA, "almost 30 years" automating plants, Rockwell integrator ([`docs/zaka-meeting.md`](../../../docs/zaka-meeting.md)). "Venezuela's largest factories" is not documented: `TODO(ale)` confirm or soften.
+- **"30-year Rockwell engineer"** and **"Venezuela's largest factories"** (video): José González, ZAKA, "almost 30 years" automating plants, Rockwell integrator ([`docs/zaka-meeting.md`](../../../docs/zaka-meeting.md)). "Venezuela's largest factories" is true: ZAKA Systems works with Polar and PDVSA, among the largest companies in Venezuela (confirmed by Juan, 2026-12-09).
 - **"first design partner"**: with ZAKA there is one 2-hour meeting and work on their real DWG drawings; there is no contract or payment. Do not say "customer".

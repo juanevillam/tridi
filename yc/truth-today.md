@@ -37,6 +37,7 @@ Founders today: **Pastor (CEO), Juan (CTO) and Ale (COO)**. César (CIO) applied
 | --- | --- |
 | Users | The hackathon audience and judges tried the demo. `TODO(juan)`: is there analytics on Vercel? Count real visits and uploaded videos |
 | Customers | None. **No conversation with a robot company yet** |
+| Industrial design partner | ZAKA Systems (José González, almost 30 years as a Rockwell integrator, [`docs/zaka-meeting.md`](../docs/zaka-meeting.md)). Its clients include Polar and PDVSA, among Venezuela's largest factories (Juan, 2026-12-09). Not a paying customer |
 | Revenue | USD 0 |
 | Investment | None |
 | Result at Platanus Hack 26 | `TODO(equipo)`: place in the 🧊 Three-Dimensional track and overall |

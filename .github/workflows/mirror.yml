@@ -1,5 +1,5 @@
 # Keeps the public mirror Torpass/tridi (served by Vercel at tridi-alpha.vercel.app) identical to main.
-# Private material never leaves this repo: yc/ (YC application, equity) and docs/meetings/ (raw client
+# Two folders never reach the mirror: yc/ (YC application, equity) and docs/meetings/ (raw client
 # meetings, e.g. the ZAKA audio). This repo's workflows stay here too, so the mirror never tries to
 # deploy trytridi.com. Files that exist only in the mirror (the Platanus Hack submission) are kept.
 #
