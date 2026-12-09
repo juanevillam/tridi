@@ -170,3 +170,4 @@ Follow the return handoff: get the new Mac ready, transcribe Pastor's audio, ver
 
 - Juan confirmed: full-time was **not** marked; Pastor heard about Vercel X on **X (Twitter)**; his X handle is not saved on purpose. "Venezuela's largest factories" is true: ZAKA Systems works with Polar and PDVSA. Recorded in `yc/applications/vercel-x/answers.md` and as a design-partner row in `yc/truth-today.md`.
 - Still open, low priority: the unlisted video link and the exact send date (`TODO(pastor)`). No message to Pastor or Ale is needed now.
+- Juan gave the last two: Vercel X was sent on 2026-11-26 and the video is <https://youtu.be/n8-JYfCwq2w> (unlisted; saved without the `si=` share-tracking parameter). The YC W27 founder video was uploaded straight to the YC form, so it has no YouTube link. `yc/applications/` has no open TODOs left.

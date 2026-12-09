@@ -49,7 +49,7 @@ César does not appear as a participant: he was not going to travel.
 
 > We have built products together across hackathons and startups. Pastor built the agentic AI stack at the top Odoo partner in Venezuela, cutting dev cost by 73 percent in two months, and cofounded Tripealo. Juan built Crol ERP Movil from scratch for Mexico and cofounded Salvalo. Ale ran vendor events at 12 and founded my-commerce. Cesar digitized his family stores and built an earthquake aid tracker. In four weeks we took Tridi from a hackathon MVP to real hardware.
 
-**One-minute video:** `https://youtu.be/UNLISTED_VIDEO_LINK` in the draft (upload `tridi-vercel-x-intro-subtitled.mp4` as unlisted). `TODO(pastor)`: the real link.
+**One-minute video:** <https://youtu.be/n8-JYfCwq2w> (unlisted on YouTube; the file is `tridi-vercel-x-intro-subtitled.mp4`).
 
 ## 5. Funding
 
