@@ -1,13 +1,16 @@
 # Aplicaciones enviadas
 
-Una carpeta por batch (`w27/`, `x27/`…), con:
+Una carpeta por aplicación (`w27/`, `vercel-x/`…), con:
 
 - `respuestas.md`: copia exacta de lo enviado, el día que se envió.
 - `README.md`: fecha de envío, quién envió, enlaces a los videos, y el resultado (entrevista sí/no, decisión, feedback).
+- `video-guion.md`: lo que se dice en el video, por persona.
 
 Sirve para que cada aplicación nueva parta de la anterior y responda "qué cambió".
 
 | Batch | Enviada | Resultado |
 | --- | --- | --- |
-| Winter 2027 (W27) | — | — |
-| Vercel (programa de startups) | Enviada antes de dic 2026 (fecha exacta no conservada). **Las respuestas se perdieron:** Vercel no deja ver aplicaciones pasadas, no llegó correo de confirmación con el contenido y Pastor no guardó copia (confirmado el 8 dic). Se sabe que enlaza el código en `github.com/juanevillam/tridi`, por eso el repo sigue público hasta que respondan. Lección: guardar `respuestas.md` el mismo día de enviar cualquier aplicación. | — |
+| [Winter 2027 (W27)](w27/README.md) | 2 nov 2026, cuatro fundadores | Pendiente (decisión antes del 11 dic) |
+| [Vercel X](vercel-x/README.md) | Antes del 29 nov 2026; la envió Pastor con Juan y Ale como participantes | Pendiente |
+
+Las respuestas de Vercel X aparecieron el 9 dic en el documento del que se copiaron al formulario (`vercel_x_answers_en.pdf`). Lección: guardar `respuestas.md` y el guion del video el mismo día de enviar cualquier aplicación.

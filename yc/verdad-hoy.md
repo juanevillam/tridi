@@ -2,6 +2,10 @@
 
 Base de todo lo que se dice a YC. Si una respuesta afirma algo que no está aquí, o lo agregamos con su prueba o lo sacamos. Corte: **27 de octubre de 2026** (dos días después del hackathon).
 
+## Equipo
+
+Fundadores hoy: **Pastor (CEO), Juan (CTO) y Ale (COO)**. César (CIO) aplicó a YC W27 como cuarto fundador y dejó el equipo en noviembre de 2026. No decir "cuatro fundadores" en nada nuevo; si YC pregunta, decir que César se fue después de enviar y que `TODO(juan)`: cómo quedó su parte del equity.
+
 ## Funciona
 
 | Qué | Número | Dónde verlo |

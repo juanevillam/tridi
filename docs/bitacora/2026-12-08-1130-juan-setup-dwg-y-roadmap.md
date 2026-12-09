@@ -134,3 +134,11 @@ Seguir el handoff de regreso: dejar la Mac nueva lista, transcribir el audio de 
 
 - Pastor confirmó que agregó la deploy key (ya verificado con la sincronización `dab45ee`).
 - La aplicación a Vercel no se puede recuperar: Vercel no muestra aplicaciones pasadas, no hubo correo con el contenido y Pastor no tiene copia. Anotado en `yc/aplicaciones/README.md`, con la lección de guardar `respuestas.md` el mismo día del envío.
+
+## Prompt: apareció la aplicación de Vercel X; guiones de los videos; César ya no está
+
+- Juan encontró en Descargas `vercel_x_answers_en.pdf` (el documento del que se copiaron las respuestas) y los dos videos. Audio extraído con ffmpeg y transcrito con whisper.cpp `large-v3-turbo`. Los videos y el PDF quedan fuera del repo.
+- Nuevo `yc/aplicaciones/vercel-x/` (`README.md`, `respuestas.md` sin correo, `video-guion.md` por persona) y `yc/aplicaciones/w27/` (`README.md`, `video-guion.md`). El guion de Vercel del PDF coincide frase por frase con el audio.
+- Revisión de afirmaciones de Vercel: "461 bytes of C" son 461 bytes de **RAM** (22 %), no de código; "30-year Rockwell engineer" respaldado por `reunion-zaka.md` ("casi 30 años"); "largest factories" sin respaldo (`TODO(ale)`); el borrador tenía placeholders (X handle, enlace del video, full-time, cómo nos enteramos): `TODO(pastor)` qué se puso.
+- César dejó el equipo (salió del video de Vercel por falta de tiempo). Fundadores hoy: Pastor, Juan y Ale. W27 queda como se envió, con cuatro. Actualizados AGENTS.md, CONTRIBUTING.md, `docs/estado.md`, `docs/ROADMAP.md` (`S-1`, `S-2` sin César), `yc/README.md`, `yc/verdad-hoy.md`, `yc/fundadores.md` y la skill `tridi`. `web/` pasa a Juan.
+- Pendiente de decisión: el pie de la web (`web/src/navigation.js`) todavía lista a César entre los cofundadores; no se tocó mientras YC decide.

@@ -18,6 +18,8 @@ El trato estándar: **USD 500.000**: 125.000 por 7 % (SAFE post-money) + 375.000
 
 Antes de enviar, abrir el formulario real: YC cambia preguntas entre batches. Las de [`aplicacion.md`](aplicacion.md) son las del ciclo 2026 según fuentes de terceros.
 
+> **Equipo hoy (9 dic 2026):** Pastor, Juan y Ale. César dejó el equipo en noviembre, después de enviar W27. La aplicación W27 se envió con cuatro fundadores y queda así; las aplicaciones nuevas (Vercel X en adelante) van con tres. Ver [`aplicaciones/`](aplicaciones/README.md).
+
 ## Por dónde empezar
 
 | Archivo | Para qué |
@@ -37,7 +39,7 @@ Antes de enviar, abrir el formulario real: YC cambia preguntas entre batches. La
 | [`investigacion/startups/`](investigacion/startups/README.md) | **Quién entró a YC** (2022-2026, 3.100+ startups): robótica e IA física, Latinoamérica, aplicaciones y videos públicos, y qué cambiar en la nuestra |
 | [`investigacion/voces/`](investigacion/voces/README.md) | **Voces**: transcripciones de referentes hablando de robots (Elon sobre Optimus, …) y qué aplica a Tridi |
 | [`recursos.md`](recursos.md) | Lecturas obligatorias de YC y enlaces |
-| [`aplicaciones/`](aplicaciones) | Copia exacta de lo enviado en cada batch, con la fecha y el resultado |
+| [`aplicaciones/`](aplicaciones/README.md) | Lo enviado en cada aplicación (YC W27, Vercel X), con el guion de cada video, la fecha y el resultado |
 
 ## Reglas
 
@@ -52,12 +54,12 @@ Antes de enviar, abrir el formulario real: YC cambia preguntas entre batches. La
 | --- | --- |
 | Repo privado con todo el código del hackathon y su historia | Hecho (27 oct) |
 | Borradores de todas las respuestas | Primera versión (27 oct): falta revisión del equipo y los TODO |
-| Decidir quiénes son fundadores, CEO y reparto | **Pendiente: bloquea la aplicación** |
-| Video de fundadores | Pendiente |
+| Decidir quiénes son fundadores, CEO y reparto | Hecho para W27: cuatro, Pastor CEO, 25 % cada uno. Hoy son tres (César se fue) |
+| Video de fundadores | Hecho: [`aplicaciones/w27/video-guion.md`](aplicaciones/w27/video-guion.md) |
 | Video de demo | Pendiente |
 | Conversaciones con clientes posibles | Pendiente: es lo que más mejora la aplicación esta semana |
 | Cuenta en [apply.ycombinator.com](https://apply.ycombinator.com) y perfiles de cada fundador | Pendiente |
-| Enviada | — |
+| Enviada | 2 nov 2026 |
 
 ## Sobre el código
 

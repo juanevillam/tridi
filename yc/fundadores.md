@@ -1,5 +1,7 @@
 # Fundadores
 
+> **Hoy (9 dic 2026):** Pastor, Juan y Ale. César aplicó a YC W27 como fundador y dejó el equipo en noviembre. Esta página es el borrador previo a W27; lo enviado está en [`yc-w27-reference.md`](yc-w27-reference.md).
+
 **Primera decisión, y bloquea todo lo demás:** quiénes aplican como fundadores de Tridi. YC pregunta cuánto tiempo dedica cada uno, y un fundador que no se va a dedicar full-time si entramos es una bandera roja. Mejor tres comprometidos que cuatro a medias.
 
 | Persona | GitHub | Qué hizo en Tridi | Commits en el hack | ¿Fundador? | ¿Full-time si entramos? | Ciudad |
