@@ -11,7 +11,7 @@ tables, a fridge, a sofa...). Each one is placed on the floor with plain geometr
   the rays through the two bottom corners, its height where the ray through the top of the box passes
   over that point. What the camera cannot see, how deep the object is, comes from a typical size.
 
-The result follows the "Escenas" format of docs/contrato.md: pos = [z, x] of the PoseClip, in
+The result follows the "Escenas" format of docs/contract.md: pos = [z, x] of the PoseClip, in
 the person's meters, so physics/ turns it into solid MuJoCo geometry around the robot. data.extract
 and the server make one next to every clip.
 """

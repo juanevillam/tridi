@@ -1,5 +1,5 @@
 # Keeps the public mirror Torpass/tridi (served by Vercel at tridi-alpha.vercel.app) identical to main.
-# Private material never leaves this repo: yc/ (YC application, equity) and docs/reuniones/ (raw client
+# Private material never leaves this repo: yc/ (YC application, equity) and docs/meetings/ (raw client
 # meetings, e.g. the ZAKA audio). This repo's workflows stay here too, so the mirror never tries to
 # deploy trytridi.com. Files that exist only in the mirror (the Platanus Hack submission) are kept.
 #
@@ -59,13 +59,13 @@ jobs:
           rsync -a --delete \
             --exclude '.git/' \
             --exclude 'yc/' \
-            --exclude 'docs/reuniones/' \
+            --exclude 'docs/meetings/' \
             --exclude '.github/workflows/' \
             --exclude 'platanus-hack-project.jsonc' \
             --exclude 'project-description.md' \
             source/ mirror/
           # Belt and braces: the push below must never carry private material.
-          if [ -e mirror/yc ] || [ -e mirror/docs/reuniones ]; then
+          if [ -e mirror/yc ] || [ -e mirror/docs/meetings ]; then
             echo "::error::Private path present in the mirror; refusing to push."
             exit 1
           fi

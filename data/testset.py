@@ -8,8 +8,8 @@
 
 Tridi has to work with whatever video people have: a handheld phone, a webcam, a TikTok with five
 people dancing. So the test set is not a studio session; it is a list of real videos per skill
-(data/set-de-prueba/manifest.csv, versioned) and the numbers each capture version gets on them
-(quality.csv). The videos and their clips stay on this Mac, in data/set-de-prueba/ (gitignored,
+(data/test-set/manifest.csv, versioned) and the numbers each capture version gets on them
+(quality.csv). The videos and their clips stay on this Mac, in data/test-set/ (gitignored,
 never in git, never uploaded).
 
 Licenses (the manifest's "licencia" column): Pexels, Mixkit and Pixabay allow free use, commercial
@@ -25,7 +25,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).parent / "set-de-prueba"
+HERE = Path(__file__).parent / "test-set"
 MANIFEST = HERE / "manifest.csv"
 HOME = HERE
 VIDEOS = HOME / "videos"

@@ -12,7 +12,7 @@ import {
   registerComponent,
   validateHardwarePinout,
 } from './index.js';
-import lab4SketchText from '../models/luigi_lab4/firmware/LAB4_Robot_Explorador_Autonomo.ino?raw';
+import lab4SketchText from '../models/luigi_lab4/firmware/LAB4_Autonomous_Explorer_Robot.ino?raw';
 import lab4OnnxUrl from '../../training/policies/luigi-lab4.onnx?url';
 import lab4JsonUrl from '../../training/policies/luigi-lab4.json?url';
 import lab3OnnxUrl from '../../training/policies/luigi-lab3.onnx?url';
@@ -433,7 +433,7 @@ async function start() {
 
     $('ino-analysis-box').innerHTML = `
       <div class="spec-group">
-        <div class="spec-label">Mapa de Pines Extraído de <code>LAB4_Robot_Explorador_Autonomo.ino</code></div>
+        <div class="spec-label">Mapa de Pines Extraído de <code>LAB4_Autonomous_Explorer_Robot.ino</code></div>
         <div class="pin-wrap">
           <span class="pin-chip">ENA = D${parsed.pinout.ENA} (PWM Timer0)</span>
           <span class="pin-chip">IN1 = D${parsed.pinout.IN1}</span>

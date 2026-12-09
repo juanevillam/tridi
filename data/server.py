@@ -6,7 +6,7 @@ Videos: chunked upload -> queue -> PoseClip, with progress per stage. Camera cli
 as PoseClips (POST /clips). Any clip can then be trained: a second queue, one at a time, runs
 retarget -> training (every checkpoint exported to ONNX) -> data (the dataset, then the delivery),
 each as a subprocess, and serves the motion, the policies, the dataset and the delivery. The API is
-in docs/contrato.md ("API del servidor de video", "La entrega de un clip"). Only PoseClips and what
+in docs/contract.md ("API del servidor de video", "La entrega de un clip"). Only PoseClips and what
 training makes from them are kept; videos are deleted once processed. Jobs and trainings live in
 memory: a restart forgets them (their files stay on disk). The phone-as-camera relay (POST /live,
 data/relay.py) is mounted here too: pose frames pass through memory and are never stored.
@@ -114,7 +114,7 @@ WRITE_RATE_PER_MIN = int(os.environ.get("TRIDI_WRITE_RATE_PER_MIN", 20))
 WRITE_WINDOW_S = 60.0
 _write_hits: dict[str, list[float]] = {}
 
-# The files of a delivery (docs/contrato.md, "La entrega de un clip"): only these names are served.
+# The files of a delivery (docs/contract.md, "La entrega de un clip"): only these names are served.
 DELIVERY_FILES = {
     "delivery.json": "application/json", "replay.json": "application/json", "policy.json": "application/json",
     "motion.json": "application/json", "poseclip.json": "application/json", "scene.json": "application/json",
@@ -433,7 +433,7 @@ async def _security_headers(request: Request, call_next):
     return res
 
 
-app.include_router(relay.router)  # the phone as the live camera (docs/contrato.md)
+app.include_router(relay.router)  # the phone as the live camera (docs/contract.md)
 
 
 class NewUpload(BaseModel):
@@ -597,7 +597,7 @@ def _number(x) -> bool:
 
 
 def _check_clip(clip) -> str | None:
-    """What is wrong with a PoseClip's shape (docs/contrato.md), or None."""
+    """What is wrong with a PoseClip's shape (docs/contract.md), or None."""
     if not isinstance(clip, dict):
         return "el cuerpo debe ser un PoseClip (un objeto JSON)"
     if clip.get("skeleton") != "mediapipe33":

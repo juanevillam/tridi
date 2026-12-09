@@ -8,7 +8,7 @@
 
 ## 1. El aprendizaje clave y el verdadero "Aha! Moment" de Tridi
 
-Al llevar Tridi del navegador al piso real con el robot de Luigi ([`docs/caso-luigi-sim2real.md`](caso-luigi-sim2real.md)), descubrimos dos verdades fundamentales sobre el mercado de Physical AI:
+Al llevar Tridi del navegador al piso real con el robot de Luigi ([`docs/luigi-sim2real-case.md`](luigi-sim2real-case.md)), descubrimos dos verdades fundamentales sobre el mercado de Physical AI:
 
 1. **El dolor real está en la brecha entre los componentes físicos y la simulación:**
    - Incluso un robot móvil sencillo tiene decenas de detalles físicos que rompen el código de libro de texto: zona muerta de fricción de las llantas de TPU (`PWM < 115`), bloqueo de `47,1 ms` en `pulseIn()` del `HC-SR04`, clones I2C (`APDS-9960` con `Chip ID = 0x9E`) y conflictos de timers en el microcontrolador (en `luigi_lab4`, usar `<Servo.h>` secuestra el `Timer1` del ATmega328P y apaga el PWM en los pines `D9` y `D10`, obligando a mover `ENB` a `D6`).
@@ -60,7 +60,7 @@ Ya archivamos en el repositorio ([`physics/models/luigi_lab4/`](../physics/model
 - **Qué cambia respecto a `luigi_lab3`:**
   - Suma una **7.ª pieza CAD** ([`7_cabeza_sensor_servo.stl`](../physics/models/luigi_lab4/assets/7_cabeza_sensor_servo.stl)): una torreta rotatoria impulsada por un micro-servo **SG90** en el pin `D9` ("cuello" que gira de `0°` derecha a `180°` izquierda pasando por `90°` frente).
   - Como `<Servo.h>` usa `Timer1` (inhabilitando PWM en `D9` y `D10`), el puente H `L298N` pasa a usar `ENA=D5, IN1=D7, IN2=D8` (izquierdo) y `ENB=D6, IN3=D11, IN4=D12` (derecho), mientras el `HC-SR04` pasa a `TRIG=D2, ECHO=D3` (ambos pines con interrupción externa nativa `INT0` / `INT1` en el Arduino UNO).
-  - **Oportunidad perfecta para Tridi:** en el código base de Lab 4 ([`LAB4_Robot_Explorador_Autonomo.ino`](../physics/models/luigi_lab4/firmware/LAB4_Robot_Explorador_Autonomo.ino)), el robot tiene que **frenar en seco y esperar `700 ms` quieto** cada vez que mueve el cuello para mirar a los lados. Con una política de Tridi en `luigi_lab4`, el servo puede escanear de forma continua mientras el robot sigue rodando con curvas diferenciales suaves y usando `INT1` (`D3`) sin detener el lazo de 50 Hz.
+  - **Oportunidad perfecta para Tridi:** en el código base de Lab 4 ([`LAB4_Autonomous_Explorer_Robot.ino`](../physics/models/luigi_lab4/firmware/LAB4_Autonomous_Explorer_Robot.ino)), el robot tiene que **frenar en seco y esperar `700 ms` quieto** cada vez que mueve el cuello para mirar a los lados. Con una política de Tridi en `luigi_lab4`, el servo puede escanear de forma continua mientras el robot sigue rodando con curvas diferenciales suaves y usando `INT1` (`D3`) sin detener el lazo de 50 Hz.
 
 ---
 

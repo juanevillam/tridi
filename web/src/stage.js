@@ -887,7 +887,7 @@ export function mountStage(root, { initialRobot = 'unitree_g1' } = {}) {
     };
   }
 
-  // Live Arduino UNO WebSerial bridge + gesture command buttons (robot_gestos.ino @ 9600 baud).
+  // Live Arduino UNO WebSerial bridge + gesture command buttons (robot_gestures.ino @ 9600 baud).
   let serialWriter = null;
   let serialReader = null;
   let serialPort = null;

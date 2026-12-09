@@ -1,4 +1,4 @@
-// Recorded camera samples -> PoseClip (docs/contrato.md). Pure math, no browser APIs, so
+// Recorded camera samples -> PoseClip (docs/contract.md). Pure math, no browser APIs, so
 // `npm run check` tests it in Node. Same steps and thresholds as data/lift.py, so a clip from
 // the camera and one from an uploaded video mean the same thing.
 
@@ -43,7 +43,7 @@ const ROOT_ORDER = 2;
 const CAM_WINDOW_S = 0.5;
 const CAM_OUTLIER_M = 1.5;
 
-// Foot contact thresholds (docs/contrato.md, matching data/capture2/to_poseclip.py): a foot is
+// Foot contact thresholds (docs/contract.md, matching data/capture2/to_poseclip.py): a foot is
 // planted when its heel or big toe is within 2 cm of the floor and its horizontal speed <= 0.15 m/s.
 const CONTACT_HEIGHT_M = 0.02;
 const CONTACT_SPEED_MPS = 0.15;

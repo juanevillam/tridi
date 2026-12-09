@@ -769,9 +769,9 @@ def main() -> None:
     ino_code = generate_ino(cfg, onnx_path, report)
     if args.out is None:
         if args.preset == "luigi_lab4":
-            out_path = ROOT / "physics" / "models" / "luigi_lab4" / "firmware" / "LAB4_Tridi_Autonomo.ino"
+            out_path = ROOT / "physics" / "models" / "luigi_lab4" / "firmware" / "LAB4_Tridi_Autonomous.ino"
         else:
-            out_path = ROOT / "physics" / "models" / "luigi_lab3" / "firmware" / "robot_gestos_onnx.ino"
+            out_path = ROOT / "physics" / "models" / "luigi_lab3" / "firmware" / "robot_gestures_onnx.ino"
     else:
         out_path = args.out
 

@@ -6,7 +6,7 @@ Del video al cuerpo humano en 3D anclado al mundo, con dedos (bloque 4 de [`../.
 | --- | --- | --- |
 | [GVHMR](https://github.com/zju3dv/GVHMR) | Cuerpo SMPL-X en el mundo, con gravedad y cámara que se mueve | Corre en la Mac (`gvhmr_mac.py`) |
 | [WiLoR](https://github.com/rolpotamias/WiLoR) | Manos con dedos (MANO), 15 articulaciones por mano | Corre en la Mac (`wilor_mac.py`): dedos bien en `dedos-01`, `saludar-02`, `dedos-02`, `lavar-04` |
-| Fusión → `PoseClip` v2 | Cuerpo + manos en SMPL-X, con contactos (`docs/contrato.md`) | Hecho (`to_poseclip.py`): une GVHMR + WiLoR, filtra manos por muñeca, guarda SMPL-X y los 21 puntos por mano |
+| Fusión → `PoseClip` v2 | Cuerpo + manos en SMPL-X, con contactos (`docs/contract.md`) | Hecho (`to_poseclip.py`): une GVHMR + WiLoR, filtra manos por muñeca, guarda SMPL-X y los 21 puntos por mano |
 
 ## Licencias
 

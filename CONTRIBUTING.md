@@ -49,7 +49,7 @@ Cada área vive en su carpeta para que dos personas casi nunca editen el mismo a
 
 ## Lo compartido: el contrato
 
-Lo que une las partes (formato de mensajes, tipos, el esquema de los datos) vive en **un solo lugar** (`docs/contrato.md` y su archivo de tipos cuando exista).
+Lo que une las partes (formato de mensajes, tipos, el esquema de los datos) vive en **un solo lugar** (`docs/contract.md` y su archivo de tipos cuando exista).
 
 - Cambiar el contrato es su **propio** commit, chico, y se entrega con `ship.sh` **antes** del código que lo usa.
 - Se avisa en el grupo: "cambié el contrato: X". El que depende de eso lo recibe en su próximo prompt.
@@ -83,13 +83,13 @@ Se detiene en el primer error y no borra nada. Arreglas lo que dice y lo vuelves
 
 ## Bitácora: el historial con contexto
 
-Además de los commits, cada sesión de trabajo deja un archivo en [`docs/bitacora/`](docs/bitacora) con qué se buscaba, qué se hizo, qué funcionó, qué no y qué sigue. El agente lo crea en el primer prompt de la sesión y lo actualiza después de cada prompt (un hook le recuerda cuál es su archivo). Encima de eso:
+Además de los commits, cada sesión de trabajo deja un archivo en [`docs/log/`](docs/log) con qué se buscaba, qué se hizo, qué funcionó, qué no y qué sigue. El agente lo crea en el primer prompt de la sesión y lo actualiza después de cada prompt (un hook le recuerda cuál es su archivo). Encima de eso:
 
 - [`docs/ROADMAP.md`](docs/ROADMAP.md): visión del producto y tablero de tareas por persona (`J-*`, `P-*`, `C-*`, `A-*`).
-- [`docs/estado.md`](docs/estado.md): dónde está cada parte ahora; cada uno edita solo su sección.
+- [`docs/status.md`](docs/status.md): dónde está cada parte ahora; cada uno edita solo su sección.
 - [`docs/README.md`](docs/README.md): índice de toda la documentación en `docs/`.
 
-Reglas y plantilla en [`docs/bitacora/README.md`](docs/bitacora/README.md).
+Reglas y plantilla en [`docs/log/README.md`](docs/log/README.md).
 
 ## Preparar tu máquina (una vez)
 

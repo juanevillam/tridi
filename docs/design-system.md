@@ -1,6 +1,6 @@
 # Tridi Design System & UI Standards (`web/`)
 
-Fuente única de verdad de UI/UX para **Landing (`#/`)** y las 5 pantallas de **Tridi Studio (`#/simulations`, `#/live`, `#/upload`, `#/delivery`, `#/assembler`)** en Desktop y Móvil. Combina la identidad visual de [`docs/marca.md`](marca.md) con el estándar de ingeniería de interfaces de Juan (dark-first, cero twin drift, rendimiento sobre WebGL a 60 fps).
+Fuente única de verdad de UI/UX para **Landing (`#/`)** y las 5 pantallas de **Tridi Studio (`#/simulations`, `#/live`, `#/upload`, `#/delivery`, `#/assembler`)** en Desktop y Móvil. Combina la identidad visual de [`docs/brand.md`](brand.md) con el estándar de ingeniería de interfaces de Juan (dark-first, cero twin drift, rendimiento sobre WebGL a 60 fps).
 
 > **Regla de oro:** Antes de estilizar cualquier superficie, popover, botón, card o vista móvil en Tridi, aplicar estas reglas primero para resolver el 90% de la calidad en una sola pasada y evitar iteraciones píxel a píxel.
 

@@ -8,7 +8,7 @@ Copies the final policy (.onnx + .json), the dataset (made here with training.ro
 is given), the RobotMotion, the PoseClip and the scene of the video, then writes replay.json (every
 episode at 25 Hz, to watch it without the dataset) and delivery.json (a summary per world and per
 episode, the checkpoint ladder and the files with their sizes). Every path in delivery.json is
-relative to it, so the folder works as static files or from data/server.py. Format: docs/contrato.md,
+relative to it, so the folder works as static files or from data/server.py. Format: docs/contract.md,
 "La entrega de un clip".
 
 replay.json timing: dataset row k of an episode is at t = (k + 1) / hz (the state after the policy's

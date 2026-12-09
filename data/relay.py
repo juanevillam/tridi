@@ -3,7 +3,7 @@
 The Mac opens a session (POST /live) and shows its id in a QR; the phone posts the poses MediaPipe
 finds in its camera, in small batches (POST /live/{id}/poses); the Mac long-polls them
 (GET /live/{id}/poses) and feeds them to the robot as if they came from its own webcam. The API,
-the frame format and the reason for every number are in docs/contrato.md ("El teléfono como
+the frame format and the reason for every number are in docs/contract.md ("El teléfono como
 cámara"). Nothing is stored: a session keeps its last few seconds of frames and is forgotten after a
 few minutes without traffic. data/server.py mounts this router; data/check_relay.py tests it alone,
 without the video models.

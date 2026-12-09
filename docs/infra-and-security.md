@@ -181,7 +181,7 @@ La física (MuJoCo WASM), las políticas ONNX preentrenadas, `/milestones` y `/s
 
 ### 7.2 Espejo público `Torpass/tridi` (`.github/workflows/mirror.yml`)
 
-- En cada push a `main`, copia el árbol al espejo **sin** `yc/`, `docs/reuniones/` ni `.github/workflows/`, y conserva los archivos propios del espejo (entrega de Platanus Hack). Vercel (`tridi-alpha.vercel.app`) se despliega desde ese espejo.
+- En cada push a `main`, copia el árbol al espejo **sin** `yc/`, `docs/meetings/` ni `.github/workflows/`, y conserva los archivos propios del espejo (entrega de Platanus Hack). Vercel (`tridi-alpha.vercel.app`) se despliega desde ese espejo.
 - Autenticación: deploy key SSH con escritura en `Torpass/tridi` (la agrega su admin, Pastor); la privada vive en el secreto `MIRROR_DEPLOY_KEY` de `juanevillam/tridi`. Sin ese secreto el job se salta.
 
 ### 7.3 Dependencias

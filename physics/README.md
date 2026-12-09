@@ -39,7 +39,7 @@ view.dispose(); // al desmontar: corta el ciclo y libera WebGL y la memoria de M
 view.viewer;    // el lado three.js (camera, controls, targetHeight): para una página que dirige la cámara (la landing)
 ```
 
-La web pone el `<canvas>` (con su tamaño en CSS) y los botones; `physics/` pone la escena, el robot, la física y el render. `loadClip` y `loadPolicy` llegan cuando existan `RobotMotion` y la primera `policy.onnx` (ver [`../docs/contrato.md`](../docs/contrato.md)).
+La web pone el `<canvas>` (con su tamaño en CSS) y los botones; `physics/` pone la escena, el robot, la física y el render. `loadClip` y `loadPolicy` llegan cuando existan `RobotMotion` y la primera `policy.onnx` (ver [`../docs/contract.md`](../docs/contract.md)).
 
 ## Copiar a una persona con la cámara (retargeting)
 
@@ -51,7 +51,7 @@ const live = await createLiveCapture(video, { onPose: (pose) => view.mimic(pose)
 live.stop(); view.reset(); // el robot vuelve a la física
 ```
 
-`mimic` recibe exactamente lo que entrega `onPose` (los 33 puntos `world` de MediaPipe, en metros y centrados en la cadera) y deja al G1 en esa pose. Por dentro, en cada cuadro: `pose.js` filtra los puntos y decide cuáles se ven → `retarget.js` los convierte en los 36 valores de `qpos` del G1 (la fila de `RobotMotion` de [`../docs/contrato.md`](../docs/contrato.md)) → `sim.puppet(qpos)` coloca el robot ahí, sin dinámica.
+`mimic` recibe exactamente lo que entrega `onPose` (los 33 puntos `world` de MediaPipe, en metros y centrados en la cadera) y deja al G1 en esa pose. Por dentro, en cada cuadro: `pose.js` filtra los puntos y decide cuáles se ven → `retarget.js` los convierte en los 36 valores de `qpos` del G1 (la fila de `RobotMotion` de [`../docs/contract.md`](../docs/contract.md)) → `sim.puppet(qpos)` coloca el robot ahí, sin dinámica.
 
 El método es el de Sombra (`real-steel/src/robot.js` en `platanus-ideas`): ejes del cuerpo a partir de hombros y caderas, y cinemática inversa por descenso de coordenadas sobre la cadena real del robot, en vez de fórmulas cerradas. Lo que cambia es que la cadena es el propio modelo de MuJoCo (`mj_kinematics` sobre una copia), así que los ángulos son los de este G1 y no los de una copia en three.js.
 
@@ -136,7 +136,7 @@ import { SCENES } from 'tridi-physics'; // cocina, depósito, vereda (physics/sc
 await view.setScene(SCENES.find((s) => s.id === 'cocina')); // null la saca
 ```
 
-Un lugar es una lista de objetos (cajas y cilindros con tamaño, posición, rumbo y si se pueden mover; formato en [`../docs/contrato.md`](../docs/contrato.md), "Escenas"). `src/scenes.js` genera el MJCF sobre la escena actual: los muebles son geometría sólida y los sueltos, cuerpos libres que caen, se empujan y se vuelcan. Como el robot choca solo por pares de contacto explícitos, cada objeto recibe un par con cada parte del robot que tiene colisión, y los sueltos también con el piso. Se combina con los mundos (cocina con piso resbaloso) y con cualquier política; el modelo se reconstruye en un momento y la política vuelve sola.
+Un lugar es una lista de objetos (cajas y cilindros con tamaño, posición, rumbo y si se pueden mover; formato en [`../docs/contract.md`](../docs/contract.md), "Escenas"). `src/scenes.js` genera el MJCF sobre la escena actual: los muebles son geometría sólida y los sueltos, cuerpos libres que caen, se empujan y se vuelcan. Como el robot choca solo por pares de contacto explícitos, cada objeto recibe un par con cada parte del robot que tiene colisión, y los sueltos también con el piso. Se combina con los mundos (cocina con piso resbaloso) y con cualquier política; el modelo se reconstruye en un momento y la política vuelve sola.
 
 Los muebles de los lugares precargados quedan fuera del pasillo por donde pasa la pelvis de los clips (x de −1,4 a 2,4 m, y de −0,5 a 8,5 m): repitiendo un clip el robot es marioneta y no choca.
 
@@ -261,7 +261,7 @@ view.conditions();                       // { friction, wind_mps, mass_scale, mo
 | `resbaloso` | `scene_mjx.xml` | 0,25–0,45 | 0 | ×0,95–1,05 | ×0,9–1,1 | 0–200 |
 | `viento` | `scene_mjx.xml` | 0,9–1,1 | 6–14 | ×0,9–1,1 | ×0,85–1,15 | 0–300 |
 
-El formato es el de "Mundos" en [`../docs/contrato.md`](../docs/contrato.md) (`title`, `scene`, `friction`, `wind_mps`, `mass_scale`, `motor_scale`, `push_n`), y cada archivo dice el porqué de sus valores en `why`.
+El formato es el de "Mundos" en [`../docs/contract.md`](../docs/contract.md) (`title`, `scene`, `friction`, `wind_mps`, `mass_scale`, `motor_scale`, `push_n`), y cada archivo dice el porqué de sus valores en `why`.
 
 - **Cómo se aplica** (`sim.applyWorld`): la fricción, en los pares de contacto con el piso (y con las piedras), que pisan la de las geometrías; las masas, en `body_mass` y `body_inertia`, y después `mj_setConst`; los motores, en `kp` y `kv` de cada actuador y en el tope de torque de cada articulación; el viento, como fuerza en el torso que se suma a los empujones: ½·ρ·Cd·A·v² con aire de 1,2 kg/m³ y Cd·A ≈ 0,5 m² (una persona de pie), así que 10 m/s son unos 30 N (`src/worlds.js`). Siempre parte de los valores del modelo, así que cambiar de mundo no acumula.
 - **Las piedras** son un mapa de alturas de 161×161 celdas de 5 cm sobre 8×8 m, con una semilla fija: siempre el mismo terreno. Lo genera `npm run make-stones-scene` a partir de `scene_mjx.xml` (el robot y los contactos no cambian; los pies tienen pares también con las piedras). Hay que regenerarlo si cambia `scene_mjx.xml`.

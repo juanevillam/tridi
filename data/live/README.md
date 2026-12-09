@@ -1,6 +1,6 @@
 # data/live: pose en vivo desde la cámara
 
-Cámara → MediaPipe Pose Landmarker en el navegador, cada cuadro → al parar de grabar, un `PoseClip` con `source: "camera"`, igual al que saca [`../extract.py`](../extract.py) de un video subido ([contrato](../../docs/contrato.md)). Dueño: Juan. Lo usa la web (César, `web/TAREAS.md` W4).
+Cámara → MediaPipe Pose Landmarker en el navegador, cada cuadro → al parar de grabar, un `PoseClip` con `source: "camera"`, igual al que saca [`../extract.py`](../extract.py) de un video subido ([contrato](../../docs/contract.md)). Dueño: Juan. Lo usa la web (César, `web/TAREAS.md` W4).
 
 ## Cómo correrlo
 
@@ -36,7 +36,7 @@ La web pone el `<video>` (y un `<canvas>` encima para `drawSkeleton`, con el tam
 
 ## El teléfono como cámara (En vivo)
 
-Para filmar a alguien de pie sin mover la Mac ([contrato](../../docs/contrato.md#el-teléfono-como-cámara-propuesta-de-juan-2026-10-24)). En la Mac, En vivo → "Usar el teléfono como cámara" abre una sesión en el servidor de video y muestra un QR; el teléfono lo escanea, abre `#/camara/<sesión>` (con el `?api=` del túnel), pide su cámara trasera y manda las poses; la Mac las recibe y las trata **igual que las de su webcam**: el robot copia y Grabar guarda el mismo `PoseClip`. El servidor solo las pasa de un lado al otro, en memoria ([`../relay.py`](../relay.py)): no guarda ni video ni poses.
+Para filmar a alguien de pie sin mover la Mac ([contrato](../../docs/contract.md#el-teléfono-como-cámara-propuesta-de-juan-2026-10-24)). En la Mac, En vivo → "Usar el teléfono como cámara" abre una sesión en el servidor de video y muestra un QR; el teléfono lo escanea, abre `#/camara/<sesión>` (con el `?api=` del túnel), pide su cámara trasera y manda las poses; la Mac las recibe y las trata **igual que las de su webcam**: el robot copia y Grabar guarda el mismo `PoseClip`. El servidor solo las pasa de un lado al otro, en memoria ([`../relay.py`](../relay.py)): no guarda ni video ni poses.
 
 ```js
 import { openPhoneSession, phonePageUrl, createPhoneCapture, createPhoneSender, createImageGrabber, closePhoneSession } from 'tridi-live';
@@ -87,7 +87,7 @@ const train = await watchTraining(base, trainId, { onUpdate: (t) => {} }); // GE
 
 **URL del servidor:** el túnel cambia de URL en cada arranque, así que `data/serve.sh` la escribe en un [gist](https://gist.github.com/juanevillam/78eb7f16b9c2d8d21a9abfe6607a98da) (`SERVER_GIST`) y `findApiUrl` la busca en este orden: `?api=` del link (el QR del teléfono lo lleva), la última que anduvo en este navegador si todavía responde, y la del gist. El gist se lee por la API de GitHub (fresca en ~15 s, pero 60 lecturas por hora por IP sin token) y, si se agotó, por el archivo crudo (sin límite, pero hasta 5 min de caché); como primero se prueba la guardada, un visitante solo lee el gist cuando el servidor se movió. `resolveApiUrl` es la versión inmediata, sin red. Solo aceptan URLs `http(s)`.
 
-Los errores del servidor llegan como `UploadError` con el mensaje en español. Formato de cada respuesta en el [contrato](../../docs/contrato.md).
+Los errores del servidor llegan como `UploadError` con el mensaje en español. Formato de cada respuesta en el [contrato](../../docs/contract.md).
 
 ## Cómo funciona
 

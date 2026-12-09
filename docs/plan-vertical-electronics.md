@@ -41,7 +41,7 @@ No volver a publicar la vertical en el navbar hasta tener al menos 1 caso real d
    - Grafo de netlist determinista (nodos, fuentes, resistencias, LEDs, botones, pines MCU) con cálculo real de voltajes y corrientes por rama (nodal / SPICE ligero).
    - Verificación automática de límites por componente (corriente máxima de LED `20 mA`, caída en puente H, niveles lógicos `3.3 V / 5 V / 24 V`, presupuesto de brownout y derating térmico).
    - Interfaz pensada para agentes desde terminal (CLI/JSON estructurado con diagnósticos claros tipo `"LED_RED: 68 mA > 20 mA max"`).
-2. **Caso físico documentado (equivalente a `caso-luigi-sim2real.md`):**
+2. **Caso físico documentado (equivalente a `luigi-sim2real-case.md`):**
    - Al menos 1 circuito real armado en Arduino UNO / Nano o ESP32 validado primero en el simulador y luego en protoboard física.
 
 ---

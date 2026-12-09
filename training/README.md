@@ -1,6 +1,6 @@
 # training/: el G1 aprende a sostenerse
 
-MuJoCo resuelve la física; el mundo donde el robot aprende es nuestro: qué ve, qué puede hacer, qué cuenta como bien y qué como caída ([`env.py`](env.py)). Una red pequeña (MLP) aprende con PPO a mantener al Unitree G1 de pie y a aguantar el empujón del botón "Empujar". Se exporta a `policy.onnx` + `policy.json` según el [contrato](../docs/contrato.md). Dueño: Juan.
+MuJoCo resuelve la física; el mundo donde el robot aprende es nuestro: qué ve, qué puede hacer, qué cuenta como bien y qué como caída ([`env.py`](env.py)). Una red pequeña (MLP) aprende con PPO a mantener al Unitree G1 de pie y a aguantar el empujón del botón "Empujar". Se exporta a `policy.onnx` + `policy.json` según el [contrato](../docs/contract.md). Dueño: Juan.
 
 ## Cómo correrlo
 
@@ -46,7 +46,7 @@ uv run --project training python -m training.ppo --task mimic --motion <RobotMot
 uv run --project training python -m training.rollout <carpeta>/<clip_id>-step-<N>.json --motion <RobotMotion.json> --out <clip_id>.zip
 ```
 
-`rollout.py` corre la política final (el ONNX) desde el inicio del clip en N episodios por mundo de `physics/worlds/`, con cada parámetro sorteado en su rango y aplicado como `applyWorld()` de `physics/src/sim.js`, y guarda `meta.json` + `rollouts.npz` con el formato del [contrato](../docs/contrato.md#datos-para-entrenar-robots-2026-10-24).
+`rollout.py` corre la política final (el ONNX) desde el inicio del clip en N episodios por mundo de `physics/worlds/`, con cada parámetro sorteado en su rango y aplicado como `applyWorld()` de `physics/src/sim.js`, y guarda `meta.json` + `rollouts.npz` con el formato del [contrato](../docs/contract.md#datos-para-entrenar-robots-2026-10-24).
 
 ## Entrenar horas o días en la Mac de trabajo (rama `juan/experimental`)
 
@@ -77,7 +77,7 @@ uv run --project training python -m training.failmap <step_N.pt | policy.onnx>  
 
 ## La entrega de un clip
 
-Lo que se lleva el cliente, en una carpeta: la política final (`.onnx` + `.json`), el dataset, el `RobotMotion`, el `PoseClip` y la escena del video, más `delivery.json` (resumen por mundo y por episodio, la escalera de checkpoints y los archivos con su peso) y `replay.json` (cada episodio a 25 Hz y siempre con su última fila, para verlo sin bajar el dataset). Formato en el [contrato](../docs/contrato.md#la-entrega-de-un-clip-propuesta-de-juan-2026-10-24); el servidor la arma sola después del dataset ([`data/`](../data/README.md)).
+Lo que se lleva el cliente, en una carpeta: la política final (`.onnx` + `.json`), el dataset, el `RobotMotion`, el `PoseClip` y la escena del video, más `delivery.json` (resumen por mundo y por episodio, la escalera de checkpoints y los archivos con su peso) y `replay.json` (cada episodio a 25 Hz y siempre con su última fila, para verlo sin bajar el dataset). Formato en el [contrato](../docs/contract.md#la-entrega-de-un-clip-propuesta-de-juan-2026-10-24); el servidor la arma sola después del dataset ([`data/`](../data/README.md)).
 
 ```bash
 uv run --project training python -m training.deliver <policy.json> --clip <PoseClip.json> --out <carpeta> \
