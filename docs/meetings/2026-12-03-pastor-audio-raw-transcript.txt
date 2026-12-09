@@ -1,0 +1,5 @@
+[English translation of the original Spanish audio transcript. The audio file, when present, is the source of truth.]
+I mean, what's needed here, which, well, I didn't get the chance to do this week, is to improve this interface a bit to make the canvas a bit bigger and more interactive.
+It's already quite interactive, but it has to be a bit more interactive so that with big PIDs everything looks much better and much more intuitive.
+Also the matter of properly verifying the issue of, I mean, properly verifying that what is being shown there is, for sure, good, I mean, that it is correct, which, well, I sense that it is, but it has to be validated.
+And well, the 3D generation thing, I had a couple of iterations, I hope to finish it during the trip, but well, I don't promise much either, so that's kind of the general status.

@@ -98,10 +98,10 @@ We submitted an **equal 25% split** among the four co-founders, vesting over **5
 - **Programs:** Alegria Hackathon · Platanus Hackathon · Startup Venezuela Summit. Caracas - Venezuela · El panal. Barquisimeto - Venezuela
 - **Work experience on the form:** Tripealo (CFO, Oct 2025–present); Midi (Business Logic Specialist, Oct 2024–present).
 
-### Notas para la entrevista (no enviadas)
-- El formulario dice **Company URL / producto: `https://tridi-alpha.vercel.app`** (no `trytridi.com`) y "Frontend … deployed on Vercel": el espejo de Vercel tiene que seguir vivo y al día hasta la decisión.
-- "If login credentials are required…" quedó sin responder (no hace falta login). Los videos (fundadores y demo) no se ven como texto en la página; no se verificaron.
-- La pregunta "How far along" dice *live and open source*: el código abierto que ven es el repo enlazado; si se cierra antes de la decisión, esa afirmación deja de ser cierta.
+### Interview notes (not submitted)
+- The form says **Company URL / product: `https://tridi-alpha.vercel.app`** (not `trytridi.com`) and "Frontend … deployed on Vercel": the Vercel mirror has to stay live and up to date until the decision.
+- "If login credentials are required…" was left unanswered (no login is needed). The videos (founders and demo) do not show up as text on the page; they were not verified.
+- The "How far along" question says *live and open source*: the open source code they see is the linked repo; if it is closed before the decision, that claim stops being true.
 
 ## 3. Founders Section (Submitted Verbatim)
 
