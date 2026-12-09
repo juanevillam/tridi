@@ -159,3 +159,9 @@ Follow the return handoff: get the new Mac ready, transcribe Pastor's audio, ver
 - Behavior change to know about: `data/server.py`, `data/relay.py`, `data/track.py` and `data/poseclip.js` errors are now English. The web shows some of them to users, so a Spanish-UI user sees an English error from the server.
 - Verified: `physics` check OK, `web` check OK, build OK, `py_compile`/`node --check` on every changed file (`training/export_mcu.py` needs 3.12, as before, and passes in `training/.venv`). Changes in `web/` and `physics/` are comments plus the standalone physics lab page (`physics/index.html`, `physics/src/main.js`), which the web does not import.
 - Pending: teammates' clones pick up the new paths after syncing; Vercel `/industrial` 404 still needs Pastor; footer still lists César.
+
+## Prompt: remove César from the footer, the Vercel 404, ship
+
+- Footer (`web/src/navigation.js`): César removed from the team column; it now lists Pastor, Juan and Ale (checked in the browser, no console errors). The milestones photo caption ("all four founders") stays: it describes a past photo.
+- Vercel `/industrial` 404 solved without Pastor: the Vercel project builds from `web/`, so it reads `web/vercel.json`, not the root `vercel.json` where the rewrite was added on 2026-12-08. That is why the headers applied but the rewrite did not. Added the SPA rewrite to `web/vercel.json`; noted in `docs/infra-and-security.md` §6.1. Confirm `tridi-alpha.vercel.app/industrial` returns 200 after the mirror deploys.
+- Release checks before the ship: `physics` check, `web` check and build OK; `web/dist` 300 files, 202 MB, none > 24 MiB, no maps, keys or `yc/` content.

@@ -121,7 +121,7 @@ Active configuration in the `trytridi.com` zone (full parity with `juanevillam.c
 
 ### 6.1 Headers on Cloudflare Pages ([`web/public/_headers`](../web/public/_headers)) and Vercel ([`vercel.json`](../vercel.json), [`web/vercel.json`](../web/vercel.json))
 
-Both files are kept in sync so that any deployment serves exactly the same security and cache headers:
+Both files are kept in sync so that any deployment serves exactly the same security and cache headers. The Vercel project (`tridi-alpha.vercel.app`) builds from `web/`, so **`web/vercel.json` is the file Vercel actually reads**; it also carries the SPA rewrite (`/(.*)` → `/index.html`) that Cloudflare Pages does on its own, without which deep links like `/industrial` return 404 on Vercel:
 
 - `Strict-Transport-Security: max-age=31536000; includeSubDomains; preload`
 - `X-Content-Type-Options: nosniff`
