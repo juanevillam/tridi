@@ -1,51 +1,51 @@
-# Qué es verdad hoy
+# What is true today
 
-Base de todo lo que se dice a YC. Si una respuesta afirma algo que no está aquí, o lo agregamos con su prueba o lo sacamos. Corte: **27 de octubre de 2026** (dos días después del hackathon).
+Basis for everything we tell YC. If an answer claims something that is not here, we either add it with its proof or remove it. Cutoff: **October 27, 2026** (two days after the hackathon).
 
-## Equipo
+## Team
 
-Fundadores hoy: **Pastor (CEO), Juan (CTO) y Ale (COO)**. César (CIO) aplicó a YC W27 como cuarto fundador y dejó el equipo en noviembre de 2026. No decir "cuatro fundadores" en nada nuevo; si YC pregunta, decir que César se fue después de enviar y que `TODO(juan)`: cómo quedó su parte del equity.
+Founders today: **Pastor (CEO), Juan (CTO) and Ale (COO)**. César (CIO) applied to YC W27 as the fourth founder and left the team in November 2026. Do not say "four founders" in anything new; if YC asks, say that César left after we submitted and that `TODO(juan)`: what happened to his share of the equity.
 
-## Funciona
+## Works
 
-| Qué | Número | Dónde verlo |
+| What | Number | Where to see it |
 | --- | --- | --- |
-| Video o cámara → esqueleto 3D de una persona, aunque haya más gente en el cuadro | 33 puntos, 30 veces por segundo | `data/README.md` |
-| Esqueleto → las 29 articulaciones del Unitree G1 (MuJoCo) | 3,2 cm de error mediano en la caminata | `physics/README.md` |
-| Política de pie: se para y aguanta empujones | La mayoría de los empujones de 250 N; 60 M de pasos de entrenamiento | `training/README.md` |
-| La política corre en el navegador | Red de ~70 mil parámetros, 265 KB, decide cada 20 ms en < 1 ms (onnxruntime-web). Web y Python difieren como máximo en 3e-8 | `training/policies/`, `web/` |
-| Copia a una persona en vivo desde la cámara | — | [tridi-alpha.vercel.app](https://tridi-alpha.vercel.app) |
-| Subir un video y que se entrene en cola | Hasta 30 s; solo se guarda el movimiento | `data/server.py` |
-| Cuatro mundos de prueba | Plano, piedras, resbaloso, viento; fricción, masa, motores y empujones al azar | `physics/worlds/` |
-| La entrega: política en ONNX + dataset de rollouts en los 4 mundos | — | `training/rollout.py`, `training/deliver.py` |
-| La red se ve en 3D mientras entrena | Foto cada 2 s desde la Mac | `training/netlive.py`, `web/src/netview.js` |
+| Video or camera → 3D skeleton of one person, even with more people in the frame | 33 points, 30 times per second | `data/README.md` |
+| Skeleton → the 29 joints of the Unitree G1 (MuJoCo) | 3,2 cm median error on the walk | `physics/README.md` |
+| Standing policy: stands up and withstands pushes | Most 250 N pushes; 60 M training steps | `training/README.md` |
+| The policy runs in the browser | Network with ~70 thousand parameters, 265 KB, decides every 20 ms in < 1 ms (onnxruntime-web). Web and Python differ by at most 3e-8 | `training/policies/`, `web/` |
+| Copies a person live from the camera | — | [tridi-alpha.vercel.app](https://tridi-alpha.vercel.app) |
+| Upload a video and have it trained in a queue | Up to 30 s; only the motion is stored | `data/server.py` |
+| Four test worlds | Flat, rocks, slippery, wind; random friction, mass, motors and pushes | `physics/worlds/` |
+| The delivery: ONNX policy + dataset of rollouts in the 4 worlds | — | `training/rollout.py`, `training/deliver.py` |
+| The network is shown in 3D while it trains | Snapshot every 2 s from the Mac | `training/netlive.py`, `web/src/netview.js` |
 
-## No funciona todavía (decirlo primero)
+## Does not work yet (say it first)
 
-| Qué | Hoy |
+| What | Today |
 | --- | --- |
-| **Caminar imitando el video** | Sigue 3,5 s de un clip de 11,8 s. No camina solo |
-| La política de pie no usa el video | Aprende a pararse de una recompensa, no de un clip |
-| Robot real | Nunca probado en un G1 físico. No modelamos retardo de motores ni ruido de sensores |
-| Entrenar en los 4 mundos | La caminata se entrenó solo en plano |
-| Datos con licencia | Las pruebas usan videos de YouTube: para vender hacen falta videos propios o con licencia |
-| Infraestructura | El servidor de video corre en la Mac de Juan detrás de un túnel de Cloudflare |
+| **Walking by imitating the video** | Follows 3,5 s of an 11,8 s clip. Does not walk on its own |
+| The standing policy does not use the video | It learns to stand from a reward, not from a clip |
+| Real robot | Never tested on a physical G1. We do not model motor delay or sensor noise |
+| Training in the 4 worlds | The walk was trained only on flat ground |
+| Licensed data | The tests use YouTube videos: to sell we need our own or licensed videos |
+| Infrastructure | The video server runs on Juan's Mac behind a Cloudflare tunnel |
 
-## Usuarios, clientes, ingresos
+## Users, customers, revenue
 
-| Qué | Hoy |
+| What | Today |
 | --- | --- |
-| Usuarios | El público y el jurado del hackathon probaron el demo. `TODO(juan)`: ¿hay analytics en Vercel? Contar visitas y videos subidos reales |
-| Clientes | Ninguno. **Ninguna conversación con una empresa de robots todavía** |
-| Ingresos | USD 0 |
-| Inversión | Ninguna |
-| Resultado en Platanus Hack 26 | `TODO(equipo)`: puesto en el track 🧊 Three-Dimensional y en la general |
+| Users | The hackathon audience and judges tried the demo. `TODO(juan)`: is there analytics on Vercel? Count real visits and uploaded videos |
+| Customers | None. **No conversation with a robot company yet** |
+| Revenue | USD 0 |
+| Investment | None |
+| Result at Platanus Hack 26 | `TODO(equipo)`: place in the 🧊 Three-Dimensional track and overall |
 
-## Números que conviene conseguir antes del 2 de noviembre
+## Numbers worth getting before November 2
 
-Cada uno cambia una respuesta de la aplicación. En orden de impacto:
+Each one changes an answer in the application. In order of impact:
 
-1. **Conversaciones con posibles clientes** (laboratorios con G1, empresas de humanoides, quien compre datos de movimiento): cuántas, con quién, qué dijeron, si alguno pagaría o probaría. Ver [`plan-to-deadline.md`](plan-to-deadline.md).
-2. **Caminata:** cuántos segundos del clip sigue después de entrenar más. "De 3,5 s a X s en una semana" es progreso medible.
-3. **Uso del demo:** visitas, videos subidos, de qué países.
-4. **Costo por política:** hoy 30-70 min de una M2. Medir en GPU en la nube.
+1. **Conversations with potential customers** (labs with a G1, humanoid companies, anyone who buys motion data): how many, with whom, what they said, whether any would pay or try it. See [`plan-to-deadline.md`](plan-to-deadline.md).
+2. **Walk:** how many seconds of the clip it follows after more training. "From 3,5 s to X s in one week" is measurable progress.
+3. **Demo usage:** visits, uploaded videos, from which countries.
+4. **Cost per policy:** today 30-70 min on an M2. Measure on a cloud GPU.

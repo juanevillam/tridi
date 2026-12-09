@@ -1,35 +1,35 @@
 ---
-persona: Juan
-rama: juan/camara-telefono
-sesion: ed253965-bbbd-4468-a3ca-c76cf89ee36e
-inicio: 2026-10-24 22:00
-estado: cerrada
+person: Juan
+branch: juan/camara-telefono
+session: ed253965-bbbd-4468-a3ca-c76cf89ee36e
+started: 2026-10-24 22:00
+status: closed
 ---
 
-# Por qué el balance de pie se ve peor que antes
+# Why the standing balance looks worse than before
 
-## Objetivo
+## Goal
 
-Juan notó que el robot de pie de la web aguanta menos que una versión anterior y no sabía por qué.
+Juan noticed that the web's standing robot holds up less than an earlier version and did not know why.
 
-## Qué se hizo
+## What was done
 
-- Causa: `6b9bb38` cambió `g1-stand` de la v2 (40 M) a `stand-v7d` (60 M en total), la postura quieta. Medidas con `training.evaluate`, de 4 empujones de 250 N:
+- Cause: `6b9bb38` changed `g1-stand` from v2 (40 M) to `stand-v7d` (60 M in total), the still posture. Measured with `training.evaluate`, out of 4 pushes of 250 N:
 
-  | Política | Empujones | Giro quieto | Pisadas/s |
+  | Policy | Pushes | Turning while still | Steps/s |
   | --- | --- | --- | --- |
-  | v2 (40 M, ya no está en `policies/`) | 4,0 | 55°/s | 3,9 |
-  | `g1-stand` (`stand-v7d`) | 3,6 | 1,6°/s | 0,2 |
-  | `g1-stand-quiet` (`stand-v7b`) | 3,0 | 0,9°/s | 0,3 |
+  | v2 (40 M, no longer in `policies/`) | 4.0 | 55°/s | 3.9 |
+  | `g1-stand` (`stand-v7d`) | 3.6 | 1.6°/s | 0.2 |
+  | `g1-stand-quiet` (`stand-v7b`) | 3.0 | 0.9°/s | 0.3 |
 
-- `web/src/policies.js`: `g1-stand` decía "40 millones de pasos" y ahora dice "60 millones de pasos". Va después de `g1-stand-quiet` (48 M) para que la escalera quede en orden.
-- `web/src/screens/home.js`: se quitó `data-level="g1-stand-quiet"` de Policy y del cierre. Nadie lo leía (`modeAt()` solo mira `data-mode`), así que la landing ya usaba `g1-stand`. Comprobado en el navegador: carga `g1-stand.onnx`.
-- `training/README.md`: la tabla de la política de hoy decía que `g1-stand` es la v2 y que aguanta 4 de 4.
+- `web/src/policies.js`: `g1-stand` said "40 millones de pasos" ("40 million steps") and now says "60 millones de pasos" ("60 million steps"). It goes after `g1-stand-quiet` (48 M) so the staircase stays in order.
+- `web/src/screens/home.js`: removed `data-level="g1-stand-quiet"` from Policy and the closing. Nobody read it (`modeAt()` only looks at `data-mode`), so the landing already used `g1-stand`. Checked in the browser: it loads `g1-stand.onnx`.
+- `training/README.md`: the table of today's policy said that `g1-stand` is v2 and that it holds 4 of 4.
 
-## Decisiones
+## Decisions
 
-- Se queda `stand-v7d` como `g1-stand`: aguanta más empujones que `g1-stand-quiet` y se ve igual de quieta. La v2 aguantaba todos los empujones, pero pivotaba y pataleaba.
+- `stand-v7d` stays as `g1-stand`: it withstands more pushes than `g1-stand-quiet` and looks just as still. v2 withstood all the pushes, but it pivoted and stomped.
 
-## Sigue
+## Next
 
-- Quedan afirmaciones viejas en la landing (carpeta de César): el Gym muestra `g1-stand` con 40 M pasos y "4 de 4"; Policy dice "La de pie aguanta 4 de 4 empujones de 250 N"; la prueba del hero dice "4 de 4 empujones"; el aviso al caer dice "1 de cada 15", y con v7d es más o menos 1 de cada 4. También la tabla "qué es verdad hoy" del pitch.
+- Old claims remain on the landing (César's folder): the Gym shows `g1-stand` with 40 M steps and "4 de 4" ("4 of 4"); Policy says "La de pie aguanta 4 de 4 empujones de 250 N" ("The standing one withstands 4 of 4 pushes of 250 N"); the hero proof says "4 de 4 empujones" ("4 of 4 pushes"); the notice on falling says "1 de cada 15" ("1 in 15"), and with v7d it is roughly 1 in 4. Also the pitch's "what is true today" table.

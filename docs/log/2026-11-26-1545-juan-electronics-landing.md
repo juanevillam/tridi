@@ -1,34 +1,34 @@
 ---
-persona: Juan
-rama: juan/studio-overhaul
-sesion: 63f77811-f261-4cd7-9179-2c4cc9371147
-inicio: 2026-11-26 15:45
-estado: cerrada
+person: Juan
+branch: juan/studio-overhaul
+session: 63f77811-f261-4cd7-9179-2c4cc9371147
+started: 2026-11-26 15:45
+status: closed
 ---
 
-# Retiro temporal y archivo de contexto de Tridi Electronics (`/electronics`)
+# Temporary removal and context archive of Tridi Electronics (`/electronics`)
 
-## Objetivo
+## Goal
 
-Prototipar la landing visual 3D de `/electronics` y posteriormente retirarla de la navegación y rutas públicas hasta construir el motor eléctrico real y documentar un caso físico, dejando todo el contexto de Pastor (Orbe) y los estándares visuales de Juan guardados en el repo.
+Prototype the 3D visual landing for `/electronics` and then remove it from the navigation and public routes until the real electrical engine is built and a physical case is documented, keeping all of Pastor's context (Orbe) and Juan's visual standards saved in the repo.
 
-## Qué se hizo
+## What was done
 
-- **Contexto archivado permanentemente en el repo:**
-  - Creado [`docs/plan-vertical-electronics.md`](../plan-vertical-electronics.md) e indexado en [`docs/README.md`](../README.md) con la visión y enlaces de la referencia **Orbe** enviada por Pastor (`orbefab.com/orbe`, `github.com/orbefab/orbe`, LinkedIn), la base ya existente en `physics/components/catalog.json`, los requisitos del futuro solver eléctrico y la checklist exacta de UI/UX acordada con Juan.
-  - Guardada la captura original de Pastor en [`docs/referencias/ref-orbe-electronics.jpg`](../referencias/ref-orbe-electronics.jpg).
-- **Retiro limpio de Electronics de la UI pública (`web/`):**
-  - Eliminado `electronics` de `VERTICALS` y `VERTICAL_COPY` en `web/src/navigation.js` (desaparece automáticamente de topbar desktop/móvil, `.hero-platforms`, cierre y footer) y de `web/src/strings-navigation.js`.
-  - Eliminada la ruta `/electronics` de `ROUTES` y `LANDING_ROUTES` en `web/src/router.js`, removida su entrada de `web/scripts/check-i18n.mjs` y eliminada la carpeta `web/src/landing/electronics/`.
+- **Context permanently archived in the repo:**
+  - Created [`docs/plan-vertical-electronics.md`](../plan-vertical-electronics.md) and indexed it in [`docs/README.md`](../README.md) with the vision and links of the **Orbe** reference sent by Pastor (`orbefab.com/orbe`, `github.com/orbefab/orbe`, LinkedIn), the existing base in `physics/components/catalog.json`, the requirements of the future electrical solver and the exact UI/UX checklist agreed with Juan.
+  - Saved Pastor's original screenshot in [`docs/referencias/ref-orbe-electronics.jpg`](../referencias/ref-orbe-electronics.jpg).
+- **Clean removal of Electronics from the public UI (`web/`):**
+  - Removed `electronics` from `VERTICALS` and `VERTICAL_COPY` in `web/src/navigation.js` (it disappears automatically from the desktop/mobile topbar, `.hero-platforms`, the closing section and the footer) and from `web/src/strings-navigation.js`.
+  - Removed the `/electronics` route from `ROUTES` and `LANDING_ROUTES` in `web/src/router.js`, removed its entry from `web/scripts/check-i18n.mjs` and deleted the `web/src/landing/electronics/` folder.
 
-## Qué funcionó
+## What worked
 
-- `npm --prefix web run check` y `npm --prefix web run build` en verde sin menciones activas a Electronics en navegación ni rutas.
+- `npm --prefix web run check` and `npm --prefix web run build` green, with no active mentions of Electronics in navigation or routes.
 
-## Decisiones
+## Decisions
 
-- Publicar únicamente las 3 verticales con casos reales documentados (**Humanoides**, **Rovers** e **Industrial**). Reactivar **Electronics** cuando exista el solver eléctrico (voltaje, corriente por rama y alertas de límites) y al menos un caso físico documentado.
+- Publish only the 3 verticals with real documented cases (**Humanoids**, **Rovers** and **Industrial**). Bring **Electronics** back when the electrical solver exists (voltage, current per branch and limit alerts) and there is at least one documented physical case.
 
-## Sigue
+## Next
 
-- Continuar revisión y `scripts/ship.sh` sobre las 3 verticales activas en `juan/studio-overhaul`.
+- Continue the review and `scripts/ship.sh` on the 3 active verticals in `juan/studio-overhaul`.

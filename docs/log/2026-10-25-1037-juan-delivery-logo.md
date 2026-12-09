@@ -1,31 +1,31 @@
 ---
-persona: Juan
-rama: juan/logo-entrega
-sesion: 5c1ba990-e7e0-43d3-bd64-15d1c4b27836
-inicio: 2026-10-25 10:37
-estado: cerrada
+person: Juan
+branch: juan/logo-entrega
+session: 5c1ba990-e7e0-43d3-bd64-15d1c4b27836
+started: 2026-10-25 10:37
+status: closed
 ---
 
-# Logo de Tridi en el archivo de entrega
+# Tridi logo in the delivery file
 
-## Objetivo
+## Goal
 
-Que `project-logo.png` (archivo de entrega de Platanus) sea el logo de Tridi y no el genérico "PH26 Caracas" que tenía desde el commit `830afcb`. Pendiente desde `2026-10-24-1705-juan-landing-brand.md`.
+Make `project-logo.png` (Platanus delivery file) the Tridi logo instead of the generic "PH26 Caracas" one it had since commit `830afcb`. Pending since `2026-10-24-1705-juan-landing-brand.md`.
 
-## Qué se hizo
+## What was done
 
-- `project-logo.png`: la marca de `web/src/brand.js` (cubo lima con la persona en las aristas), sin wordmark, sobre el fondo `--bg` (#08090b), 1000x1000, 42 KB. Colores copiados de `web/src/style.css` (`--signal`, `--signal-2`, `--signal-3`).
-- La marca ocupa 640 px de los 1000 (escala 20 del viewBox de 32, margen de 180 px) para que se lea como ícono cuando Platanus la muestre chica.
+- `project-logo.png`: the mark from `web/src/brand.js` (lime cube with the person on the edges), without the wordmark, on the `--bg` background (#08090b), 1000x1000, 42 KB. Colors copied from `web/src/style.css` (`--signal`, `--signal-2`, `--signal-3`).
+- The mark takes 640 px of the 1000 (scale 20 of the 32 viewBox, 180 px margin) so it reads as an icon when Platanus shows it small.
 
-## Qué funcionó
+## What worked
 
-- Render del SVG con Quick Look (`qlmanage -t -s 1000`): no había rsvg, ImageMagick ni cairosvg en la Mac.
-- `scripts/check-submission.sh` pasa.
+- SVG render with Quick Look (`qlmanage -t -s 1000`): there was no rsvg, ImageMagick or cairosvg on the Mac.
+- `scripts/check-submission.sh` passes.
 
-## Decisiones
+## Decisions
 
-- Sin wordmark: el wordmark usa la fuente Inter Tight y la i sin punto; en un cuadrado de 1000 la marca sola se lee mejor.
+- No wordmark: the wordmark uses the Inter Tight font and the dotless i; in a 1000 square the mark alone reads better.
 
-## Sigue
+## Next
 
-- Shipear con `scripts/ship.sh` cuando el equipo lo apruebe.
+- Ship with `scripts/ship.sh` when the team approves it.

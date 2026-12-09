@@ -1,60 +1,60 @@
 ---
-persona: Juan
-rama: juan/movimiento-vivo
-sesion: afdb4027-123e-4b62-8669-3401b07c08e4
-inicio: 2026-10-24 17:58
-estado: en curso
+person: Juan
+branch: juan/movimiento-vivo
+session: afdb4027-123e-4b62-8669-3401b07c08e4
+started: 2026-10-24 17:58
+status: in progress
 ---
 
-# En vivo pulido y una web que carga rápido
+# Polished Live and a web that loads fast
 
-## Objetivo
+## Goal
 
-Pulir Entrena en vivo para la demo: que "Empujar al robot" dibuje la flecha de la landing, cambiar el robot de puntos de la carga (no estaba en la marca) por algo en 3D, más aire entre los botones, que no pida ver el cuerpo de la cabeza a los pies, y que las manos no atraviesen la cabeza ni la otra mano.
+Polish Train live for the demo: "Empujar al robot" ("Push the robot") should draw the landing's arrow, replace the dotted robot of the loading screen (it was not part of the brand) with something in 3D, more room between the buttons, stop asking to see the body from head to toe, and keep the hands from going through the head or the other hand.
 
-## Qué se hizo
+## What was done
 
-- `web/src/push-arrow.js`: la flecha lima del empujón, sacada de `screens/home.js` para que la usen la landing y los paneles del robot (`robot-pane.js`: En vivo y Simulaciones).
-- `robot-pane.js` + `style.css`: la carga es un cubo de aristas lima girando en 3D sobre una grilla de piso (CSS puro, aparece antes que WebGL). El robot de puntos (`dots.addView(pane, waiting)`) ya no se usa; `mountRobotPane` y `mountStage` dejan de recibir `dots`.
-- `style.css`: En vivo con 16 px entre botones y entre las líneas de la barra (12 px en teléfono).
-- `data/live` (`poseclip.js` `isSeen`): un cuadro cuenta si se ven hombros, codos y muñecas (antes los 12 puntos, piernas incluidas). El retargeting ya dejaba en la postura de pie lo que no se ve y `root.js` solo usa los pies que ve. Textos de En vivo, teléfono y entrenar cambiados a "hombros, brazos y manos".
-- `physics/src/clearance.js`: dos choques nuevos. Mano contra cabeza (esfera de 9 cm a 0,39 m sobre el torso, medida del STL `head_link`) y mano contra mano (9 cm entre centros: se tocan, no se cruzan; abren los dos hombros por igual). El hombro puede abrir hasta 60° (antes 30°): bajar la mano sobre la coronilla pide 55°.
-- `physics/scripts/check-touch.mjs` (en `npm run check`): aplauso y manos sobre la cabeza.
-- Shippeado a `main` (primer prompt).
-- **De espaldas, en vivo** (segundo prompt): `data/live/src/facing.js`. MediaPipe a veces lee la espalda como si fuera el frente: refleja el cuerpo en profundidad y cambia izquierda por derecha, y el robot giraba 180° y volvía, con los brazos cambiados. Offline (`lift.py`, `poseclip.js`) esos cuadros se descartan comparando con los vecinos; en vivo no hay cuadros futuros y descartar congela al robot, así que cada cuadro se compara con el rumbo del último segundo y, si va en contra, se corrige (izq↔der y profundidad de vuelta; si eso no lo arregla, solo izq↔der). Va antes del filtro One Euro, en `createLiveCapture`, así que sirve también para el teléfono. `scripts/check-facing.mjs` en `npm run check`.
+- `web/src/push-arrow.js`: the lime push arrow, pulled out of `screens/home.js` so the landing and the robot panels (`robot-pane.js`: Live and Simulations) can use it.
+- `robot-pane.js` + `style.css`: the loading screen is a cube of lime edges spinning in 3D over a floor grid (pure CSS, shows up before WebGL). The dotted robot (`dots.addView(pane, waiting)`) is no longer used; `mountRobotPane` and `mountStage` stop receiving `dots`.
+- `style.css`: Live with 16 px between buttons and between the bar's lines (12 px on phone).
+- `data/live` (`poseclip.js` `isSeen`): a frame counts if shoulders, elbows and wrists are visible (before, the 12 points, legs included). The retargeting already left whatever is not visible in the standing posture and `root.js` only uses the feet it sees. Live, phone and training texts changed to "hombros, brazos y manos" ("shoulders, arms and hands").
+- `physics/src/clearance.js`: two new collisions. Hand against head (9 cm sphere at 0.39 m above the torso, measured from the `head_link` STL) and hand against hand (9 cm between centers: they touch, they do not cross; both shoulders open equally). The shoulder can open up to 60° (before 30°): lowering the hand onto the crown of the head needs 55°.
+- `physics/scripts/check-touch.mjs` (in `npm run check`): clapping and hands on the head.
+- Shipped to `main` (first prompt).
+- **Facing away, in live mode** (second prompt): `data/live/src/facing.js`. MediaPipe sometimes reads the back as if it were the front: it mirrors the body in depth and swaps left and right, and the robot turned 180° and back, with its arms swapped. Offline (`lift.py`, `poseclip.js`) those frames are discarded by comparing with their neighbors; in live mode there are no future frames and discarding freezes the robot, so each frame is compared with the heading of the last second and, if it goes against it, it is corrected (left↔right and depth flipped back; if that does not fix it, only left↔right). It runs before the One Euro filter, in `createLiveCapture`, so it also works for the phone. `scripts/check-facing.mjs` in `npm run check`.
 
-- **Rendimiento** (tercer prompt), medido con Chrome real (M2) en red de 20 Mbps, de abrir la landing a ver al robot (`.film.ready`):
+- **Performance** (third prompt), measured with real Chrome (M2) on a 20 Mbps network, from opening the landing to seeing the robot (`.film.ready`):
 
-  | | Antes (producción) | Ahora (build local) |
+  | | Before (production) | Now (local build) |
   | --- | --- | --- |
-  | Escritorio | 14,6 s | 7,9 s |
-  | Teléfono (CPU 4× más lenta) | 21,4 s | 11,0 s |
-  | Descarga | 27,6 MB comprimidos | 16,7 MB sin comprimir |
+  | Desktop | 14.6 s | 7.9 s |
+  | Phone (CPU 4× slower) | 21.4 s | 11.0 s |
+  | Download | 27.6 MB compressed | 16.7 MB uncompressed |
 
-  - `physics/src/onnx-lite.js`: las políticas corren en JavaScript (lee el .onnx y evalúa Gemm, Elu, Clip, Slice y aritmética). onnxruntime-web traía 14 MB de WebAssembly para una red de 270 KB. `check-onnx` compara las 8 políticas con onnxruntime: máximo 1,4e-6 rad. Los checks de política corren ahora con el runtime de la página.
-  - `physics/scripts/decimate_meshes.py`: mallas del G1 a un quinto de triángulos, 19,7 → 4,3 MB (el logo del pecho queda entero: sus letras se rompían). En `scene_mjx.xml` (entrenamiento y la web con política) las mallas solo se ven: densidad 0 y sin contactos. Todos los checks de `physics/` pasan.
-  - ~~`web/src/landing/lab.js` reemplaza la ciudad~~ Juan no quería quitarla, sino simplificarla (cuarto prompt): volvió `city.js`, más simple. Calle de 148 a 88 m (la niebla tapa el final igual), 6 torres en vez de 16 y ninguna en teléfono, menos autos en teléfono, y fuera letreros de tiendas, el café con mesas, la parada de bus, bancos, papeleras, plantas e hidrante. Quedan edificios, cielo al atardecer, faroles, árboles, autos y paso de cebra. Medido igual que arriba (build local): 8,2 s escritorio y 10,9 s teléfono, casi lo mismo que sin ciudad (7,9 y 11,0): el robot no espera a los edificios.
-  - `web/vercel.json`: los archivos de `assets/` (con hash en el nombre) se guardan un año; antes cada visita revalidaba ~200 archivos (`max-age=0`). El HTML sigue sin caché, así que un deploy nuevo se ve igual.
-  - `stage.js`: el botón Empujar no se habilita antes de que el robot exista.
+  - `physics/src/onnx-lite.js`: the policies run in JavaScript (it reads the .onnx and evaluates Gemm, Elu, Clip, Slice and arithmetic). onnxruntime-web brought 14 MB of WebAssembly for a 270 KB network. `check-onnx` compares the 8 policies with onnxruntime: max 1.4e-6 rad. The policy checks now run with the page's runtime.
+  - `physics/scripts/decimate_meshes.py`: G1 meshes down to a fifth of the triangles, 19.7 → 4.3 MB (the chest logo stays whole: its letters broke). In `scene_mjx.xml` (training and the web with a policy) the meshes are visual only: density 0 and no contacts. All `physics/` checks pass.
+  - ~~`web/src/landing/lab.js` replaces the city~~ Juan did not want to remove it, but to simplify it (fourth prompt): `city.js` came back, simpler. Street from 148 to 88 m (the fog hides the end anyway), 6 towers instead of 16 and none on phone, fewer cars on phone, and removed the shop signs, the café with tables, the bus stop, benches, trash cans, plants and hydrant. What stays: buildings, sunset sky, street lamps, trees, cars and crosswalk. Measured the same way as above (local build): 8.2 s desktop and 10.9 s phone, almost the same as without the city (7.9 and 11.0): the robot does not wait for the buildings.
+  - `web/vercel.json`: the files in `assets/` (with a hash in the name) are cached for a year; before, each visit revalidated ~200 files (`max-age=0`). The HTML still has no cache, so a new deploy shows up just the same.
+  - `stage.js`: the Push button is not enabled before the robot exists.
 
-## Qué funcionó
+## What worked
 
-- `npm run check` de `physics/` pasa entero; check-touch: aplauso 0,4 → 9,8 cm entre manos, mano en la cabeza 0,5 → 14,2 cm del centro. La caminata, la carrera y los jumping jacks siguen igual en check-smooth.
-- `data/live` `npm run check` pasa (check-facing: los 4 cuadros espejados salen como la pose real, 0,0 cm; una vuelta real de 180° en 1,5 s no se toca). `vite build` pasa.
-- En el navegador: el cubo se ve en escritorio y teléfono; la flecha sale al empujar en En vivo y en Simulaciones; la landing sigue empujando con su flecha.
+- `npm run check` for `physics/` passes entirely; check-touch: clapping 0.4 → 9.8 cm between hands, hand on the head 0.5 → 14.2 cm from the center. The walk, the run and the jumping jacks stay the same in check-smooth.
+- `data/live` `npm run check` passes (check-facing: the 4 mirrored frames come out like the real pose, 0.0 cm; a real 180° turn in 1.5 s is not touched). `vite build` passes.
+- In the browser: the cube shows on desktop and phone; the arrow appears when pushing in Live and in Simulations; the landing still pushes with its arrow.
 
-## Qué no funcionó
+## What did not work
 
-- Primero el hombro abría hasta 30° y la mano quedaba a 7,5 cm del centro de la cabeza (dentro). Por eso 60°.
+- At first the shoulder opened up to 30° and the hand stayed 7.5 cm from the center of the head (inside). That is why 60°.
 
-## Decisiones
+## Decisions
 
-- `valid` del `PoseClip` grabado en vivo también pasa a "se ve el torso": lo que el robot copia es lo que se guarda. Un clip solo de torso entrena con las piernas en la postura de pie.
-- No se suben los checkpoints de la landing a 1.000 M de pasos: a ~40 M por 73 min en la M2 serían ~30 h, y la política de pie ya no mejora con más pasos (60 M aguanta 3,6 de 4 empujones; la v2 con 40 M aguantaba 4).
+- `valid` of the `PoseClip` recorded live also becomes "the torso is visible": what the robot copies is what gets saved. A torso-only clip trains with the legs in the standing posture.
+- The landing checkpoints are not raised to 1,000 M steps: at ~40 M per 73 min on the M2 that would be ~30 h, and the standing policy no longer improves with more steps (60 M holds 3.6 of 4 pushes; v2 with 40 M held 4).
 
-- Vercel no comprime los `.STL` (`model/stl`); el wasm de MuJoCo sí va en brotli. Por eso las mallas importaban tanto.
-- En el pane del navegador de la app no se pueden medir FPS (lo frena sin foco); se midió con Chrome sin cabeza y GPU real. En la M2 todo va a 60 fps antes y después: la ganancia de la ciudad se nota en teléfonos y equipos lentos, no ahí.
+- Vercel does not compress the `.STL` files (`model/stl`); the MuJoCo wasm does go in brotli. That is why the meshes mattered so much.
+- FPS cannot be measured in the app's browser pane (it throttles it without focus); it was measured with headless Chrome and a real GPU. On the M2 everything runs at 60 fps before and after: the city gain shows on phones and slow machines, not there.
 
-## Sigue
+## Next
 
-- Probar con webcam real: aplauso, manos en la cabeza, y darse vuelta despacio. Límite que queda: si MediaPipe lee la espalda como frente de forma sostenida desde el primer segundo, el guardia no tiene un rumbo bueno contra el cual comparar; arrancar de frente y girar pasando por perfil.
+- Test with a real webcam: clapping, hands on the head, and turning around slowly. Remaining limit: if MediaPipe reads the back as the front in a sustained way from the first second, the guard does not have a good heading to compare against; start facing the camera and turn passing through profile.

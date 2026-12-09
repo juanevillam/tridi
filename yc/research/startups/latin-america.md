@@ -1,30 +1,30 @@
-# Latinoamérica en YC 2026
+# Latin America at YC 2026
 
-Para responder una pregunta que nos importa: ¿entran equipos latinoamericanos, y cómo se presentan? Revisado el 27 de octubre de 2026 con la sede de cada startup y las biografías de sus fundadores en YC (1.567 fundadores de 801 startups de 2026).
+To answer a question that matters to us: do Latin American teams get in, and how do they present themselves? Checked on October 27, 2026 using each startup's headquarters and its founders' YC bios (1.567 founders from 801 startups in 2026).
 
-## Lo que muestran los números
+## What the numbers show
 
-- **Sede en Latinoamérica: 2 de 801** en 2026 (Sintropix en Santiago de Chile, Thomas en Medellín). El directorio cuenta la sede actual, y casi todos se mudan a San Francisco (579 de 801 tienen sede ahí).
-- **Venezuela en toda la historia de YC: 1 startup con sede ahí**, [Quik](https://www.ycombinator.com/companies/quik) (W22, Maracaibo: "el sistema operativo para negocios en Latinoamérica"). Tridi sería de las primeras.
-- **Fundadores latinoamericanos dentro de startups con sede en EE. UU.: algunos más**, y casi siempre con un antecedente fuerte (empresa propia vendida, primer empleado de una startup grande, mejor de su promoción).
+- **Headquarters in Latin America: 2 of 801** in 2026 (Sintropix in Santiago, Chile; Thomas in Medellín). The directory counts the current headquarters, and almost all move to San Francisco (579 of 801 are based there).
+- **Venezuela in all of YC's history: 1 startup based there**, [Quik](https://www.ycombinator.com/companies/quik) (W22, Maracaibo: "the operating system for businesses in Latin America"). Tridi would be one of the first.
+- **Latin American founders inside US-based startups: a few more**, and almost always with a strong track record (their own company sold, first employee at a big startup, top of their class).
 
-No es una cifra exacta: las biografías no siempre dicen de dónde es cada uno. Es una cota mínima.
+It is not an exact figure: the bios do not always say where each person is from. It is a lower bound.
 
-## Las startups
+## The startups
 
-| Startup | Batch | Qué hace | Lo latinoamericano | Qué tenían |
+| Startup | Batch | What it does | The Latin American part | What they had |
 | --- | --- | --- | --- | --- |
-| [Sintropix](https://www.ycombinator.com/companies/sintropix) | F26 | Contabilidad autónoma para empresas globales | Sede en Santiago de Chile; hermanos fundadores | El CEO fue director de producto en Toku (YC S21, también chilena): **conocer YC por dentro** |
-| [Thomas](https://www.ycombinator.com/companies/thomas) | Spring 26 | Un "fundador de IA": un humano virtual que crea y maneja empresas | Sede en Medellín | Fundador repetido, presentó en NeurIPS a los 18, contribuyó a Neural MMO de OpenAI |
-| [Agentcard](https://www.ycombinator.com/companies/agentcard) | Summer 26 | Tarjetas para que agentes de IA compren | CEO estudió en la Universidad de San Andrés (Argentina); cofundador fue el **primer empleado de Rappi** | La CEO vendió Atlas a Remote.com; él había fundado Nara (YC W22). **Ya habían pasado por YC** |
-| [Bizmark](https://www.ycombinator.com/companies/bizmark) | Summer 26 | Agentes para fabricantes | El CEO hizo crecer una startup de logística de e-commerce en **Brasil** de cero a USD 60 M de ingresos, como primer empleado | Escala operativa real |
-| [Pavoot](https://www.ycombinator.com/companies/pavoot) | Spring 26 | Agente que organiza eventos presenciales | Cofundadora brasileña: primera en CS en la USP, ex-BTG Pactual e Itaú | Olimpiadas científicas (20+ medallas), ETH Zurich |
-| [SpotPay](https://www.ycombinator.com/companies/spotpay) | W26 | Cuenta bancaria global en stablecoins | La CEO creció entre el Caribe y Latinoamérica: **el problema es suyo** (mandar plata a casa) | Ex-líder de ingeniería en Google; cofundador, ingeniero #4 de Brex |
-| [Pairio](https://www.ycombinator.com/companies/pairio) | Spring 26 | App de IA para técnicos de fábrica | Fundador creció en Brasil (sede en Alemania) | Negocio propio durante la universidad |
+| [Sintropix](https://www.ycombinator.com/companies/sintropix) | F26 | Autonomous accounting for global companies | Headquarters in Santiago, Chile; founders are brothers | The CEO was director of product at Toku (YC S21, also Chilean): **knowing YC from the inside** |
+| [Thomas](https://www.ycombinator.com/companies/thomas) | Spring 26 | An "AI founder": a virtual human that creates and runs companies | Headquarters in Medellín | Repeat founder, presented at NeurIPS at 18, contributed to OpenAI's Neural MMO |
+| [Agentcard](https://www.ycombinator.com/companies/agentcard) | Summer 26 | Cards so AI agents can make purchases | The CEO studied at Universidad de San Andrés (Argentina); the cofounder was **Rappi's first employee** | The CEO sold Atlas to Remote.com; he had founded Nara (YC W22). **They had already been through YC** |
+| [Bizmark](https://www.ycombinator.com/companies/bizmark) | Summer 26 | Agents for manufacturers | The CEO grew an e-commerce logistics startup in **Brazil** from zero to USD 60 M in revenue, as its first employee | Real operational scale |
+| [Pavoot](https://www.ycombinator.com/companies/pavoot) | Spring 26 | Agent that organizes in-person events | Brazilian cofounder: first in CS at USP, ex-BTG Pactual and Itaú | Science olympiads (20+ medals), ETH Zurich |
+| [SpotPay](https://www.ycombinator.com/companies/spotpay) | W26 | Global bank account in stablecoins | The CEO grew up between the Caribbean and Latin America: **the problem is her own** (sending money home) | Ex-engineering lead at Google; cofounder, engineer #4 at Brex |
+| [Pairio](https://www.ycombinator.com/companies/pairio) | Spring 26 | AI app for factory technicians | The founder grew up in Brazil (headquarters in Germany) | His own business during university |
 
-## Lo que aprendemos para Tridi
+## What we learn for Tridi
 
-1. **Venir de Latinoamérica no es la historia; es el contexto.** Los que entraron cuentan un logro concreto (vendieron una empresa, primer empleado de Rappi, USD 60 M de ingresos, primera de su clase) y el origen aparece cuando explica el problema (SpotPay) o una ventaja.
-2. **Nuestro origen sí puede ser una ventaja concreta**, si lo contamos así: grabar a personas haciendo movimientos en Latinoamérica cuesta una fracción de EE. UU., y empresas YC como Aktoria ya usan operadores en México. "Construimos el pipeline completo en 36 horas en Caracas" es velocidad y resiliencia, no un dato pintoresco.
-3. **Todos terminan en San Francisco.** Decir que nos mudamos, sin dudar.
-4. **Conocer a alguien que pasó por YC ayuda** (Sintropix venía de Toku; Agentcard ya era YC). Buscar fundadores YC latinoamericanos que puedan leer nuestra aplicación esta semana: Toku, Rappi, Quik, Kavak, Fintual, Platanus Ventures y su red. `TODO(equipo)`: ¿a quién conocemos?
+1. **Coming from Latin America is not the story; it is the context.** Those who got in tell a concrete achievement (they sold a company, first employee at Rappi, USD 60 M in revenue, first in their class), and the origin shows up when it explains the problem (SpotPay) or an advantage.
+2. **Our origin can be a concrete advantage**, if we tell it that way: recording people doing movements in Latin America costs a fraction of what it costs in the US, and YC companies like Aktoria already use operators in Mexico. "We built the full pipeline in 36 hours in Caracas" is speed and resilience, not a quaint detail.
+3. **Everyone ends up in San Francisco.** Say that we are moving, without hesitating.
+4. **Knowing someone who went through YC helps** (Sintropix came from Toku; Agentcard was already YC). Look for Latin American YC founders who can read our application this week: Toku, Rappi, Quik, Kavak, Fintual, Platanus Ventures and their network. `TODO(equipo)`: who do we know?

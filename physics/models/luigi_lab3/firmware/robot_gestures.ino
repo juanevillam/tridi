@@ -1,36 +1,36 @@
 /*
-  LABORATORIO III - Robot Explorador Autonomo Tridi (Policy ONNX -> C a 50 Hz + Doble Radar Frontal)
-  Programa unico del robot - Arduino UNO
-  Autores originales: Luigi D'Aquaro / Jorge Younes
-  Integracion Sim-to-Real Tridi: Policy luigi-lab3.onnx corriendo a 50 Hz (cada 20 ms) en el ATmega328P.
+  LABORATORY III - Tridi Autonomous Explorer Robot (ONNX Policy -> C at 50 Hz + Dual Front Radar)
+  Single robot program - Arduino UNO
+  Original authors: Luigi D'Aquaro / Jorge Younes
+  Tridi Sim-to-Real integration: Policy luigi-lab3.onnx running at 50 Hz (every 20 ms) on the ATmega328P.
 
-  Diagnostico de hardware resuelto en el robot fisico de Luigi:
-  1) El modulo APDS-9960 tiene Chip ID = 0x9E (clon que la libreria estandar rechazaba porque solo
-     aceptaba 0xAB/0x9C/0xA8). Aqui lo inicializamos directo por registros I2C (0x39) en modo Radar IR
-     de largo alcance (pulsos de 32 us x 10, ganancia 4X, LED Boost 150%) sin gestos bloqueantes.
-  2) El HC-SR04 (TRIG=A0, ECHO=A1) se lee por interrupcion de hardware no bloqueante (PCINT1 en A1)
-     cada 70 ms, respetando su ventana de timeout de 47.1 ms y sin frenar jamas el lazo neuronal de 50 Hz.
-  3) Cuando cualquiera de los 2 sensores detecta tu mano o un mueble:
-     - Prende el LED 13 inmediatamente.
-     - Frena en seco en reversa (160 ms), retrocede ~20 cm (620 ms) y gira ~90 grados (680 ms)
-       hasta que el frente quede despejado.
+  Hardware diagnosis solved on Luigi's physical robot:
+  1) The APDS-9960 module has Chip ID = 0x9E (a clone the standard library rejected because it only
+     accepted 0xAB/0x9C/0xA8). Here we initialize it directly through I2C registers (0x39) in long-range
+     IR Radar mode (32 us x 10 pulses, 4X gain, LED Boost 150%) without blocking gestures.
+  2) The HC-SR04 (TRIG=A0, ECHO=A1) is read through a non-blocking hardware interrupt (PCINT1 on A1)
+     every 70 ms, respecting its 47.1 ms timeout window and never stalling the 50 Hz neural loop.
+  3) When either of the 2 sensors detects your hand or a piece of furniture:
+     - It turns on LED 13 immediately.
+     - It brakes hard in reverse (160 ms), backs up ~20 cm (620 ms) and turns ~90 degrees (680 ms)
+       until the front is clear.
 */
 
 #include <Wire.h>
 #include <math.h>
 
-// ------------------------- Pines -------------------------
-const uint8_t ENA = 5, IN1 = 7, IN2 = 8;    // motor izquierdo
-const uint8_t ENB = 6, IN3 = 9, IN4 = 10;   // motor derecho
+// ------------------------- Pins -------------------------
+const uint8_t ENA = 5, IN1 = 7, IN2 = 8;    // left motor
+const uint8_t ENB = 6, IN3 = 9, IN4 = 10;   // right motor
 const uint8_t TRIG = A0, ECHO = A1;         // HC-SR04 (A1 = PCINT9)
 const uint8_t LED_SEGURIDAD = 13;
 
-// ------------------------- Ajustes -------------------------
-const int DIST_PELIGRO = 40;              // cm: umbral ultrasonico de esquive
-const int DIST_LIBRE   = 46;              // cm: histeresis para confirmar camino libre
-const int DIST_FRENADO = 68;              // cm: desaceleracion preventiva
+// ------------------------- Settings -------------------------
+const int DIST_PELIGRO = 40;              // cm: ultrasonic avoidance threshold
+const int DIST_LIBRE   = 46;              // cm: hysteresis to confirm the path is clear
+const int DIST_FRENADO = 68;              // cm: preventive slowdown
 
-// En el APDS-9960 (0x9E) de Luigi, el aire libre mide ~28-31. Subir +9 puntos indica mano/mueble al frente.
+// On Luigi's APDS-9960 (0x9E), open air reads ~28-31. A rise of +9 points means a hand/furniture in front.
 uint8_t baseProxIr = 30;
 uint8_t umbralProxPeligro = 39;
 
@@ -41,18 +41,18 @@ const unsigned long T_AVANCE = 1500;
 const unsigned long T_RETRO  = 1000;
 const unsigned long T_GIRO   = 450;
 
-// Tiempos de la maniobra de esquive (Freno -> Reversa -> Giro 90° -> Verificar despeje)
-const unsigned long T_FRENO_SECO = 160;   // 0..160 ms: pulso inverso fuerte para matar inercia
-const unsigned long T_FIN_RETRO  = 780;   // 160..780 ms: retrocede ~20 cm
-const unsigned long T_FIN_GIRO   = 1460;  // 780..1460 ms: gira ~90 grados sobre su eje
+// Avoidance maneuver timings (Brake -> Reverse -> 90° turn -> Check clearance)
+const unsigned long T_FRENO_SECO = 160;   // 0..160 ms: strong reverse pulse to kill inertia
+const unsigned long T_FIN_RETRO  = 780;   // 160..780 ms: backs up ~20 cm
+const unsigned long T_FIN_GIRO   = 1460;  // 780..1460 ms: turns ~90 degrees in place
 
-const unsigned long PERIODO_IR   = 25;    // 25 ms (40 Hz) lectura radar IR
-const unsigned long PERIODO_US   = 70;    // 70 ms (> 47.1 ms timeout del HC-SR04)
-const unsigned long PERIODO_ONNX = 20;    // 20 ms (50 Hz) frecuencia exacta de Tridi
+const unsigned long PERIODO_IR   = 25;    // 25 ms (40 Hz) IR radar reading
+const unsigned long PERIODO_US   = 70;    // 70 ms (> 47.1 ms HC-SR04 timeout)
+const unsigned long PERIODO_ONNX = 20;    // 20 ms (50 Hz) exact Tridi rate
 const bool INVERTIR_IZQ = false;
 const bool INVERTIR_DER = false;
 
-// ------------------------- Estado -------------------------
+// ------------------------- State -------------------------
 bool modoTridiOnnx = true;
 float thetaL = 0.0f, thetaR = 0.0f;
 int pwmOnnxIzq = 0, pwmOnnxDer = 0;
@@ -71,17 +71,17 @@ unsigned long tUltimoUs = 0;
 bool seguridad = false;
 bool apdsActivo = false;
 
-// Variables de interrupcion no bloqueante para ECHO en A1 (PC1 / PCINT9)
+// Non-blocking interrupt variables for ECHO on A1 (PC1 / PCINT9)
 volatile unsigned long echoRiseUs = 0;
 volatile unsigned long echoWidthUs = 0;
 volatile bool echoNuevo = false;
 
 ISR(PCINT1_vect) {
   if (PINC & (1 << PC1)) {
-    // Flanco de subida en A1 (ECHO HIGH)
+    // Rising edge on A1 (ECHO HIGH)
     echoRiseUs = micros();
   } else {
-    // Flanco de bajada en A1 (ECHO LOW)
+    // Falling edge on A1 (ECHO LOW)
     unsigned long dt = micros() - echoRiseUs;
     echoWidthUs = dt;
     echoNuevo = true;
@@ -121,26 +121,26 @@ void setup() {
   pinMode(LED_SEGURIDAD, OUTPUT);
   detener();
 
-  // Activar interrupcion por cambio de pin en A1 (PCINT9) para medir HC-SR04 sin bloquear
+  // Enable pin-change interrupt on A1 (PCINT9) to measure the HC-SR04 without blocking
   PCICR  |= (1 << PCIE1);
   PCMSK1 |= (1 << PCINT9);
 
-  // Inicializar APDS-9960 directo por I2C (compatible con Chip ID 0x9E de Luigi)
+  // Initialize the APDS-9960 directly over I2C (compatible with Luigi's Chip ID 0x9E)
   Wire.begin();
   Wire.setWireTimeout(3000, true);
   int chipId = readApdsReg(0x92);
   if (chipId >= 0) {
-    writeApdsReg(0x80, 0x00); // Power OFF mientras configura
+    writeApdsReg(0x80, 0x00); // Power OFF while configuring
     writeApdsReg(0x81, 0xFF); // ATIME
     writeApdsReg(0x83, 0xFF); // WTIME
-    writeApdsReg(0x8E, 0x89); // PPULSE: 16 us pulse length, 10 pulsos (estable ~12 en aire libre)
+    writeApdsReg(0x8E, 0x89); // PPULSE: 16 us pulse length, 10 pulses (stable ~12 in open air)
     writeApdsReg(0x8F, 0x08); // CONTROL: PGAIN_4X, LED_DRIVE_100MA
-    writeApdsReg(0x90, 0x01); // CONFIG2: 100% LED (sin crosstalk)
-    writeApdsReg(0x80, 0x05); // ENABLE: PON + PEN (Proximity ON, sin gestos bloqueantes)
+    writeApdsReg(0x90, 0x01); // CONFIG2: 100% LED (no crosstalk)
+    writeApdsReg(0x80, 0x05); // ENABLE: PON + PEN (Proximity ON, no blocking gestures)
     apdsActivo = true;
-    delay(80); // Esperar que estabilice el ADC IR tras encender
+    delay(80); // Wait for the IR ADC to settle after power-on
 
-    // Calibrar linea base en aire libre (promedio de 8 muestras estables)
+    // Calibrate the open-air baseline (average of 8 stable samples)
     uint16_t suma = 0;
     for (int i = 0; i < 8; i++) {
       int p = readApdsReg(0x9C);
@@ -149,20 +149,20 @@ void setup() {
     }
     baseProxIr = (uint8_t)(suma / 8);
     if (baseProxIr < 10 || baseProxIr > 80) baseProxIr = 19;
-    umbralProxPeligro = baseProxIr + 8; // ~27: dispara apenas se acerca una mano o mueble
+    umbralProxPeligro = baseProxIr + 8; // ~27: triggers as soon as a hand or furniture comes close
 
-    Serial.print(F("Robot listo: ChipID=0x"));
+    Serial.print(F("Robot ready: ChipID=0x"));
     Serial.print(chipId, HEX);
     Serial.print(F(" baseIR="));
     Serial.print(baseProxIr);
-    Serial.print(F(" umbralIR="));
+    Serial.print(F(" thresholdIR="));
     Serial.println(umbralProxPeligro);
   } else {
     apdsActivo = false;
-    Serial.println(F("Robot listo: solo HC-SR04."));
+    Serial.println(F("Robot ready: HC-SR04 only."));
   }
 
-  // Espera de 2 segundos parpadeando el LED al encender el switch para apoyarlo en el piso
+  // 2-second wait blinking the LED after the switch is turned on, to set the robot on the floor
   for (int i = 0; i < 4; i++) {
     digitalWrite(LED_SEGURIDAD, HIGH); delay(250);
     digitalWrite(LED_SEGURIDAD, LOW);  delay(250);
@@ -185,7 +185,7 @@ bool caminoLibreTrasGiro() {
 void loop() {
   unsigned long ahora = millis();
 
-  // ---------- 0. COMANDOS USB DESDE TRIDI WEB ----------
+  // ---------- 0. USB COMMANDS FROM TRIDI WEB ----------
   if (Serial.available()) {
     char c = Serial.read();
     if (c == 'A') {
@@ -200,13 +200,13 @@ void loop() {
     }
   }
 
-  // ---------- 1A. PROCESAR ECO ULTRASONICO (NO BLOQUEANTE) ----------
+  // ---------- 1A. PROCESS ULTRASONIC ECHO (NON-BLOCKING) ----------
   if (echoNuevo) {
     noInterrupts();
     unsigned long w = echoWidthUs;
     echoNuevo = false;
     interrupts();
-    // Entre 116 us (2 cm) y 20000 us (344 cm) es un eco real; > 30000 us (47.1 ms) es timeout sin eco
+    // Between 116 us (2 cm) and 20000 us (344 cm) is a real echo; > 30000 us (47.1 ms) is a timeout with no echo
     if (w >= 116UL && w <= 20000UL) {
       distancia = (int)(w / 58UL);
     } else {
@@ -214,7 +214,7 @@ void loop() {
     }
   }
 
-  // Disparar nuevo pulso TRIG cada 70 ms solo si ECHO ya esta en LOW
+  // Fire a new TRIG pulse every 70 ms only if ECHO is already LOW
   if (ahora - tUltimoUs >= PERIODO_US) {
     tUltimoUs = ahora;
     if (digitalRead(ECHO) == LOW) {
@@ -224,7 +224,7 @@ void loop() {
     }
   }
 
-  // ---------- 1B. LEER RADAR IR APDS-9960 (0x9E) A 40 Hz ----------
+  // ---------- 1B. READ APDS-9960 (0x9E) IR RADAR AT 40 Hz ----------
   if (apdsActivo && (ahora - tUltimoIr >= PERIODO_IR)) {
     tUltimoIr = ahora;
     int p = readApdsReg(0x9C);
@@ -233,7 +233,7 @@ void loop() {
     }
   }
 
-  // ---------- 2. PROCESAR: CEREBRO TRIDI ONNX (50 Hz) O MODO USB ----------
+  // ---------- 2. PROCESS: TRIDI ONNX BRAIN (50 Hz) OR USB MODE ----------
   if (modoTridiOnnx) {
     if (ahora - tUltimoOnnx >= PERIODO_ONNX) {
       tUltimoOnnx = ahora;
@@ -262,7 +262,7 @@ void pasoPolicyTridi() {
   unsigned long ahora = millis();
   bool obstaculo = hayObstaculo();
 
-  // 1. Iniciar maniobra de esquive al instante si HC-SR04 o APDS-9960 ven mano/mueble
+  // 1. Start the avoidance maneuver at once if the HC-SR04 or APDS-9960 sees a hand/furniture
   if (obstaculo && !esquivando) {
     esquivando = true;
     tInicioEsquive = ahora;
@@ -274,25 +274,25 @@ void pasoPolicyTridi() {
     unsigned long transcurrido = ahora - tInicioEsquive;
 
     if (transcurrido < T_FRENO_SECO) {
-      // Etapa 1 (0..160 ms): Freno activo en reversa fuerte para clavar las ruedas
+      // Stage 1 (0..160 ms): Active strong reverse brake to lock the wheels
       pwmOnnxIzq = -230;
       pwmOnnxDer = -230;
       comando = 'B';
       return;
     } else if (transcurrido < T_FIN_RETRO) {
-      // Etapa 2 (160..780 ms): Retrocede ~20 cm alejandose de la mano o mueble
+      // Stage 2 (160..780 ms): Back up ~20 cm away from the hand or furniture
       pwmOnnxIzq = -195;
       pwmOnnxDer = -180;
       comando = 'B';
       return;
     } else if (transcurrido < T_FIN_GIRO) {
-      // Etapa 3 (780..1460 ms): Gira ~90 grados sobre su propio eje para esquivar
+      // Stage 3 (780..1460 ms): Turn ~90 degrees in place to avoid it
       pwmOnnxIzq = 200 * dirEscape;
       pwmOnnxDer = -200 * dirEscape;
       comando = (dirEscape > 0) ? 'R' : 'L';
       return;
     } else {
-      // Etapa 4: Si al terminar de girar todavia ve obstaculo, sigue girando en el MISMO sentido
+      // Stage 4: If it still sees an obstacle after turning, keep turning in the SAME direction
       if (!caminoLibreTrasGiro()) {
         tInicioEsquive = ahora - (T_FIN_RETRO + 250);
         pwmOnnxIzq = 200 * dirEscape;
@@ -305,7 +305,7 @@ void pasoPolicyTridi() {
     }
   }
 
-  // 2. Exploracion suave de la policy de Tridi (luigi-lab3.onnx)
+  // 2. Smooth exploration from the Tridi policy (luigi-lab3.onnx)
   seguridad = false;
   float phase = 0.11f * (thetaL + thetaR);
   float c = cos(phase);
@@ -385,5 +385,5 @@ void depurar() {
   Serial.print(F("/"));           Serial.print(umbralProxPeligro);
   Serial.print(F(" | Accion: ")); Serial.print(comando);
   if (modoTridiOnnx) Serial.print(F(" | TRIDI_ONNX"));
-  Serial.println(seguridad ? F(" | ESQUIVANDO") : F(""));
+  Serial.println(seguridad ? F(" | AVOIDING") : F(""));
 }

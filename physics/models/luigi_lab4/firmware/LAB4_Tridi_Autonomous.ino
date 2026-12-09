@@ -1,7 +1,7 @@
 // ============================================================================
 // TRIDI MCU COMPILER (export_mcu.py) — Luigi Lab 4 (Autonomous Explorer + SG90 Servo Radar Neck on D9)
-// Origen ONNX: luigi-lab4.onnx (paridad numérica vs onnxruntime: max_diff = 1.19e-07)
-// Guardrails de Hardware Verificados:
+// ONNX source: luigi-lab4.onnx (numeric parity vs onnxruntime: max_diff = 1.19e-07)
+// Verified Hardware Guardrails:
 //   - Timer1 Guardrail PASS: Servo on D9 uses Timer1 while ENA=D5, ENB=D6 use Timer0 PWM (no timer collision).
 //   - Non-blocking Radar State Machine: replaced blocking `myServo.write() + delay(350)` with asynchronous 50 Hz servo sweep (`radarTick()`).
 //   - Ultrasonic ISR Guardrail PASS: ECHO on D3 uses hardware external interrupt `INT1` (`attachInterrupt`), zero CPU blocking.
@@ -12,7 +12,7 @@
 #include <math.h>
 #include <Servo.h>
 
-// --- Pines del puente H L298N ---
+// --- L298N H-bridge pins ---
 const int ENA = 5;
 const int IN1 = 7;
 const int IN2 = 8;
@@ -20,13 +20,13 @@ const int ENB = 6;
 const int IN3 = 11;
 const int IN4 = 12;
 
-// --- Pines del sensor ultrasónico HC-SR04 ---
+// --- HC-SR04 ultrasonic sensor pins ---
 const int PIN_TRIG = 2;
 const int PIN_ECHO = 3;
 
-const int PIN_SERVO = 9;  // SG90 cuello radar (Timer1; ENA/ENB en D5/D6 Timer0)
+const int PIN_SERVO = 9;  // SG90 radar neck (Timer1; ENA/ENB on D5/D6 Timer0)
 Servo neckServo;
-// Radar no bloqueante: 0 = frente (90 deg), 1 = derecha (25 deg), 2 = frente (90 deg), 3 = izquierda (155 deg)
+// Non-blocking radar: 0 = front (90 deg), 1 = right (25 deg), 2 = front (90 deg), 3 = left (155 deg)
 const int RADAR_ANGLES[4] = { 90, 25, 90, 155 };
 int radarPhase = 0;
 unsigned long lastRadarStepMs = 0;
@@ -34,16 +34,16 @@ float clearanceRightCm = 80.0f;
 float clearanceCenterCm = 80.0f;
 float clearanceLeftCm = 80.0f;
 
-// --- Calibración Física Sim-to-Real (MuJoCo -> L298N + Motores TT) ---
+// --- Sim-to-Real physical calibration (MuJoCo -> L298N + TT motors) ---
 const float MAX_RADS = 20.94f;
 const int DEADZONE_PWM = 115;
 const int MAX_PWM = 200;
 const float RIGHT_MOTOR_TRIM = 0.90f;
-const unsigned long CONTROL_MS = 20;  // 50 Hz (0.020 s por paso)
+const unsigned long CONTROL_MS = 20;  // 50 Hz (0.020 s per step)
 const float STOP_DIST_CM = 25.0f;
 const float CLEAR_DIST_CM = 32.0f;
 
-// --- Pesos y constantes extraídos automáticamente del grafo ONNX ---
+// --- Weights and constants extracted automatically from the ONNX graph ---
 #define TRIDI_OBS_DIM 18
 #define TRIDI_ACT_DIM 3
 static const float w_w_sin[3] = { -1.7730608f, 1.6110165f, 0.4493130f };
@@ -61,7 +61,7 @@ static const float w_l_neck_weight[18] = { 0.0000000f, 0.0000000f, 0.0000000f, 0
 static const float w_m_cos_weight[3] = { 1.3980531f, -1.3791908f, 0.1578013f };
 static const float w_m_cos_bias[3] = { 15.8000002f, 15.8000002f, 0.0000000f };
 
-// Forward pass compilado directamente desde el grafo ONNX (0 asignaciones dinámicas, O(1) SRAM)
+// Forward pass compiled directly from the ONNX graph (0 dynamic allocations, O(1) SRAM)
 static inline void tridi_policy_forward(const float* obs, float* ctrl) {
   float t_2_l_th_Gemm_output_0[1];
   for (int i = 0; i < 1; ++i) {
@@ -158,7 +158,7 @@ static inline void tridi_policy_forward(const float* obs, float* ctrl) {
   for (int i = 0; i < 3; ++i) { ctrl[i] = ((t_20_Max_output_0[i] < w_high[i]) ? t_20_Max_output_0[i] : w_high[i]); }
 }
 
-// Medición ultrasónica NO BLOQUEANTE por interrupción externa (D3 -> INT1)
+// NON-BLOCKING ultrasonic measurement through external interrupt (D3 -> INT1)
 volatile unsigned long echoStartUs = 0;
 volatile unsigned int lastEchoDurationUs = 0;
 volatile bool echoNewSample = false;
@@ -175,7 +175,7 @@ void echoISR() {
   }
 }
 
-// Dispara un pulso ultrasónico de 10 us sin bloquear el lazo de 50 Hz
+// Fires a 10 us ultrasonic pulse without blocking the 50 Hz loop
 static inline void triggerUltrasonic() {
   digitalWrite(PIN_TRIG, LOW);
   delayMicroseconds(2);
@@ -184,17 +184,17 @@ static inline void triggerUltrasonic() {
   digitalWrite(PIN_TRIG, LOW);
 }
 
-// Convierte velocidad angular física (rad/s de la política ONNX) a PWM compensando zona muerta
+// Converts physical angular velocity (rad/s from the ONNX policy) to PWM, compensating the deadzone
 static inline int radsToPwm(float rads, float trim) {
   float mag = fabsf(rads) * trim;
-  if (mag < 0.5f) return 0;  // Zona de parada limpia
+  if (mag < 0.5f) return 0;  // Clean stop zone
   float norm = mag / MAX_RADS;
   if (norm > 1.0f) norm = 1.0f;
   int pwm = DEADZONE_PWM + (int)(norm * (float)(MAX_PWM - DEADZONE_PWM));
   return constrain(pwm, 0, 255);
 }
 
-// Aplica velocidades en rad/s [rueda_izq, rueda_der] al puente H L298N
+// Applies velocities in rad/s [left_wheel, right_wheel] to the L298N H-bridge
 void setMotorsRadS(float leftRadS, float rightRadS) {
   int pwmL = radsToPwm(leftRadS, 1.0f);
   int pwmR = radsToPwm(rightRadS, RIGHT_MOTOR_TRIM);
@@ -225,7 +225,7 @@ void setMotorsRadS(float leftRadS, float rightRadS) {
   analogWrite(ENB, pwmR);
 }
 
-// Estado interno del estimador cinemático y de la política neuronal
+// Internal state of the kinematic estimator and the neural policy
 float filteredDistCm = 60.0f;
 float estYawRad = 0.0f;
 float estYawRateRadS = 0.0f;
@@ -253,7 +253,7 @@ void setup() {
 void loop() {
   unsigned long nowMs = millis();
 
-  // 1. Disparo ultrasónico cada 40 ms (25 Hz) sin bloquear
+  // 1. Ultrasonic trigger every 40 ms (25 Hz) without blocking
   if (nowMs - lastSonarMs >= 40) {
     lastSonarMs = nowMs;
     if (echoNewSample) {
@@ -269,7 +269,7 @@ void loop() {
     triggerUltrasonic();
   }
 
-  // 2. Barrido no bloqueante del cuello servo SG90 (si hay obstáculo cercano explora izq/der sin frenar el loop)
+  // 2. Non-blocking sweep of the SG90 servo neck (if there is a nearby obstacle it scans left/right without stalling the loop)
   if (filteredDistCm < CLEAR_DIST_CM && (nowMs - lastRadarStepMs >= 180)) {
     lastRadarStepMs = nowMs;
     if (RADAR_ANGLES[radarPhase] == 90) clearanceCenterCm = filteredDistCm;
@@ -282,15 +282,15 @@ void loop() {
     neckServo.write(90);
   }
 
-  // 3. Lazo de control neuronal a 50 Hz (20 ms)
+  // 3. Neural control loop at 50 Hz (20 ms)
   if (nowMs - lastControlMs >= CONTROL_MS) {
     lastControlMs = nowMs;
 
-    // Construir vector de observación de 18 dimensiones idéntico a MuJoCo / Web
+    // Build the 18-dimension observation vector, identical to MuJoCo / Web
     float obs[TRIDI_OBS_DIM];
     for (int i = 0; i < TRIDI_OBS_DIM; ++i) obs[i] = 0.0f;
 
-    // Si el camino está despejado, la fase estYawRad avanza suave para patrullar o girar hacia el lado más libre
+    // If the path is clear, the estYawRad phase advances smoothly to patrol or turn toward the freer side
     float steerBias = 0.0f;
     if (filteredDistCm < STOP_DIST_CM) {
       steerBias = (clearanceLeftCm >= clearanceRightCm) ? 1.25f : -1.25f;
@@ -314,13 +314,13 @@ void loop() {
     float ctrl[TRIDI_ACT_DIM];
     tridi_policy_forward(obs, ctrl);
 
-    // Modulación reactiva de seguridad ante obstáculos cercanos
+    // Reactive safety modulation for nearby obstacles
     if (filteredDistCm < STOP_DIST_CM) {
       float turnDir = (steerBias >= 0.0f) ? 1.0f : -1.0f;
       ctrl[0] = -11.5f * turnDir;
       ctrl[1] = 11.5f * turnDir;
     } else if (filteredDistCm >= CLEAR_DIST_CM) {
-      // Avance crucero asistido por la política neuronal
+      // Cruise forward assisted by the neural policy
       ctrl[0] = 0.65f * MAX_RADS + 0.35f * ctrl[0];
       ctrl[1] = 0.65f * MAX_RADS + 0.35f * ctrl[1];
       if (radarPhase == 0) {
@@ -331,7 +331,7 @@ void loop() {
 
     setMotorsRadS(ctrl[0], ctrl[1]);
 
-    // Actualizar odometría interna para el siguiente paso de 20 ms
+    // Update internal odometry for the next 20 ms step
     prevCtrl[0] = ctrl[0];
     prevCtrl[1] = ctrl[1];
     prevCtrl[2] = ctrl[2];

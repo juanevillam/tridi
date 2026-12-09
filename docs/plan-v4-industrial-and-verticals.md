@@ -1,56 +1,56 @@
-# Plan v4 — Resumen de Reunión ZAKA, Tesis de 3 Verticales y Next Steps (13 de Noviembre de 2026)
+# Plan v4 — ZAKA Meeting Summary, 3-Vertical Thesis and Next Steps (November 13, 2026)
 
-> **Para:** Juan, Pastor, César y Ale (y sus agentes de IA: Claude Code / Antigravity / Cursor)  
-> **Contexto:** Conclusiones tras las **2 horas de reunión con el Ing. José González (ZAKA, C.A.)** (transcripción completa de 4.601 líneas procesada con Whisper local), análisis arquitectónico del repo ganador de Platanus Hack 26 (**`mus3o`**) y definición estratégica de cómo escalar Tridi sin encasillarnos ni afectar la aplicación activa a **Y Combinator W27** (`tridi-alpha.vercel.app` / `trytridi.com`).
-
----
-
-## 1. Resumen Ejecutivo de la Reunión con el Ing. José González (ZAKA, C.A.)
-
-Tuvimos una sesión de casi 2 horas donde el Ing. José González (~30 años automatizando plantas en Venezuela, integrador de **Rockwell Automation**, **Siemens** y **AVEVA**) nos explicó de punta a punta cómo opera la automatización industrial real (procesos continuos vs. discontinuos/por lotes, pirámide de automatización **ISA** niveles 0–4: Campo → PLC → SCADA → MES → ERP + capa consumidor/Industria 4.0, y convergencia OT/IT).
-
-### Qué validamos al mostrarle Tridi (`luigi_lab3/lab4` + `factory_cell`)
-1. **Le gustó y lo entendió de inmediato:** Vio totalmente viable integrar simulación física y redes neuronales en el flujo de trabajo de los integradores industriales.
-2. **Dónde está el dolor real hoy (meses antes de tirar código):** Nos mostró un proyecto real en curso (22 silos de Harina PAN con tamizadores, tornillos sin fin y 6 empaquetadoras) y explicó que **pasan semanas o meses haciendo ingeniería conceptual/básica y redactando documentación antes de escribir la primera línea de código del PLC**.
-3. **El producto exacto que él usaría y pagaría (en orden estricto de prioridad 1 → 2 → 3):**
-   Todo parte de un único archivo estándar mundial que entrega el proyectista en AutoCAD: el **P&ID (*Piping & Instrumentation Diagram* / Diagrama de Tuberías e Instrumentación, en formato `.dxf` / `.dwg`)** más una descripción breve del proceso:
-   - **Prioridad 1 — De archivo P&ID (`.dxf`) a Documentación Completa de Implementación (`ISA-5.1` / `ISA-88`):** Desglosar automáticamente el plano P&ID y generar la memoria descriptiva, filosofía de operación paso a paso, listado maestro de tags/instrumentación (`DI/DO/AI/AO`) y matriz de fallas. **Regla interna nuestra:** no esperamos ni dependemos de que nadie nos pase plantillas; armamos nuestra propia plantilla maestra 100 % basada en los estándares públicos de **`isa.org`**.
-   - **Prioridad 2 — De archivo P&ID a Simulación Física 3D Custom (Estilo *Factory I/O*, pero auto-generada en la web):** Que al subir el P&ID se arme automáticamente la escena 3D interactiva del proceso (tanques, silos, válvulas, motores, cintas, sensores) en nuestro motor MuJoCo/Three.js, tanto para que el ingeniero **vea visualmente su planta funcionando y pruebe fallos** como para que la red neuronal optimice combinaciones (ej. $22 \times 22$ rutas de recirculación de silos) en milisegundos.
-   - **Prioridad 3 (El Plus Hiper Genial) — Entrega del Archivo Final Instalable en el PLC:** Exportar el programa en archivo de texto plano (que él mismo usa en `Rockwell Studio 5000` `.L5K`/`.L5X`, `Siemens TIA Portal` `.scl`, `Schneider EcoStruxure` o `Logo!Soft Comfort`) armado con **bloques modulares tipo "Lego"** (arranque, parada, estatus, falla y horómetro de mantenimiento para cada motor/válvula).
-4. **Mercado y Modelo de Negocio recomendado por él:**
-   - **Primer cliente meta:** **Integradores de automatización** y **empresas normalizadas** bajo estándares ISA en Venezuela, Colombia, Chile y global.
-   - **Por qué Venezuela es buen mercado inicial:** A diferencia de otros países de LatAm que dejan equipos de los años 80 sin tocar, las plantas grandes en Venezuela invierten activamente contra la obsolescencia para evitar paradas de planta.
-   - **Modelo de cobro:** **Cloud SaaS *Pay-per-Compute* (pago por cómputo/proyecto subido en la nube)** en vez de licencias caras instaladas.
-   - **Idioma técnico:** Todo nuestro entrenamiento, diccionarios ISA y prompts deben manejarse **100 % en inglés técnico industrial** (`isa.org`).
+> **To:** Juan, Pastor, César and Ale (and their AI agents: Claude Code / Antigravity / Cursor)  
+> **Context:** Conclusions after the **2-hour meeting with Eng. José González (ZAKA, C.A.)** (full 4,601-line transcript processed with local Whisper), architectural analysis of the Platanus Hack 26 winning repo (**`mus3o`**) and strategic definition of how to scale Tridi without boxing ourselves in or affecting the active application to **Y Combinator W27** (`tridi-alpha.vercel.app` / `trytridi.com`).
 
 ---
 
-## 2. La Tesis Unificada de Tridi: 1 Solo Motor Físico, Múltiples Verticales (Sin Encasillarnos)
+## 1. Executive Summary of the Meeting with Eng. José González (ZAKA, C.A.)
 
-**No vamos a matar Humanoides ni vamos a encasillar a Tridi como "solo fábricas".**  
-Además, dividir en "Humanoides vs. Industrial" era impreciso porque un humanoide o un rover también pueden trabajar dentro de una industria.
+We had a session of almost 2 hours where Eng. José González (~30 years automating plants in Venezuela, integrator for **Rockwell Automation**, **Siemens** and **AVEVA**) explained to us end to end how real industrial automation works (continuous vs. discontinuous/batch processes, the **ISA** automation pyramid levels 0–4: Field → PLC → SCADA → MES → ERP + consumer/Industry 4.0 layer, and OT/IT convergence).
 
-La definición correcta que mantiene a Tridi abierto a cualquier máquina física es:
-> **Tridi es una sola plataforma de Physical AI y Gemelos Físicos en MuJoCo.** Cualquier máquina física tiene estructura/física, sensores (inputs) y actuadores/controlador (outputs). Tridi recibe el diseño o demostración del sistema, lo simula y entrena en física real, y entrega la documentación y el código de control listo para producción.
+### What we validated when we showed him Tridi (`luigi_lab3/lab4` + `factory_cell`)
+1. **He liked it and understood it right away:** He saw it as fully viable to integrate physics simulation and neural networks into the workflow of industrial integrators.
+2. **Where the real pain is today (months before writing code):** He showed us a real ongoing project (22 Harina PAN silos with sifters, screw conveyors and 6 packaging machines) and explained that **they spend weeks or months doing conceptual/basic engineering and writing documentation before writing the first line of PLC code**.
+3. **The exact product he would use and pay for (in strict priority order 1 → 2 → 3):**
+   Everything starts from a single world-standard file that the designer delivers in AutoCAD: the **P&ID (*Piping & Instrumentation Diagram*, in `.dxf` / `.dwg` format)** plus a short description of the process:
+   - **Priority 1 — From P&ID file (`.dxf`) to Full Implementation Documentation (`ISA-5.1` / `ISA-88`):** Automatically break down the P&ID drawing and generate the descriptive report, the step-by-step operating philosophy, the master tag/instrumentation list (`DI/DO/AI/AO`) and the fault matrix. **Our internal rule:** we do not wait for or depend on anyone handing us templates; we build our own master template 100% based on the public **`isa.org`** standards.
+   - **Priority 2 — From P&ID file to Custom 3D Physics Simulation (*Factory I/O* style, but auto-generated on the web):** When the P&ID is uploaded, the interactive 3D scene of the process (tanks, silos, valves, motors, belts, sensors) is built automatically in our MuJoCo/Three.js engine, both so the engineer **can see their plant working and test faults** and so the neural network can optimize combinations (e.g. $22 \times 22$ silo recirculation routes) in milliseconds.
+   - **Priority 3 (The Super Great Bonus) — Delivery of the Final File Installable on the PLC:** Export the program as a plain text file (which he himself uses in `Rockwell Studio 5000` `.L5K`/`.L5X`, `Siemens TIA Portal` `.scl`, `Schneider EcoStruxure` or `Logo!Soft Comfort`) built with **"Lego"-style modular blocks** (start, stop, status, fault and maintenance hour meter for each motor/valve).
+4. **Market and Business Model he recommended:**
+   - **First target customer:** **Automation integrators** and **standardized companies** under ISA standards in Venezuela, Colombia, Chile and globally.
+   - **Why Venezuela is a good first market:** Unlike other LatAm countries that leave 1980s equipment untouched, large plants in Venezuela actively invest against obsolescence to avoid plant shutdowns.
+   - **Pricing model:** **Cloud SaaS *Pay-per-Compute* (pay per compute/project uploaded to the cloud)** instead of expensive installed licenses.
+   - **Technical language:** All our training, ISA dictionaries and prompts must be handled **100% in technical industrial English** (`isa.org`).
 
-Hoy atacamos **3 verticales claras** sobre el mismo motor (y mañana podemos abrir más sin cambiar la arquitectura):
+---
+
+## 2. Tridi's Unified Thesis: 1 Single Physics Engine, Multiple Verticals (Without Boxing Ourselves In)
+
+**We are not going to kill Humanoids and we are not going to box Tridi in as "factories only".**  
+Also, splitting into "Humanoids vs. Industrial" was imprecise, because a humanoid or a rover can also work inside an industry.
+
+The correct definition that keeps Tridi open to any physical machine is:
+> **Tridi is a single Physical AI and Physical Twins platform on MuJoCo.** Any physical machine has structure/physics, sensors (inputs) and actuators/controller (outputs). Tridi receives the design or demonstration of the system, simulates it and trains it on real physics, and delivers the documentation and production-ready control code.
+
+Today we go after **3 clear verticals** on the same engine (and tomorrow we can open more without changing the architecture):
 
 ```mermaid
 flowchart TB
-    subgraph INPUTS["1. Tres Canales de Entrada (Según la Máquina)"]
-        V1["Vertical 1: Humanoid & Dexterous Robots<br/>Input: Videos humanos (celular o internet)"]
-        V2["Vertical 2: Autonomous Robots & Mechatronics<br/>Input: CAD 3D (.stl/.step) + código (.ino/.py)"]
-        V3["Vertical 3: Plant & Process Automation<br/>Input: Plano P&ID (.dxf AutoCAD) + objetivo"]
+    subgraph INPUTS["1. Three Input Channels (Depending on the Machine)"]
+        V1["Vertical 1: Humanoid & Dexterous Robots<br/>Input: Human videos (phone or internet)"]
+        V2["Vertical 2: Autonomous Robots & Mechatronics<br/>Input: 3D CAD (.stl/.step) + code (.ino/.py)"]
+        V3["Vertical 3: Plant & Process Automation<br/>Input: P&ID drawing (.dxf AutoCAD) + goal"]
     end
 
-    subgraph CORE["2. Motor Central Unificado de Tridi"]
-        ENGINE["MuJoCo Physics + Three.js Web Studio + GPU RL / Control Determinista<br/>(Fricción real, inercia, sensores, inyección de fallas y validación de casos borde)"]
+    subgraph CORE["2. Tridi's Unified Core Engine"]
+        ENGINE["MuJoCo Physics + Three.js Web Studio + GPU RL / Deterministic Control<br/>(Real friction, inertia, sensors, fault injection and edge-case validation)"]
     end
 
-    subgraph OUTPUTS["3. Entregas Listas para Producción (Sim-to-Real)"]
-        O1["Entrega Humanoides:<br/>Política ONNX a 50 Hz + Dataset físico<br/>(Unitree G1 / H1 con manos de 5 dedos)"]
-        O2["Entrega Robots / Rovers:<br/>Firmware C99 / .ino sin bloqueos + WebSerial<br/>(Probado en físico real: Caso Luigi Lab 3 y Lab 4)"]
-        O3["Entrega Plantas Industriales:<br/>1. Documentación de Ingeniería ISA-5.1<br/>2. Simulación 3D interactiva tipo Factory I/O<br/>3. Archivo plano de PLC (Studio 5000 / TIA Portal)"]
+    subgraph OUTPUTS["3. Production-Ready Deliverables (Sim-to-Real)"]
+        O1["Humanoid Delivery:<br/>ONNX policy at 50 Hz + Physics dataset<br/>(Unitree G1 / H1 with 5-finger hands)"]
+        O2["Robot / Rover Delivery:<br/>Non-blocking C99 / .ino firmware + WebSerial<br/>(Tested on real hardware: Luigi Lab 3 and Lab 4 case)"]
+        O3["Industrial Plant Delivery:<br/>1. ISA-5.1 Engineering Documentation<br/>2. Interactive Factory I/O-style 3D simulation<br/>3. PLC plain-text file (Studio 5000 / TIA Portal)"]
     end
 
     V1 --> ENGINE --> O1
@@ -58,113 +58,113 @@ flowchart TB
     V3 --> ENGINE --> O3
 ```
 
-### Por qué esta estructura nos da lo mejor de los dos mundos:
-- **De cara a Y Combinator (decisión W27 hasta el 11 de diciembre + los 4 batches trimestrales de 2027) y Casa 212 (Vicente Zavarce, diciembre 2026):** Mantenemos la visión gigante de **Physical AI & Humanoid Robotics** con la que aplicamos, respaldada ahora por transferencia Sim-to-Real real en hardware físico (`Luigi`) y tracción B2B industrial real (`ZAKA`).
-- **De cara a monetizar rápido desde Venezuela hacia LatAm:** Las verticales 2 y 3 nos permiten cobrar ya mismo a integradores industriales, fábricas y laboratorios locales sin esperar a tener un humanoide de USD 16.000 en la oficina.
+### Why this structure gives us the best of both worlds:
+- **Facing Y Combinator (W27 decision by December 11 + the 4 quarterly batches of 2027) and Casa 212 (Vicente Zavarce, December 2026):** We keep the big **Physical AI & Humanoid Robotics** vision we applied with, now backed by real Sim-to-Real transfer on physical hardware (`Luigi`) and real industrial B2B traction (`ZAKA`).
+- **Facing fast monetization from Venezuela toward LatAm:** Verticals 2 and 3 let us charge industrial integrators, factories and local labs right now, without waiting to have a USD 16,000 humanoid in the office.
 
 ---
 
-## 3. Plan de Ingeniería de `Tridi Industrial` (Inspirado en la Arquitectura de `mus3o`)
+## 3. `Tridi Industrial` Engineering Plan (Inspired by the `mus3o` Architecture)
 
-Analizamos a fondo el código de **`mus3o`** (ganadores de Platanus Hack 26, clonado en `~/Code/platanus-hack-26-ve-team-5`). Su arquitectura se basa en una regla de oro que aplicaremos directo en Tridi: **"La IA razona y el código ensambla"**:
-- En `mus3o`, la IA **jamás escribe geometría 3D ni JSONs gigantes** (que alucinan y cuestan >10.000 tokens). La IA emite un **Micro-DSL de ~1.800 tokens** que solo puede elegir piezas de un **catálogo cerrado de primitivas 3D**, validado con esquema estricto (`Zod` con `.catch()` para que un error nunca tumbe la escena) y con un verificador mecánico (`verifySources`) que comprueba que cada elemento exista literalmente en el archivo subido por el usuario.
+We analyzed the **`mus3o`** code in depth (Platanus Hack 26 winners, cloned at `~/Code/platanus-hack-26-ve-team-5`). Its architecture rests on a golden rule that we will apply directly in Tridi: **"AI reasons and code assembles"**:
+- In `mus3o`, the AI **never writes 3D geometry or giant JSONs** (which hallucinate and cost >10,000 tokens). The AI emits a **~1,800-token Micro-DSL** that can only pick parts from a **closed catalog of 3D primitives**, validated with a strict schema (`Zod` with `.catch()` so an error never brings the scene down) and with a mechanical checker (`verifySources`) that confirms every element literally exists in the file the user uploaded.
 
-### Las 4 Etapas Técnicas que vamos a construir (De menos a más, cero *slop*)
+### The 4 Technical Stages we are going to build (Start small, then grow, zero *slop*)
 
-#### Etapa 1 — Diccionario Oficial `ISA-5.1` en Inglés y Planos `.dxf` de Prueba (100 % de nuestro lado)
-1. Codificar en `physics/components/isa_standard.json` la tabla completa de simbología e identificación **`ISA-5.1`** en inglés:
-   - Letras de variable medida (`F` Flow, `L` Level, `P` Pressure, `T` Temperature, `W` Weight, `A` Analysis, `S` Speed/Frequency) + funciones (`I` Indicator, `T` Transmitter, `S` Switch, `V` Valve, `C` Controller, `H`/`L` High/Low; ej. `LSH` = *Level Switch High*, `FV` = *Flow Control Valve*, `WT` = *Weight Transmitter*).
-   - Símbolos de equipos mecánicos (tanques atmosféricos, silos con tolva, bombas centrífugas, agitadores/mezcladores, tornillos sin fin *screw conveyors*, cintas y empaquetadoras).
-2. Crear en `data/pid_samples/` nuestros propios planos P&ID en formato `.dxf` de AutoCAD empezando de menos a más:
-   - **Caso Base 1 (`01_batch_mixer.dxf`):** El proceso por lotes que dibujó José en la reunión (tanque mezclador con 3 válvulas de ingredientes `FV-101..103`, balanza/celda de carga `WT-101`, motor agitador `M-101`, sensores de nivel `LSH-101`/`LSL-101` y válvula de descarga `FV-104`).
-   - **Caso Base 2 (`02_silo_packaging.dxf`):** Batería de silos con tornillo sin fin, tamizador y descarga a empaquetadoras.
+#### Stage 1 — Official `ISA-5.1` Dictionary in English and Test `.dxf` Drawings (100% on our side)
+1. Encode in `physics/components/isa_standard.json` the full **`ISA-5.1`** symbology and identification table in English:
+   - Measured variable letters (`F` Flow, `L` Level, `P` Pressure, `T` Temperature, `W` Weight, `A` Analysis, `S` Speed/Frequency) + functions (`I` Indicator, `T` Transmitter, `S` Switch, `V` Valve, `C` Controller, `H`/`L` High/Low; e.g. `LSH` = *Level Switch High*, `FV` = *Flow Control Valve*, `WT` = *Weight Transmitter*).
+   - Mechanical equipment symbols (atmospheric tanks, silos with hopper, centrifugal pumps, agitators/mixers, *screw conveyors*, belts and packaging machines).
+2. Create in `data/pid_samples/` our own P&ID drawings in AutoCAD `.dxf` format, starting small and growing:
+   - **Base Case 1 (`01_batch_mixer.dxf`):** The batch process José drew in the meeting (mixer tank with 3 ingredient valves `FV-101..103`, scale/load cell `WT-101`, agitator motor `M-101`, level sensors `LSH-101`/`LSL-101` and discharge valve `FV-104`).
+   - **Base Case 2 (`02_silo_packaging.dxf`):** Silo battery with screw conveyor, sifter and discharge to packaging machines.
 
-#### Etapa 2 — Prioridad #1: De `.dxf` P&ID a Documentación de Ingeniería ISA (`data/pid_parser.py` + `data/pid_docs.py`)
-1. **Parser determinista `.dxf`:** Lee directamente el texto del archivo `.dxf` (`INSERT` bloques, `LWPOLYLINE` tuberías, `TEXT`/`MTEXT` tags `ISA-5.1`) y construye el **Grafo Dirigido del Proceso (DAG)** sin inventar un solo componente.
-2. **Generador de Documentación (`Functional Design Specification — FDS`):** Produce automáticamente el documento formal de ingeniería (en Markdown y exportable a PDF/DOCX) con:
-   - **1. Process Overview & Equipment Schedule** (equipos principales y función).
-   - **2. ISA-5.1 Instrument & PLC I/O Schedule** (tabla completa de tags `DI`, `DO`, `AI 4-20mA`, `AO` y estado *fail-safe*).
-   - **3. Step-by-Step Control Narrative** (filosofía de operación secuencial paso a paso).
-   - **4. Cause & Effect / Safety Interlock Matrix** (qué se detiene o alarma si falla un sensor o se tranca una válvula).
+#### Stage 2 — Priority #1: From P&ID `.dxf` to ISA Engineering Documentation (`data/pid_parser.py` + `data/pid_docs.py`)
+1. **Deterministic `.dxf` parser:** Reads the `.dxf` file text directly (`INSERT` blocks, `LWPOLYLINE` pipes, `TEXT`/`MTEXT` `ISA-5.1` tags) and builds the **Directed Process Graph (DAG)** without inventing a single component.
+2. **Documentation Generator (`Functional Design Specification — FDS`):** Automatically produces the formal engineering document (in Markdown and exportable to PDF/DOCX) with:
+   - **1. Process Overview & Equipment Schedule** (main equipment and function).
+   - **2. ISA-5.1 Instrument & PLC I/O Schedule** (full table of `DI`, `DO`, `AI 4-20mA`, `AO` tags and *fail-safe* state).
+   - **3. Step-by-Step Control Narrative** (step-by-step sequential operating philosophy).
+   - **4. Cause & Effect / Safety Interlock Matrix** (what stops or raises an alarm if a sensor fails or a valve gets stuck).
 
-#### Etapa 3 — Prioridad #2: De `.dxf` P&ID a Simulación Física 3D Estilo *Factory I/O* (`physics/src/pid_assembler.js`)
-1. **Catálogo Cerrado 3D Industrial:** Ampliar nuestro catálogo (`physics/components/catalog.json`) con las primitivas industriales 3D limpias (Tanque con nivel dinámico, Silo, Válvula con indicador luminoso abierto/cerrado, Agitador rotatorio, Celda de carga, Tornillo sin fin y Tuberías).
-2. **Industrial Micro-DSL (Patrón `mus3o`):** El código toma el grafo verificado del P&ID y ensambla automáticamente la escena 3D en MuJoCo + Three.js, colocando las etiquetas flotantes 3D con el tag exacto del plano (`WT-101`, `FV-101`, `M-101`).
-3. **Simulación Interactiva y Entrenamiento:** Permite darle *Play* al proceso por lotes o continuo, ver los flujos y estados en tiempo real, inyectar fallas con un clic (*"Trancar válvula FV-101"*, *"Sobrecarga motor M-101"*) y correr optimización por red neuronal.
+#### Stage 3 — Priority #2: From P&ID `.dxf` to *Factory I/O*-Style 3D Physics Simulation (`physics/src/pid_assembler.js`)
+1. **Closed Industrial 3D Catalog:** Extend our catalog (`physics/components/catalog.json`) with clean 3D industrial primitives (Tank with dynamic level, Silo, Valve with open/closed indicator light, Rotating agitator, Load cell, Screw conveyor and Pipes).
+2. **Industrial Micro-DSL (`mus3o` pattern):** The code takes the verified P&ID graph and automatically assembles the 3D scene in MuJoCo + Three.js, placing the floating 3D labels with the exact tag from the drawing (`WT-101`, `FV-101`, `M-101`).
+3. **Interactive Simulation and Training:** Lets you press *Play* on the batch or continuous process, see flows and states in real time, inject faults with one click (*"Jam valve FV-101"*, *"Overload motor M-101"*) and run neural network optimization.
 
-#### Etapa 4 — Prioridad #3: Exportador de Bloques Modulares "Lego" a Archivo Plano de PLC (`training/export_plc.py`)
-1. Extender la filosofía de nuestro compilador `training/export_mcu.py` para generar los **paquetes estándar tipo "Lego" (como la librería interna "Zakasita" de José)**:
+#### Stage 4 — Priority #3: Exporter of "Lego" Modular Blocks to a PLC Plain-Text File (`training/export_plc.py`)
+1. Extend the philosophy of our `training/export_mcu.py` compiler to generate the **standard "Lego"-style packages (like José's internal "Zakasita" library)**:
    - `FB_Motor_Standard` (`Start`, `Stop`, `RunStatus`, `ThermalFault`, `RunHoursTimer`).
    - `FB_Valve_Standard` (`OpenCmd`, `ZSO_OpenFeedback`, `ZSC_ClosedFeedback`, `StrokeTimeoutFault`).
-   - `FB_Batch_Sequence` (la secuencia de pasos `ISA-88` del P&ID).
-2. Exportar en **archivo de texto plano** listo para importar en **Rockwell `Studio 5000` (`.L5K` / `ST`)** y **Siemens `TIA Portal` (`.scl`)**.
+   - `FB_Batch_Sequence` (the `ISA-88` step sequence of the P&ID).
+2. Export as a **plain text file** ready to import into **Rockwell `Studio 5000` (`.L5K` / `ST`)** and **Siemens `TIA Portal` (`.scl`)**.
 
 ---
 
-## 4. Estrategia para la Web (`trytridi.com` y `tridi-alpha.vercel.app`) y Navbar con Acordeones
+## 4. Strategy for the Web (`trytridi.com` and `tridi-alpha.vercel.app`) and Navbar with Accordions
 
-### A. Por qué NO debemos reemplazar el humanoide G1 del inicio de la Landing antes del 11 de diciembre
-En nuestra aplicación a **YC Winter 2027** enviamos `tridi-alpha.vercel.app` (y `trytridi.com`) describiendo el flujo `Capture → Gym → Policy` con el humanoide `Unitree G1`. Si un partner de YC abre el link de aquí al 11 de diciembre, tiene que encontrar esa misma película 3D funcionando impecable.
+### A. Why we must NOT replace the G1 humanoid at the start of the Landing before December 11
+In our application to **YC Winter 2027** we sent `tridi-alpha.vercel.app` (and `trytridi.com`) describing the `Capture → Gym → Policy` flow with the `Unitree G1` humanoid. If a YC partner opens the link between now and December 11, they have to find that same 3D film working flawlessly.
 
-### B. Cómo integramos el perfil corporativo y las 3 verticales sin romper la narrativa de YC
-1. **La película 3D del G1 (`Hero → Capture → Gym → Policy`) se mantiene intacta como cuerpo principal de la landing (`#/`).**
-2. **Nuevo Bloque Corporativo de 3 Verticales antes del cierre (*"One Physics Engine, Every Physical Machine"*):**
-   - Muestra en una grilla corporativa limpia cómo el mismo motor físico de Tridi alimenta las 3 líneas de negocio:
+### B. How we integrate the corporate profile and the 3 verticals without breaking the YC narrative
+1. **The G1 3D film (`Hero → Capture → Gym → Policy`) stays intact as the main body of the landing (`#/`).**
+2. **New Corporate 3-Vertical Block before the closing (*"One Physics Engine, Every Physical Machine"*):**
+   - Shows in a clean corporate grid how the same Tridi physics engine powers the 3 business lines:
      - **01 · Humanoid & Dexterous Robots** (`Video → 50 Hz ONNX Policy`)
-     - **02 · Autonomous Robots & Mechatronics** (`CAD .stl + .ino → Calibrated C99 Firmware`, enlazando al caso físico de Luigi)
-     - **03 · Industrial Plants & PLC Automation** (`P&ID .dxf → ISA Docs, 3D Plant Twin & PLC Code`, enlazando a la celda industrial y al Assembler)
-3. **Navbar Unificado con Acordeones / Dropdowns (Eliminando el desorden entre Header y Footer):**
-   - Hoy el header tiene unos pocos links mezclados con anclas de scroll y el footer esconde otras páginas (`Live`, `Upload`, `Delivery`).
-   - **Nueva estructura del `topbar` (con acordeones/menús desplegables tanto en desktop como en móvil):**
-     - **`Product ▾` (Acordeón 1 — La Plataforma y sus 3 Verticales):**
-       - Capítulos de la plataforma (`Capture`, `Gym`, `Policy`) + las 3 Verticales (`Humanoids`, `Rovers & Hardware`, `Industrial Plants`).
-     - **`Studio ▾` (Acordeón 2 — Todas las pantallas interactivas de la app en un solo lugar):**
+     - **02 · Autonomous Robots & Mechatronics** (`CAD .stl + .ino → Calibrated C99 Firmware`, linking to Luigi's physical case)
+     - **03 · Industrial Plants & PLC Automation** (`P&ID .dxf → ISA Docs, 3D Plant Twin & PLC Code`, linking to the industrial cell and the Assembler)
+3. **Unified Navbar with Accordions / Dropdowns (Removing the mess between Header and Footer):**
+   - Today the header has a few links mixed with scroll anchors and the footer hides other pages (`Live`, `Upload`, `Delivery`).
+   - **New `topbar` structure (with accordions/dropdown menus on both desktop and mobile):**
+     - **`Product ▾` (Accordion 1 — The Platform and its 3 Verticals):**
+       - Platform chapters (`Capture`, `Gym`, `Policy`) + the 3 Verticals (`Humanoids`, `Rovers & Hardware`, `Industrial Plants`).
+     - **`Studio ▾` (Accordion 2 — All the app's interactive screens in one place):**
        - `Simulations Studio` (`#/simulations` — Humanoids · Rovers · Factory Cells)
        - `P&ID & Hardware Assembler` (`#/assembler`)
        - `Live Camera` (`#/live`)
        - `Upload Video` (`#/upload`)
        - `Deliveries & Code Export` (`#/delivery` — `ONNX` + `.ino` + `PLC .scl/.L5K`)
-     - **`Case Studies` (`#/milestones`):** Link directo en 1 clic a los casos reales (`Luigi Sim-to-Real` + `Industrial PackML`).
-     - **Switch de idioma (`ES / EN`) + Botón CTA primario (`Launch Studio`).**
-   - **Footer Corporativo Espejo:** Columnas con exactamente las mismas categorías (`Product & Verticals`, `Studio Tools`, `Case Studies`, `Team`), para que toda la web se sienta ordenada y corporativa de arriba a abajo.
+     - **`Case Studies` (`#/milestones`):** Direct 1-click link to the real cases (`Luigi Sim-to-Real` + `Industrial PackML`).
+     - **Language switch (`ES / EN`) + Primary CTA button (`Launch Studio`).**
+   - **Mirror Corporate Footer:** Columns with exactly the same categories (`Product & Verticals`, `Studio Tools`, `Case Studies`, `Team`), so the whole website feels ordered and corporate from top to bottom.
 
 ---
 
-## 5. Prioridad Cero del Equipo (Lo que hablaron Pastor, César y Juan en el chat): Dominar y Ordenar la Arquitectura como SaaS Real
+## 5. Team Priority Zero (What Pastor, César and Juan discussed in the chat): Master and Organize the Architecture as a Real SaaS
 
-Antes de seguir metiendo features encima de archivos `.js` sueltos ("modo hackathon"), tenemos que resolver lo que comentaron Pastor y César hoy:
-1. **Entender Tridi a nivel medio/profundo (Cero caja negra para nosotros):**
-   - Cada uno de nosotros tiene que poder explicar en una pizarra, sin dudar, **qué hace hoy cada carpeta (`data/`, `physics/`, `training/`, `web/`), qué sí está conectado de verdad, qué es estático/simulado, y cómo se enchufa un aparato físico X (un rover por USB/WebSerial, un PLC por Modbus/archivo plano, o un humanoide por ONNX)** en el momento de una prueba real.
-   - La radiografía técnica completa de lo que existe hoy en el código está en **[`docs/architecture-and-sim2real.md`](architecture-and-sim2real.md)** y **[`docs/contract.md`](contract.md)**.
-2. **Pasar de "un poco de `.js` locos de hackathon" a una Arquitectura SaaS limpia (inspirada en `@mus3o/shared`):**
-   - En el repo de `mus3o`, todo el sistema es fácil de entender porque tienen **un contrato central tipado (`packages/shared/schema.ts` con Zod)** y capas separadas (`parser/ingest` → `DSL/contrato` → `motor 3D` → `UI`).
-   - En Tridi debemos consolidar ese mismo orden modular antes de escalar el SaaS:
-     - **Capa 1 — Ingesta (`data/` + parsers):** Video (`GVHMR`), CAD (`.stl` + `.ino`) o Plano Industrial (`.dxf` P&ID) → todos producen un **esquema JSON estandarizado y validado**.
-     - **Capa 2 — Motor Físico (`physics/`):** Recibe ese esquema, levanta el mundo en MuJoCo WASM y expone una sola interfaz limpia (`loadScene`, `step`, `injectFault`, `readSensors`).
-     - **Capa 3 — Cerebro y Compiladores (`training/`):** Entrena la política (`ONNX` a 50 Hz) y la transpila al hardware destino (`export_mcu.py` para C99/Arduino, `export_plc.py` para `Studio 5000` / `TIA Portal`).
-     - **Capa 4 — Aplicación SaaS (`web/`):** Pantallas desacopladas del motor físico, con rutas y estado predecibles.
+Before we keep stacking features on top of loose `.js` files ("hackathon mode"), we have to solve what Pastor and César brought up today:
+1. **Understand Tridi at a medium/deep level (Zero black box for us):**
+   - Each of us has to be able to explain on a whiteboard, without hesitating, **what each folder (`data/`, `physics/`, `training/`, `web/`) does today, what is really connected, what is static/simulated, and how a physical device X plugs in (a rover over USB/WebSerial, a PLC over Modbus/plain-text file, or a humanoid over ONNX)** at the moment of a real test.
+   - The full technical X-ray of what exists in the code today is in **[`docs/architecture-and-sim2real.md`](architecture-and-sim2real.md)** and **[`docs/contract.md`](contract.md)**.
+2. **Go from "a bunch of crazy hackathon `.js`" to a clean SaaS Architecture (inspired by `@mus3o/shared`):**
+   - In the `mus3o` repo, the whole system is easy to understand because they have **one central typed contract (`packages/shared/schema.ts` with Zod)** and separate layers (`parser/ingest` → `DSL/contract` → `3D engine` → `UI`).
+   - In Tridi we must consolidate that same modular order before scaling the SaaS:
+     - **Layer 1 — Ingest (`data/` + parsers):** Video (`GVHMR`), CAD (`.stl` + `.ino`) or Industrial Drawing (`.dxf` P&ID) → all produce a **standardized, validated JSON schema**.
+     - **Layer 2 — Physics Engine (`physics/`):** Receives that schema, brings up the world in MuJoCo WASM and exposes one clean interface (`loadScene`, `step`, `injectFault`, `readSensors`).
+     - **Layer 3 — Brain and Compilers (`training/`):** Trains the policy (`ONNX` at 50 Hz) and transpiles it to the target hardware (`export_mcu.py` for C99/Arduino, `export_plc.py` for `Studio 5000` / `TIA Portal`).
+     - **Layer 4 — SaaS Application (`web/`):** Screens decoupled from the physics engine, with predictable routes and state.
 
 ---
 
-## 6. Propuesta de Reparto por Área (Para Analizar con el Equipo antes de Programar)
+## 6. Proposed Split by Area (To Analyze with the Team before Coding)
 
-| Persona | Foco en esta etapa | Qué construye / analiza con su agente |
+| Person | Focus at this stage | What they build / analyze with their agent |
 | --- | --- | --- |
-| **Juan (`web/`, `data/`, `training/`)** | **1.** Navbar corporativo con acordeones + bloque de 3 verticales en landing (`J-5`).<br>**2.** Parser `.dxf` P&ID + Generador de Documentación `ISA-5.1` + Exportador de bloques PLC (`.scl` / `.L5K`) (`J-6`). | `web/src/screens/home.js`, `data/pid_parser.py`, `data/pid_docs.py`, `training/export_plc.py` |
-| **Pastor (`physics/`, arquitectura SaaS & `mus3o`)** | **1.** Definir cómo ordenamos la arquitectura de `physics/` y el contrato compartido (estilo `mus3o`) para que deje de ser `.js` sueltos.<br>**2.** Diccionario `ISA-5.1`, catálogo 3D de planta y ensamblador 3D estilo *Factory I/O* desde el Micro-DSL del P&ID. | `physics/components/isa_standard.json`, `physics/components/catalog.json`, `physics/src/pid_assembler.js` |
-| **César (`web/src/screens/`, arquitectura frontend)** | **1.** Ordenar la arquitectura de pantallas en `web/src/` para que sea mantenible como SaaS.<br>**2.** Pantalla `#/assembler` unificada (subir `.stl + .ino` o `.dxf P&ID` → ver Docs ISA, Sim 3D y Código PLC) + `#/delivery` y `#/simulations`. | `web/src/screens/assembler.js`, `web/src/screens/delivery.js`, `web/src/screens/simulations.js` |
-| **Ale (`docs/`, `yc/`, clientes)** | **1.** Estructura del documento estándar de ingeniería `ISA` y validación de casos con ZAKA.<br>**2.** Modelo financiero SaaS *Pay-per-Compute* en `docs/unit-economics.md` y preparación de aplicaciones (**YC W27 / 2027** + **Casa 212** en diciembre). | `docs/verticales-industriales.md`, `docs/unit-economics.md`, `yc/interview.md` |
+| **Juan (`web/`, `data/`, `training/`)** | **1.** Corporate navbar with accordions + 3-vertical block on the landing (`J-5`).<br>**2.** P&ID `.dxf` parser + `ISA-5.1` Documentation Generator + PLC block exporter (`.scl` / `.L5K`) (`J-6`). | `web/src/screens/home.js`, `data/pid_parser.py`, `data/pid_docs.py`, `training/export_plc.py` |
+| **Pastor (`physics/`, SaaS architecture & `mus3o`)** | **1.** Define how we organize the `physics/` architecture and the shared contract (`mus3o` style) so it stops being loose `.js` files.<br>**2.** `ISA-5.1` dictionary, 3D plant catalog and *Factory I/O*-style 3D assembler from the P&ID Micro-DSL. | `physics/components/isa_standard.json`, `physics/components/catalog.json`, `physics/src/pid_assembler.js` |
+| **César (`web/src/screens/`, frontend architecture)** | **1.** Organize the screen architecture in `web/src/` so it is maintainable as a SaaS.<br>**2.** Unified `#/assembler` screen (upload `.stl + .ino` or `.dxf P&ID` → see ISA Docs, 3D Sim and PLC Code) + `#/delivery` and `#/simulations`. | `web/src/screens/assembler.js`, `web/src/screens/delivery.js`, `web/src/screens/simulations.js` |
+| **Ale (`docs/`, `yc/`, customers)** | **1.** Structure of the standard `ISA` engineering document and case validation with ZAKA.<br>**2.** *Pay-per-Compute* SaaS financial model in `docs/unit-economics.md` and preparation of applications (**YC W27 / 2027** + **Casa 212** in December). | `docs/verticales-industriales.md`, `docs/unit-economics.md`, `yc/interview.md` |
 
 ---
 
-## 7. Prompt Listo para Copiar y Pegar en los Agentes del Equipo (Pastor, César, Ale y Juan)
+## 7. Prompt Ready to Copy and Paste into the Team's Agents (Pastor, César, Ale and Juan)
 
-Cuando hagan `git pull` en `main`, pásenle este prompt a su agente:
+When you `git pull` on `main`, give this prompt to your agent:
 
 ```text
-Lee `docs/plan-v4-industrial-and-verticals.md`, `docs/architecture-and-sim2real.md`, `docs/zaka-meeting.md` y `docs/ROADMAP.md`.
-Soy [Pastor / César / Ale / Juan].
-1. Explícame "a nivel medio" y sin cajas negras cómo funciona Tridi HOY por dentro: qué hace exactamente cada carpeta (`data/`, `physics/`, `training/`, `web/`), qué archivos `.js` o `.py` son el corazón de mi área, qué cosas ya corren en tiempo real vs. cuáles están precalculadas, y cómo se enchufa un aparato físico real hoy (como hicimos con el Arduino de Luigi o cómo conectaríamos un PLC).
-2. Hazme un resumen de las conclusiones de la reunión con el Ing. José González (ZAKA), cómo queda posicionado Tridi con 1 motor físico y 3 verticales (Humanoides, Robots/Mecatrónica y Plantas Industriales P&ID), y cómo aplicamos la arquitectura de `mus3o` ("la IA razona y el código ensambla").
-3. Antes de tirar código nuevo, propónme cómo ordenar la arquitectura de mi área para que Tridi sea un SaaS limpio y mantenible (y no un montón de `.js` sueltos de hackathon), y cómo diseñarías lo que me toca en la sección 6 de `docs/plan-v4-industrial-and-verticals.md`.
+Read `docs/plan-v4-industrial-and-verticals.md`, `docs/architecture-and-sim2real.md`, `docs/zaka-meeting.md` and `docs/ROADMAP.md`.
+I am [Pastor / César / Ale / Juan].
+1. Explain to me "at a medium level" and with no black boxes how Tridi works inside TODAY: what exactly each folder (`data/`, `physics/`, `training/`, `web/`) does, which `.js` or `.py` files are the heart of my area, what already runs in real time vs. what is precomputed, and how a real physical device plugs in today (as we did with Luigi's Arduino, or how we would connect a PLC).
+2. Give me a summary of the conclusions of the meeting with Eng. José González (ZAKA), how Tridi is positioned with 1 physics engine and 3 verticals (Humanoids, Robots/Mechatronics and P&ID Industrial Plants), and how we apply the `mus3o` architecture ("AI reasons and code assembles").
+3. Before writing new code, propose how to organize the architecture of my area so Tridi is a clean, maintainable SaaS (and not a pile of loose hackathon `.js` files), and how you would design my part in section 6 of `docs/plan-v4-industrial-and-verticals.md`.
 ```

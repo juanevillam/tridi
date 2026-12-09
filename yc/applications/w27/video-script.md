@@ -1,10 +1,10 @@
-# YC W27: guion del video de fundadores
+# YC W27: founder video script
 
-Archivo: `Tridi-founder-video-final.mp4` (~57 s), guardado fuera del repo. Salen **los cuatro fundadores que aplicaron**: Pastor, Juan, César y Ale. La aplicación enviada ([`../../yc-w27-reference.md`](../../yc-w27-reference.md)) queda así, con cuatro, aunque César ya no está en el equipo.
+File: `Tridi-founder-video-final.mp4` (~57 s), stored outside the repo. **The four founders who applied** appear in it: Pastor, Juan, César and Ale. The sent application ([`../../yc-w27-reference.md`](../../yc-w27-reference.md)) stays as it is, with four, even though César is no longer on the team.
 
-Transcripción automática del audio (whisper.cpp `large-v3-turbo`, 9 dic 2026), con los errores de reconocimiento corregidos ("3D" → "Tridi", "human-aided" → "humanoid", "PlatanUS" → "Platanus"). Whisper no separa voces: solo las presentaciones tienen hablante seguro. `TODO(juan)`: marcar quién dice cada bloque.
+Automatic transcript of the audio (whisper.cpp `large-v3-turbo`, Dec 9, 2026), with the recognition errors corrected ("3D" → "Tridi", "human-aided" → "humanoid", "PlatanUS" → "Platanus"). Whisper does not separate voices: only the introductions have a certain speaker. `TODO(juan)`: mark who says each block.
 
-**[0:00–0:07] Presentaciones**
+**[0:00–0:07] Introductions**
 Hi YC! I'm Pastor, the CEO of Tridi. I'm Juan, the CTO. I'm César, the CIO. I'm Alejandro, the COO.
 
 **[0:07–0:14]**
@@ -22,4 +22,4 @@ Humanoid companies get training policy for the robot and motion data created by 
 **[0:48–0:57]**
 And the most crazy part of it, we built it in 36 hours at Platanus Hackathon in Caracas. You can test the live interactive demo in your browser right now.
 
-El guion previo, del que salió este, está en [`../../founder-video.md`](../../founder-video.md).
+The earlier script, which this one came from, is in [`../../founder-video.md`](../../founder-video.md).

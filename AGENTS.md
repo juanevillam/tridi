@@ -5,9 +5,9 @@ Private company repo of **Tridi** (`juanevillam/tridi`): Juan, Pastor and Ale (C
 ## Where the company stands (read this first)
 
 - **Goal:** **Y Combinator Winter 2027** (application submitted on **2026-11-02**; decisions by Dec 11; batch Jan–Mar 2027 in San Francisco) and real-world physical robot & industrial automation deployments.
-- **Everything YC lives in [`yc/`](yc/README.md)** (Spanish; answers for the form in English) and the verbatim submitted application lives in [`yc/yc-w27-reference.md`](yc/yc-w27-reference.md).
+- **Everything YC lives in [`yc/`](yc/README.md)** (in English, like the rest of the repo) and the verbatim submitted application lives in [`yc/yc-w27-reference.md`](yc/yc-w27-reference.md).
 - **Never state a YC answer, metric or claim that [`yc/truth-today.md`](yc/truth-today.md) does not back.** `TODO(name)` items are facts only that person knows: ask, never invent.
-- Quick catch-up for a teammate: the `tridi` skill (`/tridi estado`), in [`.claude/skills/tridi/SKILL.md`](.claude/skills/tridi/SKILL.md). Machine setup: `/tridi setup`.
+- Quick catch-up for a teammate: the `tridi` skill (`/tridi status`), in [`.claude/skills/tridi/SKILL.md`](.claude/skills/tridi/SKILL.md). Machine setup: `/tridi setup`.
 
 ## Map
 
@@ -51,9 +51,9 @@ Full detail in [`CONTRIBUTING.md`](CONTRIBUTING.md). What an agent must do:
 
 Rules and template in [`docs/log/README.md`](docs/log/README.md) and [`docs/README.md`](docs/README.md).
 
-- **One file per session in `docs/log/`, updated after every prompt** that changes code, docs or decisions. A `bitacora:` message at the start of each prompt names this session's file, or says there is none yet.
-- Create it as `docs/log/YYYY-MM-DD-HHMM-<person>-<topic>.md` with the `sesion:` id the hook gives you. Only ever edit this session's file.
-- Before finishing each reply, update it: what was done, what worked, what did not and why, decisions, what comes next. Commit it with the work (`docs(bitacora): ...` if alone).
+- **One file per session in `docs/log/`, updated after every prompt** that changes code, docs or decisions. A `log:` message at the start of each prompt names this session's file, or says there is none yet.
+- Create it as `docs/log/YYYY-MM-DD-HHMM-<person>-<topic>.md` with the `session:` id the hook gives you. Only ever edit this session's file.
+- Before finishing each reply, update it: what was done, what worked, what did not and why, decisions, what comes next. Commit it with the work (`docs(log): ...` if alone).
 - **2-Layer Documentation Auto-Sync (automatic before `scripts/ship.sh` or closing a milestone — never wait to be asked):**
   Whenever a session completes or advances a task in [`docs/ROADMAP.md`](docs/ROADMAP.md) (`J-*`, `P-*`, `C-*`, `A-*`), adds a new physical robot/factory case (`luigi_lab4`, etc.), changes a JSON schema/contract, or modifies infrastructure (`trytridi.com` / Cloudflare / `data/server.py`) or Sim-to-Real architecture, the agent **MUST automatically update in the same branch before shipping**:
   1. **Layer 1 (Human-First):** [`docs/ROADMAP.md`](docs/ROADMAP.md) and this person's section of [`docs/status.md`](docs/status.md) (plus [`docs/README.md`](docs/README.md) if a new active document is created).
@@ -73,7 +73,7 @@ Founders today: Pastor, Juan and Ale. The YC W27 application was submitted with 
 
 ## Conventions
 
-- Code, commits and PRs in English. Docs and texts for the team in Spanish.
+- **Everything in English:** code, comments, commits, PRs, docs, session logs, YC notes and team texts. The only Spanish in the repo is product content: the `es` side of the bilingual web app's i18n dictionaries, and data ids such as clip names.
 - Every long operation shows its progress; main buttons stay visible without scrolling.
 - Whenever touching `web/` or `physics/`, follow [`docs/design-system.md`](docs/design-system.md) and [`docs/audit-playbook.md`](docs/audit-playbook.md) (9-command audit system synced with `~/Code/portfolio`) and run `npm --prefix physics run check && npm --prefix web run check && npm --prefix web run build` before finishing.
 - **Pre-Commit Delta Audit Rule (mandatory):** After code changes in `web/` or `physics/` are implemented and approved, **before committing**, run a targeted delta pass of the affected `/tridi-*` audit skill(s) on the modified files (`git diff --name-only`) using the File → Skill matrix in [`docs/audit-playbook.md`](docs/audit-playbook.md) §2.5 (e.g. CSS/UI → `craft` + `parity`; transitions/accordions/modals → `motion` + `a11y`; 3D/models/assets → `data` + `cache` + `perf`) so every commit stays up to date with the latest audit baseline. Before `scripts/ship.sh`, run `/tridi-release-audit`.

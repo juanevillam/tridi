@@ -1,150 +1,161 @@
 ---
-persona: Juan
-rama: juan/mobile-viewport-and-assembler
-sesion: bf0788e0-912f-4f65-be8c-729140b6b238
-inicio: 2026-12-08 11:30
-estado: en curso
+person: Juan
+branch: juan/mobile-viewport-and-assembler
+session: bf0788e0-912f-4f65-be8c-729140b6b238
+started: 2026-12-08 11:30
+status: in progress
 ---
 
-# Mac nueva, verificación de la rama, DWG reales de ZAKA y ROADMAP por vertical
+# New Mac, branch verification, real ZAKA DWGs and ROADMAP by vertical
 
-## Objetivo
+## Goal
 
-Seguir el handoff de regreso: dejar la Mac nueva lista, transcribir el audio de Pastor, verificar en el navegador lo de la sesión anterior ([`2026-12-08-1040-juan-mobile-return-and-assembler.md`](2026-12-08-1040-juan-mobile-return-and-assembler.md)), probar los 2 DWG nuevos de ZAKA, responder las 2 preguntas de Ale y reorganizar el ROADMAP por vertical.
+Follow the return handoff: get the new Mac ready, transcribe Pastor's audio, verify in the browser the work from the previous session ([`2026-12-08-1040-juan-mobile-return-and-assembler.md`](2026-12-08-1040-juan-mobile-return-and-assembler.md)), test the 2 new ZAKA DWGs, answer Ale's 2 questions and reorganize the ROADMAP by vertical.
 
-## Qué se hizo
+## What was done
 
-- **Mac (global, fuera del repo):** `brew install fnm uv ffmpeg whisper-cpp libredwg` (Homebrew y `gh` ya estaban); Node `22.23.3` (el de `.node-version`) y `22.23.5` (default de `fnm`) con npm `11.21.3`; `~/.npmrc` con `ignore-scripts=true` y `min-release-age=3`; `~/.zshrc` con `fnm env --use-on-cd` y la función `transcribe` (ffmpeg → wav mono 16 kHz → `whisper-cli -l es` → `.txt` junto al audio); modelo `~/.cache/whisper/ggml-large-v3-turbo.bin` (1,6 GB, Hugging Face `ggerganov/whisper.cpp`). `npm ci` en `web/`, `physics/`, `data/live/` y `uv sync` en `data/` y `training/`. Git del repo con `juanestebanvillamemdoza@gmail.com` (la identidad de los 264 commits anteriores).
-- **Audio de Pastor (3 dic):** transcrito con `transcribe`; copia en [`../meetings/2026-12-03-pastor-audio-raw-transcript.txt`](../meetings/2026-12-03-pastor-audio-raw-transcript.txt). Dice: canvas más grande e interactivo para P&ID grandes, validar que lo que se muestra sea correcto, y que **la generación 3D (`P-2`) la está iterando él en el viaje**.
-- **Visor (`web/src/pid-viewport.js`, commit `bd2ce8a`):** el límite de pan exigía 1/3 del dibujo en pantalla, así que un tag en el borde (WT-131, esquina superior derecha) no se podía centrar desde las tablas; ahora cualquier punto del plano llega al centro del visor. El HUD decía "120 lines" con aristas inferidas; ahora dice "conexiones inferidas" / "inferred connections".
-- **Parser (`physics/src/pid_assembler.js`, `physics/components/isa_standard.json`, `physics/scripts/check-assembler.mjs`, commit `3be67b5`):** lectura de bloques con atributos `FUNCION + LAZO` (VEPICA/PDVSA), equipos `E-101A`/`F-404-G` en TEXT, verificación por partes, nombres e I/O derivados de las letras ISA-5.1, válvulas por servicio (`SDV`, `BDV`, `MOV`, `PSV`…), tablas ISA completas y test de regresión sintético. **Es código de Pastor (`physics/`): commit aparte; avisarle.**
-- **Docs:** [`../industrial-quality-and-scale.md`](../industrial-quality-and-scale.md) (respuesta a Ale), [`../ROADMAP.md`](../ROADMAP.md) §4 reorganizado por vertical + compartido (nuevas `J-8`…`J-14`, `A-3`, `R-1`, `S-1`…`S-3`), Capa 2 en [`../architecture-and-sim2real.md`](../architecture-and-sim2real.md), índice en [`../README.md`](../README.md).
+- **Mac (global, outside the repo):** `brew install fnm uv ffmpeg whisper-cpp libredwg` (Homebrew and `gh` were already there); Node `22.23.3` (the one in `.node-version`) and `22.23.5` (`fnm` default) with npm `11.21.3`; `~/.npmrc` with `ignore-scripts=true` and `min-release-age=3`; `~/.zshrc` with `fnm env --use-on-cd` and the `transcribe` function (ffmpeg → mono 16 kHz wav → `whisper-cli -l es` → `.txt` next to the audio); model `~/.cache/whisper/ggml-large-v3-turbo.bin` (1.6 GB, Hugging Face `ggerganov/whisper.cpp`). `npm ci` in `web/`, `physics/`, `data/live/` and `uv sync` in `data/` and `training/`. Repo git set to `juanestebanvillamemdoza@gmail.com` (the identity of the previous 264 commits).
+- **Pastor's audio (Dec 3):** transcribed with `transcribe`; copy in [`../meetings/2026-12-03-pastor-audio-raw-transcript.txt`](../meetings/2026-12-03-pastor-audio-raw-transcript.txt). He says: a bigger, interactive canvas for large P&IDs, validate that what is shown is correct, and that **he is iterating on the 3D generation (`P-2`) during his trip**.
+- **Viewer (`web/src/pid-viewport.js`, commit `bd2ce8a`):** the pan limit required 1/3 of the drawing on screen, so a tag at the edge (WT-131, top-right corner) could not be centered from the tables; now any point of the drawing can reach the center of the viewer. The HUD said "120 lines" for inferred edges; now it says "conexiones inferidas" / "inferred connections".
+- **Parser (`physics/src/pid_assembler.js`, `physics/components/isa_standard.json`, `physics/scripts/check-assembler.mjs`, commit `3be67b5`):** reading of blocks with `FUNCION + LAZO` attributes (VEPICA/PDVSA), equipment `E-101A`/`F-404-G` in TEXT, verification by parts, names and I/O derived from the ISA-5.1 letters, valves by service (`SDV`, `BDV`, `MOV`, `PSV`…), complete ISA tables and a synthetic regression test. **This is Pastor's code (`physics/`): separate commit; let him know.**
+- **Docs:** [`../industrial-quality-and-scale.md`](../industrial-quality-and-scale.md) (answer to Ale), [`../ROADMAP.md`](../ROADMAP.md) §4 reorganized by vertical + shared (new `J-8`…`J-14`, `A-3`, `R-1`, `S-1`…`S-3`), Layer 2 in [`../architecture-and-sim2real.md`](../architecture-and-sim2real.md), index in [`../README.md`](../README.md).
 
-## Qué funcionó
+## What worked
 
-- `npm --prefix physics run check`, `npm --prefix web run check` y `npm --prefix web run build`: verdes (antes y después de los cambios).
-- **Navegador, 390×844:** en `/`, `/rovers` e `/industrial` cada capítulo mide 844 px, todas las tarjetas terminan en y = 820 y el capítulo siguiente empieza en 844.
-- **Navegador, 1440×900, `#/assembler` con 449 tags sintéticos:** SVG 3.216×1.476, 0 solapes entre los 449 nodos, zoom con botones y Ctrl+rueda, arrastre, ajustar, y centrado desde la tabla (WT-131, P-100 y SC-131 quedan a ±1 px del centro tras el arreglo).
-- **DWG de ZAKA** (`dwg2dxf` → DXF): Horno F-404-G **0 → 121 tags** (67 I/O: 30 DI, 12 DO, 16 AI, 9 AO), Intercambiadores E-101 **0 → 16 tags**, ambos 100 % verificados contra la fuente; el Horno renderiza en el Assembler con sus coordenadas reales. HUD sin desbordes en ES/EN a 390 px.
+- `npm --prefix physics run check`, `npm --prefix web run check` and `npm --prefix web run build`: green (before and after the changes).
+- **Browser, 390×844:** on `/`, `/rovers` and `/industrial` each chapter measures 844 px, all cards end at y = 820 and the next chapter starts at 844.
+- **Browser, 1440×900, `#/assembler` with 449 synthetic tags:** SVG 3,216×1,476, 0 overlaps among the 449 nodes, zoom with buttons and Ctrl+wheel, drag, fit, and centering from the table (WT-131, P-100 and SC-131 end up within ±1 px of the center after the fix).
+- **ZAKA DWGs** (`dwg2dxf` → DXF): Furnace F-404-G **0 → 121 tags** (67 I/O: 30 DI, 12 DO, 16 AI, 9 AO), Exchangers E-101 **0 → 16 tags**, both 100 % verified against the source; the Furnace renders in the Assembler with its real coordinates. HUD with no overflow in ES/EN at 390 px.
 
-## Qué no funcionó
+## What did not work
 
-- `curl` del modelo de Whisper cortó por HTTP/2 (`exit 92`); se reanudó con `--http1.1 -C -`.
-- `preview_start` no encontraba `npm` (la app no hereda el PATH de `fnm`). Se apuntó `.claude/launch.json` a `/opt/homebrew/bin/fnm exec --using=22.23.3 npm …` **solo en local** (`git update-index --skip-worktree`), porque el archivo está versionado y la ruta absoluta rompería a los demás.
-- La emulación de Chrome no reproduce la barra dinámica de Safari: el arreglo `100lvh`/`100dvh` sigue sin probarse en un iPhone real (`J-14`).
+- The `curl` download of the Whisper model was cut by HTTP/2 (`exit 92`); it was resumed with `--http1.1 -C -`.
+- `preview_start` could not find `npm` (the app does not inherit the `fnm` PATH). `.claude/launch.json` was pointed to `/opt/homebrew/bin/fnm exec --using=22.23.3 npm …` **only locally** (`git update-index --skip-worktree`), because the file is tracked and the absolute path would break it for everyone else.
+- Chrome emulation does not reproduce Safari's dynamic toolbar: the `100lvh`/`100dvh` fix is still untested on a real iPhone (`J-14`).
 
-## Decisiones
+## Decisions
 
-- Los planos de ZAKA **no** entran al repo (son del cliente); el test usa un DXF sintético con la misma estructura.
-- No se toca la generación 3D (`P-2`): Pastor la está trabajando.
-- `J-8` (`.dwg` directo) queda frenada hasta decidir la licencia: LibreDWG es GPL-3.0.
-- Indicadores locales, elementos primarios y alarmas no suman I/O; `ZIO/ZIC` no duplican a `ZSO/ZSC`.
+- ZAKA's drawings do **not** go into the repo (they belong to the client); the test uses a synthetic DXF with the same structure.
+- The 3D generation (`P-2`) is not touched: Pastor is working on it.
+- `J-8` (direct `.dwg`) stays on hold until the license is decided: LibreDWG is GPL-3.0.
+- Local indicators, primary elements and alarms do not add I/O; `ZIO/ZIC` do not duplicate `ZSO/ZSC`.
 
-## Sigue
+## Next
 
-- Juan: aprobar y `scripts/ship.sh` de la rama; avisar a Pastor del cambio en `pid_assembler.js`; decidir la licencia para `J-8`; `J-9` (narrativa por proceso real) y `J-10` (tuberías reales) antes de mostrarle el FDS a un ingeniero independiente (`A-3`, Ale).
-- Levantar el servidor de video (`data/serve.sh`) y medir el lag de la cámara por QR (`J-13`).
+- Juan: approve and `scripts/ship.sh` the branch; tell Pastor about the change in `pid_assembler.js`; decide the license for `J-8`; `J-9` (narrative per real process) and `J-10` (real piping) before showing the FDS to an independent engineer (`A-3`, Ale).
+- Start the video server (`data/serve.sh`) and measure the camera lag via QR (`J-13`).
 
-## Prompt: OPENROUTER_API_KEY ya está en Cloudflare (probar sin quemar cuota)
+## Prompt: OPENROUTER_API_KEY is already in Cloudflare (test without burning quota)
 
-- Confirmado gratis: `GET https://trytridi.com/api/pid-analyze` → `configured: true`. `P-1` marcado como hecho en el ROADMAP.
-- Revisado el costo: cada subida de `.dxf`/`.pdf` hace 1 llamada de texto y cada imagen 1 de visión; no hay caché por archivo. Salida topada en 4.500 tokens (~US$0,011); un plano de ~120 tags ≈ US$0,01 y uno de 3.000 ≈ US$0,05–0,07.
-- Riesgo encontrado: el endpoint es público (CORS `*`, sin límite de frecuencia ni autenticación).
-- Escritas las reglas de prueba y las mitigaciones pendientes en `infra-and-security.md` §9. Corregido `industrial-quality-and-scale.md`: la plantilla de batching es la ruta sin IA; la narrativa con IA de producción aún no está validada con ZAKA.
-- Sigue: credit limit en la llave de OpenRouter (Juan, en el panel), rate limiting en Cloudflare, caché por hash del archivo y una sola llamada medida con el Horno.
+- Confirmed for free: `GET https://trytridi.com/api/pid-analyze` → `configured: true`. `P-1` marked as done in the ROADMAP.
+- Cost reviewed: each `.dxf`/`.pdf` upload makes 1 text call and each image 1 vision call; there is no per-file cache. Output capped at 4,500 tokens (~US$0.011); a drawing with ~120 tags ≈ US$0.01 and one with 3,000 ≈ US$0.05–0.07.
+- Risk found: the endpoint is public (CORS `*`, no rate limit or authentication).
+- Wrote the testing rules and the pending mitigations in `infra-and-security.md` §9. Fixed `industrial-quality-and-scale.md`: the batching template is the path without AI; the production AI narrative is not validated with ZAKA yet.
+- Next: credit limit on the OpenRouter key (Juan, in the dashboard), rate limiting in Cloudflare, cache by file hash and a single measured call with the Furnace.
 
-## Prompt: cerrar pendientes de OpenRouter (código, Cloudflare, mensaje a Pastor)
+## Prompt: close the OpenRouter pending items (code, Cloudflare, message to Pastor)
 
-- **Corrección de costos:** el modo texto ya manda como mucho 80 tags y 60 líneas con `max_tokens: 3000` → ≤ ~US$0,009 por llamada sin importar el tamaño del plano. Mi estimado anterior (US$0,05–0,07 para 3.000 tags) estaba mal. Visión ≈ US$0,012–0,015.
-- **Caché en el navegador (`060cace`, `physics/src/pid_assembler.js`, código de Pastor):** `callHybridPidApi` guarda las respuestas buenas en `localStorage` con clave SHA-256 del payload (últimas 12). Repetir el mismo archivo con las mismas opciones no cobra; los errores no se guardan. Test con `fetch` falso en `check-assembler.mjs`.
-- **Origen permitido (`3a6fa44`, `functions/api/pid-analyze.js`):** solo `trytridi.com`, previews `*.tridi-18p.pages.dev` y `localhost`; lo demás recibe 403 `origin_not_allowed`. CORS ya no es `*`. Probado en Node con origen ajeno, sin origen y con trytridi.com, sin llave (US$0). El HUD muestra "desde caché, sin costo".
-- `infra-and-security.md` §9 reescrita con costos corregidos y la tabla de defensas.
-- Checks de physics y web + build: pasan. No verificado en navegador el HUD con caché: necesita una respuesta real de IA (localmente no hay `.env`).
-- **Rate limiting en Cloudflare:** `wrangler login` no da permisos de WAF; se hace desde el dashboard en el panel del navegador. Esperando a que Juan inicie sesión.
-- **Pastor:** mensaje de WhatsApp para poner *credit limit* a la llave en OpenRouter y avisarle del cambio en `pid_assembler.js`.
+- **Cost correction:** text mode already sends at most 80 tags and 60 lines with `max_tokens: 3000` → ≤ ~US$0.009 per call regardless of the drawing size. My previous estimate (US$0.05–0.07 for 3,000 tags) was wrong. Vision ≈ US$0.012–0.015.
+- **Browser cache (`060cace`, `physics/src/pid_assembler.js`, Pastor's code):** `callHybridPidApi` stores good responses in `localStorage` keyed by the SHA-256 of the payload (last 12). Repeating the same file with the same options does not charge; errors are not stored. Test with a fake `fetch` in `check-assembler.mjs`.
+- **Allowed origin (`3a6fa44`, `functions/api/pid-analyze.js`):** only `trytridi.com`, `*.tridi-18p.pages.dev` previews and `localhost`; everything else gets 403 `origin_not_allowed`. CORS is no longer `*`. Tested in Node with a foreign origin, no origin and trytridi.com, without a key (US$0). The HUD shows "desde caché, sin costo".
+- `infra-and-security.md` §9 rewritten with the corrected costs and the table of defenses.
+- Physics and web checks + build: pass. The HUD with cache was not verified in the browser: it needs a real AI response (locally there is no `.env`).
+- **Rate limiting in Cloudflare:** `wrangler login` does not grant WAF permissions; it is done from the dashboard in the browser pane. Waiting for Juan to sign in.
+- **Pastor:** WhatsApp message to set a *credit limit* on the key in OpenRouter and to tell him about the change in `pid_assembler.js`.
 
-## Prompt: espejo de Vercel, una llamada real con el Horno, Cloudflare, roadmap
+## Prompt: Vercel mirror, one real call with the Furnace, Cloudflare, roadmap
 
-- **Vercel:** `tridi-alpha.vercel.app/api/pid-analyze` da 404 (Vercel no corre `functions/`), así que ahí la IA nunca funcionó. Ahora en `*.vercel.app` el Assembler llama a `https://trytridi.com/api/pid-analyze` y ese origen está permitido (`85a6963`).
-- **La llamada con el Horno falló:** desde la página local (fetch redirigido a producción) y desde Node, producción devuelve 502 en 1,3 s. Con una llamada mínima de 1 tag pasa lo mismo. En los *Real-time logs* de Cloudflare (Chrome de Juan): la función termina "ok" en 46 ms con status 502 → **OpenRouter rechaza la llave** al instante. No se cobró nada. El 25 nov sí funcionaba (200, US$0,0015). No se pudo ver "desde caché" en pantalla por esto.
-- Cloudflare tapa los 502 de la función con su propia página; por eso no se veía el motivo. Arreglado: los fallos de OpenRouter salen como 503 JSON con `upstreamStatus` y `console.error`. Probado offline con 401/403/429/500.
-- **Rate limiting:** el plan Free permite 1 regla y la ocupa "Leaked credential check". No la reemplacé sin el OK de Juan.
-- Hallazgo en `sanitizeAiPidSpec` (código de Pastor): con los nodos del Horno convierte `ZIC-1806G` en `TK-1806G`. Anotado como `P-4`.
-- ROADMAP: `P-3` (Pastor revisa la llave, credit limit, Activity) y `P-4`. El mensaje para Pastor queda como tarea, no se envía.
+- **Vercel:** `tridi-alpha.vercel.app/api/pid-analyze` returns 404 (Vercel does not run `functions/`), so the AI never worked there. Now on `*.vercel.app` the Assembler calls `https://trytridi.com/api/pid-analyze` and that origin is allowed (`85a6963`).
+- **The call with the Furnace failed:** from the local page (fetch redirected to production) and from Node, production returns 502 in 1.3 s. A minimal 1-tag call does the same. In Cloudflare's *Real-time logs* (Juan's Chrome): the function ends "ok" in 46 ms with status 502 → **OpenRouter rejects the key** instantly. Nothing was charged. On Nov 25 it did work (200, US$0.0015). "desde caché" could not be seen on screen because of this.
+- Cloudflare hides the function's 502s behind its own page; that is why the reason was not visible. Fixed: OpenRouter failures come out as 503 JSON with `upstreamStatus` and `console.error`. Tested offline with 401/403/429/500.
+- **Rate limiting:** the Free plan allows 1 rule and "Leaked credential check" uses it. I did not replace it without Juan's OK.
+- Finding in `sanitizeAiPidSpec` (Pastor's code): with the Furnace nodes it turns `ZIC-1806G` into `TK-1806G`. Logged as `P-4`.
+- ROADMAP: `P-3` (Pastor checks the key, credit limit, Activity) and `P-4`. The message for Pastor stays as a task; it is not sent.
 
-## Prompt: pull, auditoría, ship, prueba real con el Horno
+## Prompt: pull, audit, ship, real test with the Furnace
 
-- **Remoto:** `origin/main` seguía en `e7b863e` (26 nov). Pastor no subió nada a `juanevillam/tridi` ni a `Torpass/tridi` (último commit del espejo: 15 nov). El fallo de la IA no era por falta de pull.
-- **Auditoría de release: GO.** Checks de physics y web, build limpio (300 archivos, 202 MB, ninguno > 24 MiB), `_headers` completos, 0 vulnerabilidades npm, nada de `yc/` en el diff, rutas `/`, `/rovers`, `/industrial`, `/simulations`, `/assembler`, `/milestones` y `/delivery` montan. Únicos errores en consola: el sondeo al servidor de video local (`127.0.0.1:8000`), apagado. Avisos: GitHub reporta 61 alertas de Dependabot (11 moderadas, 50 bajas) en `main`, y el PR #52 de dependabot (uv) sigue abierto; no hay `apple-touch-icon`.
-- **Ship 1 (`8ab2c58`):** deploy OK. Producción ya bloquea otro origen o sin origen (403) y acepta `tridi-alpha.vercel.app`.
-- **Causa real de la caída de la IA:** OpenRouter retiró `google/gemini-2.5-flash` (404 "no provider serves this model anymore"). No era la llave. **Ship 2 (`8b1fc8c`):** modelo `anthropic/claude-haiku-5.5` (US$0,10/0,50 por millón) con respaldo `google/gemini-3.1-flash-lite` en `models[]`. Llamada mínima: 200, US$0,0007.
-- **Horno real en el Assembler (contra producción):** 200, 10.715 tokens, **US$0,0016**, 3 s. La narrativa ya es de horno (permisivos, purga, encendido del quemador, temperatura, paro con blowdown). La matriz causa-efecto pone `FV-1806G` como tag en todas las filas: anotado en `P-4`.
-- **Caché:** la segunda subida volvió a cobrar (US$0,0012) porque la pantalla reenviaba el objetivo que la IA infirió. Arreglado: solo se envía lo que escribe el usuario. Verificado: 2 subidas, 0 llamadas, "from cache, no charge · $0.0000". También se arregló que la etiqueta salía como HTML escapado.
-- Gasto total de pruebas hoy: ~US$0,0035.
+- **Remote:** `origin/main` was still at `e7b863e` (Nov 26). Pastor did not push anything to `juanevillam/tridi` or to `Torpass/tridi` (last mirror commit: Nov 15). The AI failure was not due to a missing pull.
+- **Release audit: GO.** Physics and web checks, clean build (300 files, 202 MB, none > 24 MiB), complete `_headers`, 0 npm vulnerabilities, nothing from `yc/` in the diff, routes `/`, `/rovers`, `/industrial`, `/simulations`, `/assembler`, `/milestones` and `/delivery` mount. The only console errors: the probe to the local video server (`127.0.0.1:8000`), which is off. Warnings: GitHub reports 61 Dependabot alerts (11 moderate, 50 low) on `main`, and dependabot PR #52 (uv) is still open; there is no `apple-touch-icon`.
+- **Ship 1 (`8ab2c58`):** deploy OK. Production now blocks other origins or no origin (403) and accepts `tridi-alpha.vercel.app`.
+- **Real cause of the AI outage:** OpenRouter retired `google/gemini-2.5-flash` (404 "no provider serves this model anymore"). It was not the key. **Ship 2 (`8b1fc8c`):** model `anthropic/claude-haiku-5.5` (US$0.10/0.50 per million) with fallback `google/gemini-3.1-flash-lite` in `models[]`. Minimal call: 200, US$0.0007.
+- **Real Furnace in the Assembler (against production):** 200, 10,715 tokens, **US$0.0016**, 3 s. The narrative is now a furnace one (permissives, purge, burner ignition, temperature, shutdown with blowdown). The cause-and-effect matrix puts `FV-1806G` as the tag on every row: logged in `P-4`.
+- **Cache:** the second upload charged again (US$0.0012) because the screen resent the goal the AI had inferred. Fixed: only what the user types is sent. Verified: 2 uploads, 0 calls, "from cache, no charge · $0.0000". Also fixed the label coming out as escaped HTML.
+- Total testing spend today: ~US$0.0035.
 
-## Prompt: mensaje para Pastor, espejo automático, Cloudflare, Dependabot, servidor, DWG
+## Prompt: message for Pastor, automatic mirror, Cloudflare, Dependabot, server, DWG
 
-- **Hallazgo grave:** `juanevillam/tridi` es **público** desde su creación (27 oct). Sin sesión se lee `yc/` y el audio de la reunión con ZAKA (`docs/meetings/`, 42 MB). La aplicación a YC no enlaza este repo, así que cerrarlo no rompe nada. Historial revisado: sin secretos. Pendiente del OK de Juan (`S-4`).
-- **Dependabot (`S-7`):** como en `portfolio`: alertas activas, PRs automáticos de seguridad apagados en `tridi` y `platanus-ideas` (los únicos que los tenían). PR #52 cerrado.
-- **Espejo (`S-5`):** `.github/workflows/mirror.yml` sincroniza `main` → `Torpass/tridi` sin `yc/`, `docs/meetings/` ni workflows, conservando los archivos de Platanus Hack. Prueba en seco: 274 archivos, sin rutas privadas. No pude crear la deploy key: el modo automático bloquea crear credenciales sin el OK explícito de Juan. Juan no es admin del espejo: Pastor tiene que agregar la llave pública.
-- **Servidor de video (`S-3a`):** `data/service.sh` instala un agente `launchd` (arranca al iniciar sesión, se reinicia, `caffeinate`). Instalado y corriendo. El túnel no conectaba (530) porque esta red bloquea QUIC: forzado `--protocol http2`. `health: ok` desde internet y gist actualizado. Instalado `cloudflared` 2026.12.0 con brew.
-- **Cloudflare (`S-6`):** Pro se cobra por dominio y solo sube de 1 a 2 reglas; no vale la pena para esto. Recomendado reemplazar la regla gratis "Leaked credential check" (sin login en trytridi.com). Pide el OK de Juan porque apaga una protección.
-- **DWG (`J-8`):** recomendado convertir en el servidor con `dwg2dxf` como programa aparte (sin riesgo GPL, US$0). Tabla en `industrial-quality-and-scale.md` §3.
+- **Serious finding:** `juanevillam/tridi` has been **public** since it was created (Oct 27). Without signing in, anyone can read `yc/` and the audio of the ZAKA meeting (`docs/meetings/`, 42 MB). The YC application does not link this repo, so making it private breaks nothing. History reviewed: no secrets. Waiting for Juan's OK (`S-4`).
+- **Dependabot (`S-7`):** same as in `portfolio`: alerts on, automatic security PRs off in `tridi` and `platanus-ideas` (the only ones that had them). PR #52 closed.
+- **Mirror (`S-5`):** `.github/workflows/mirror.yml` syncs `main` → `Torpass/tridi` without `yc/`, `docs/meetings/` or workflows, keeping the Platanus Hack files. Dry run: 274 files, no private paths. I could not create the deploy key: auto mode blocks creating credentials without Juan's explicit OK. Juan is not an admin of the mirror: Pastor has to add the public key.
+- **Video server (`S-3a`):** `data/service.sh` installs a `launchd` agent (starts at login, restarts, `caffeinate`). Installed and running. The tunnel did not connect (530) because this network blocks QUIC: forced `--protocol http2`. `health: ok` from the internet and gist updated. Installed `cloudflared` 2026.12.0 with brew.
+- **Cloudflare (`S-6`):** Pro is billed per domain and only goes from 1 to 2 rules; it is not worth it for this. Recommended replacing the free "Leaked credential check" rule (there is no login on trytridi.com). It needs Juan's OK because it turns off a protection.
+- **DWG (`J-8`):** recommended converting on the server with `dwg2dxf` as a separate program (no GPL risk, US$0). Table in `industrial-quality-and-scale.md` §3.
 
-## Prompt: repo privado, llave del espejo, Cloudflare, DWG
+## Prompt: private repo, mirror key, Cloudflare, DWG
 
-- Juan pasó `juanevillam/tridi` a privado: verificado (`yc/README.md` sin sesión → 404). La aplicación a YC solo enlaza perfiles de GitHub; `yc/legal-and-equity.md` siempre lo planeó privado. Lo público es el espejo `Torpass/tridi`. `S-4` cerrada.
-- **Cloudflare:** decidido usar la regla gratis (no Pro). No pude aplicarla: la extensión de Chrome dejó de conectar. Pasos exactos en `infra-and-security.md` §9 (`S-6`).
-- **DWG:** decidido convertir en el servidor (`J-8`), registrado en ROADMAP e `industrial-quality-and-scale.md`. La implementación queda para la sesión del roadmap.
-- Sigue sin ship: el modo automático bloqueó `scripts/ship.sh` sin un OK explícito en el mensaje.
+- Juan made `juanevillam/tridi` private: verified (`yc/README.md` without signing in → 404). The YC application only links GitHub profiles; `yc/legal-and-equity.md` always planned it as private. The public one is the `Torpass/tridi` mirror. `S-4` closed.
+- **Cloudflare:** decided to use the free rule (not Pro). I could not apply it: the Chrome extension stopped connecting. Exact steps in `infra-and-security.md` §9 (`S-6`).
+- **DWG:** decided to convert on the server (`J-8`), recorded in the ROADMAP and `industrial-quality-and-scale.md`. The implementation is left for the roadmap session.
+- Still not shipped: auto mode blocked `scripts/ship.sh` without an explicit OK in the message.
 
-## Prompt: aplicación a Vercel, regla de Cloudflare desde Chrome, llave del espejo
+## Prompt: Vercel application, Cloudflare rule from Chrome, mirror key
 
-- **Cloudflare (`S-6`) hecho** desde el Chrome de Juan: la regla gratis pasó de "Leaked credential check" a `AI endpoint rate limit` (`POST /api/pid-analyze`, IP, 3 cada 10 s, Block 10 s). Probado con un origen ajeno (sin costo): la 4.ª petición recibe `error code: 1015`. La 5.ª y la 6.ª pasaron igual: el conteo es aproximado por centro de datos.
-- **Aplicación a Vercel:** no estaba documentada en ningún lado. Agregada una fila con `TODO(juan)` en `yc/applications/README.md`. Si se enlazó `juanevillam/tridi`, ahora da 404: cambiar el enlace al espejo `Torpass/tridi`, no reabrir el repo privado.
+- **Cloudflare (`S-6`) done** from Juan's Chrome: the free rule changed from "Leaked credential check" to `AI endpoint rate limit` (`POST /api/pid-analyze`, IP, 3 every 10 s, Block 10 s). Tested with a foreign origin (no cost): the 4th request gets `error code: 1015`. The 5th and 6th went through anyway: the count is approximate per data center.
+- **Vercel application:** it was not documented anywhere. Added a row with `TODO(juan)` in `yc/applications/README.md`. If `juanevillam/tridi` was linked, it now returns 404: change the link to the `Torpass/tridi` mirror, do not reopen the private repo.
 
-## Prompt: aplicación a Vercel enlaza `juanevillam/tridi`
+## Prompt: the Vercel application links `juanevillam/tridi`
 
-- Juan volvió a poner `juanevillam/tridi` en público: la aplicación a Vercel enlazó este repo y los evaluadores tienen que verlo hasta que respondan. Verificado: sin sesión, `yc/yc-w27-reference.md` y el audio de ZAKA dan 200.
-- Plan de Juan: cuando respondan Vercel y YC, volver a privado y borrar el espejo `Torpass/tridi`. Juan pasará la info de YC al día y le pedirá a Pastor la aplicación completa de Vercel para guardarla en `yc/applications/`.
-- Pendiente de decisión: sacar `yc/` y `docs/meetings/` del repo público mientras tanto (`S-4`).
+- Juan made `juanevillam/tridi` public again: the Vercel application linked this repo and the reviewers have to see it until they answer. Verified: without signing in, `yc/yc-w27-reference.md` and the ZAKA audio return 200.
+- Juan's plan: when Vercel and YC answer, go back to private and delete the `Torpass/tridi` mirror. Juan will bring the YC info up to date and ask Pastor for the full Vercel application to save it in `yc/applications/`.
+- Pending decision: remove `yc/` and `docs/meetings/` from the public repo in the meantime (`S-4`).
 
-## Prompt: aplicación de YC desde el navegador; el repo sigue público por ahora
+## Prompt: YC application from the browser; the repo stays public for now
 
-- Juan decide dejar `juanevillam/tridi` público hasta que respondan YC y Vercel; después se decide entre un repo público para aplicaciones y uno privado.
-- Leída la aplicación W27 en `apply.ycombinator.com` (Chrome de Juan). Las 23 respuestas de las secciones Founders, Company, Progress, Idea, Equity y Curious coinciden palabra por palabra con `yc/yc-w27-reference.md`, igual que las de "hack" y "most impressive" de cada fundador.
-- Agregada la §2b con lo que faltaba (cosas construidas, premios, programas, experiencia), **sin** teléfonos, correos ni fechas de nacimiento, porque el repo es público.
-- Notas para la entrevista: el formulario enlaza `tridi-alpha.vercel.app` como URL y producto, y dice *live and open source*: el espejo de Vercel debe seguir al día y el código abierto hasta la decisión.
+- Juan decides to keep `juanevillam/tridi` public until YC and Vercel answer; after that, we decide between a public repo for applications and a private one.
+- Read the W27 application on `apply.ycombinator.com` (Juan's Chrome). The 23 answers in the Founders, Company, Progress, Idea, Equity and Curious sections match `yc/yc-w27-reference.md` word for word, as do each founder's "hack" and "most impressive" answers.
+- Added §2b with what was missing (things built, awards, programs, experience), **without** phone numbers, emails or birth dates, because the repo is public.
+- Notes for the interview: the form links `tridi-alpha.vercel.app` as the URL and product, and says *live and open source*: the Vercel mirror must stay up to date and the code open until the decision.
 
-## Prompt: llave del espejo creada, ship, mensajes al equipo
+## Prompt: mirror key created, ship, messages to the team
 
-- Juan creó la deploy key: `MIRROR_DEPLOY_KEY` está en los secretos (21:01 UTC) y le mandó la llave pública a Pastor.
-- **Ship `c7a2dcc`:** servicio de video, workflow del espejo, regla de Cloudflare y la verificación de la aplicación YC. Deploy a Cloudflare OK.
-- El primer "Sync public mirror" falló con `Permission denied (publickey)`: es lo esperado hasta que Pastor agregue la llave en `Torpass/tridi`. Después: `gh run rerun 48161028993` o "Run workflow" en Actions.
-- El repo sigue público por decisión de Juan; a futuro se separará en uno público y uno privado.
-- Mensajes para Pastor (aplicación completa de Vercel) y para el equipo (roadmap actual).
+- Juan created the deploy key: `MIRROR_DEPLOY_KEY` is in the secrets (21:01 UTC) and he sent the public key to Pastor.
+- **Ship `c7a2dcc`:** video service, mirror workflow, Cloudflare rule and the YC application check. Deploy to Cloudflare OK.
+- The first "Sync public mirror" failed with `Permission denied (publickey)`: expected until Pastor adds the key in `Torpass/tridi`. Then: `gh run rerun 48161028993` or "Run workflow" in Actions.
+- The repo stays public by Juan's decision; later it will be split into a public one and a private one.
+- Messages for Pastor (full Vercel application) and for the team (current roadmap).
 
-## Prompt: el job del espejo falló
+## Prompt: the mirror job failed
 
-- El fallo del correo (21:04) fue por la llave: Pastor no la había agregado. Ya la agregó: relanzado el job, sincronizó `Torpass/tridi` (`dab45ee`) sin `yc/` ni `docs/meetings/`. Vercel sirve el mismo bundle que trytridi.com (`index-E4QsA_N9.js`).
-- Encontrado: en Vercel `/industrial` (y cualquier ruta que no sea `/`) daba 404 al entrar directo o recargar, porque `vercel.json` no tenía la redirección SPA que Cloudflare Pages hace sola. Agregado `rewrites` → `/index.html` (Vercel sirve primero los archivos reales, así que los assets no cambian).
-- No se manda el mensaje del roadmap al equipo: Juan lo hará cuando termine las iteraciones.
+- The failure in the email (21:04) was because of the key: Pastor had not added it. He has now added it: job rerun, it synced `Torpass/tridi` (`dab45ee`) without `yc/` or `docs/meetings/`. Vercel serves the same bundle as trytridi.com (`index-E4QsA_N9.js`).
+- Found: on Vercel, `/industrial` (and any route other than `/`) returned 404 when opened directly or reloaded, because `vercel.json` did not have the SPA rewrite that Cloudflare Pages does on its own. Added `rewrites` → `/index.html` (Vercel serves real files first, so assets do not change).
+- The roadmap message is not sent to the team: Juan will do it when he finishes the iterations.
 
-## Prompt: Pastor confirmó la llave; la aplicación de Vercel se perdió
+## Prompt: Pastor confirmed the key; the Vercel application was lost
 
-- Pastor confirmó que agregó la deploy key (ya verificado con la sincronización `dab45ee`).
-- La aplicación a Vercel no se puede recuperar: Vercel no muestra aplicaciones pasadas, no hubo correo con el contenido y Pastor no tiene copia. Anotado en `yc/applications/README.md`, con la lección de guardar `answers.md` el mismo día del envío.
+- Pastor confirmed he added the deploy key (already verified with the `dab45ee` sync).
+- The Vercel application cannot be recovered: Vercel does not show past applications, there was no email with the content and Pastor has no copy. Noted in `yc/applications/README.md`, with the lesson to save `answers.md` on the same day it is submitted.
 
-## Prompt: apareció la aplicación de Vercel X; guiones de los videos; César ya no está
+## Prompt: the Vercel X application turned up; video scripts; César is no longer on the team
 
-- Juan encontró en Descargas `vercel_x_answers_en.pdf` (el documento del que se copiaron las respuestas) y los dos videos. Audio extraído con ffmpeg y transcrito con whisper.cpp `large-v3-turbo`. Los videos y el PDF quedan fuera del repo.
-- Nuevo `yc/applications/vercel-x/` (`README.md`, `answers.md` sin correo, `video-script.md` por persona) y `yc/applications/w27/` (`README.md`, `video-script.md`). El guion de Vercel del PDF coincide frase por frase con el audio.
-- Revisión de afirmaciones de Vercel: "461 bytes of C" son 461 bytes de **RAM** (22 %), no de código; "30-year Rockwell engineer" respaldado por `zaka-meeting.md` ("casi 30 años"); "largest factories" sin respaldo (`TODO(ale)`); el borrador tenía placeholders (X handle, enlace del video, full-time, cómo nos enteramos): `TODO(pastor)` qué se puso.
-- César dejó el equipo (salió del video de Vercel por falta de tiempo). Fundadores hoy: Pastor, Juan y Ale. W27 queda como se envió, con cuatro. Actualizados AGENTS.md, CONTRIBUTING.md, `docs/status.md`, `docs/ROADMAP.md` (`S-1`, `S-2` sin César), `yc/README.md`, `yc/truth-today.md`, `yc/founders.md` y la skill `tridi`. `web/` pasa a Juan.
-- Pendiente de decisión: el pie de la web (`web/src/navigation.js`) todavía lista a César entre los cofundadores; no se tocó mientras YC decide.
+- Juan found in Downloads `vercel_x_answers_en.pdf` (the document the answers were copied from) and the two videos. Audio extracted with ffmpeg and transcribed with whisper.cpp `large-v3-turbo`. The videos and the PDF stay outside the repo.
+- New `yc/applications/vercel-x/` (`README.md`, `answers.md` without email, `video-script.md` per person) and `yc/applications/w27/` (`README.md`, `video-script.md`). The Vercel script in the PDF matches the audio sentence by sentence.
+- Review of the Vercel claims: "461 bytes of C" is 461 bytes of **RAM** (22 %), not of code; "30-year Rockwell engineer" backed by `zaka-meeting.md` ("casi 30 años"); "largest factories" not backed (`TODO(ale)`); the draft had placeholders (X handle, video link, full-time, how we heard about it): `TODO(pastor)` what was entered.
+- César left the team (he dropped out of the Vercel video for lack of time). Founders today: Pastor, Juan and Ale. W27 stays as submitted, with four. Updated AGENTS.md, CONTRIBUTING.md, `docs/status.md`, `docs/ROADMAP.md` (`S-1`, `S-2` without César), `yc/README.md`, `yc/truth-today.md`, `yc/founders.md` and the `tridi` skill. `web/` moves to Juan.
+- Pending decision: the web footer (`web/src/navigation.js`) still lists César among the co-founders; it was not touched while YC decides.
 
 ## Prompt: ship
 
-- Verificado antes: `physics` check, `web` check y build OK; `web/dist` = 300 archivos, 202 MB, ninguno > 24 MiB; los `media/yc-*.mp4` ya estaban en `main` (son de la landing, no de `yc/`).
-- **Ship `2af2102`** (Vercel X, guiones de los videos, equipo de tres, rewrite SPA de Vercel). Deploy a Cloudflare y sincronización del espejo OK (`Torpass/tridi` `7118ef4`, sin `yc/`). `trytridi.com/industrial` da 200.
-- **No resuelto:** `tridi-alpha.vercel.app/industrial` sigue en 404. Vercel marca el deploy de `7118ef4` como completado (proyecto `torpass-projects/tridi`) y el dominio sirve las cabeceras de `vercel.json`, pero no el rewrite. Lo más probable es que `tridi-alpha` apunte a otro proyecto o a un deploy anterior. Hace falta que Pastor lo revise en su cuenta de Vercel (Domains del proyecto y qué deploy está en Production).
+- Verified first: `physics` check, `web` check and build OK; `web/dist` = 300 files, 202 MB, none > 24 MiB; the `media/yc-*.mp4` files were already on `main` (they belong to the landing page, not to `yc/`).
+- **Ship `2af2102`** (Vercel X, video scripts, three-person team, Vercel SPA rewrite). Deploy to Cloudflare and mirror sync OK (`Torpass/tridi` `7118ef4`, without `yc/`). `trytridi.com/industrial` returns 200.
+- **Not solved:** `tridi-alpha.vercel.app/industrial` still returns 404. Vercel marks the `7118ef4` deploy as completed (project `torpass-projects/tridi`) and the domain serves the `vercel.json` headers, but not the rewrite. Most likely `tridi-alpha` points to another project or to an older deploy. Pastor needs to check it in his Vercel account (the project's Domains and which deploy is in Production).
+
+## Prompt: the whole repo in English
+
+- Juan asked for everything in English (docs, old logs, YC research, meeting transcripts, code comments, file names), like his portfolio repos. Product content stays bilingual: every `es:` i18n value and `lang="es"` span is unchanged (checked by diffing them against `2b428ac`: 0 differences).
+- **Renames `2b428ac`:** `docs/bitacora` → `docs/log`, `docs/reuniones` → `docs/meetings`, Spanish doc/yc/research/CAD/firmware names → English, with every reference rewritten. Hook keyword `session:` (the old `sesion:` still works).
+- **Translation:** a workflow of 59 batches, one agent each. The first run stalled after 15 batches when the session context was reset (nothing moved for two hours); resumed from the journal, all 59 finished.
+- **Checks after:** numbers and URLs compared against `2b428ac` with `,`/`.` separators normalized: no real losses (only decimal commas → points, LaTeX `{,}` → `.`). Two docs had the literal ` ` turned into a real non-breaking space; restored. Ten cross-file anchors broke because headings were translated (into `docs/contract.md`, `data/README.md`, `training/README.md`, `yc/research/startups/`); all rewritten. Three files outside the batches still had Spanish dev messages (`data/lift.py`, `data/testset.py`, `training/watch.py`); translated. Link check: 94 broken, the same pre-existing baseline.
+- Kept in Spanish on purpose: data ids (clip names, `plano`, `vereda`, `camara`), DXF attribute keys (`FUNCION`, `LAZO`), drawing text, the `what`/`why` text in delivery, scene and world JSON (shown in the Spanish UI), the LATAM outreach script in `plan-sales-and-communities.md` (sent as-is, now with an English gloss) and the CameraError messages.
+- Behavior change to know about: `data/server.py`, `data/relay.py`, `data/track.py` and `data/poseclip.js` errors are now English. The web shows some of them to users, so a Spanish-UI user sees an English error from the server.
+- Verified: `physics` check OK, `web` check OK, build OK, `py_compile`/`node --check` on every changed file (`training/export_mcu.py` needs 3.12, as before, and passes in `training/.venv`). Changes in `web/` and `physics/` are comments plus the standalone physics lab page (`physics/index.html`, `physics/src/main.js`), which the web does not import.
+- Pending: teammates' clones pick up the new paths after syncing; Vercel `/industrial` 404 still needs Pastor; footer still lists César.

@@ -1,72 +1,72 @@
 /*
-  LABORATORIO III - Robot explorador controlado por gestos
-  Programa unico del robot - Arduino UNO
-  Autores: Luigi D'Aquaro / Jorge Younes
+  LABORATORY III - Gesture-controlled explorer robot
+  Single robot program - Arduino UNO
+  Authors: Luigi D'Aquaro / Jorge Younes
 
-  El sensor de gestos APDS-9960 va en el frente, encima del HC-SR04, mirando hacia adelante.
-  El operador se pone DE FRENTE al robot y mueve la mano a 5-15 cm delante del sensor:
-    subir la mano              -> el robot avanza hacia ti 1,5 s (arranca cuando retiras la mano)
-    bajar la mano              -> retrocede 1 s
-    mano hacia TU derecha      -> gira hacia tu derecha (su izquierda) 0,45 s
-    mano hacia TU izquierda    -> gira hacia tu izquierda (su derecha) 0,45 s
-    acercar la mano y retirarla -> detener
+  The APDS-9960 gesture sensor sits at the front, above the HC-SR04, facing forward.
+  The operator stands FACING the robot and moves a hand 5-15 cm in front of the sensor:
+    hand up                    -> the robot moves toward you for 1.5 s (starts when you pull your hand away)
+    hand down                  -> backs up for 1 s
+    hand to YOUR right         -> turns to your right (its left) for 0.45 s
+    hand to YOUR left          -> turns to your left (its right) for 0.45 s
+    hand closer, then away     -> stop
 
-  La mano que hace el gesto queda delante del HC-SR04. Por eso "avanzar" espera hasta 2 s a que
-  la distancia vuelva a ser mayor de 20 cm; si no se despeja, se trata como obstaculo y retrocede.
+  The hand making the gesture ends up in front of the HC-SR04. That is why "forward" waits up to 2 s for
+  the distance to go back above 20 cm; if it does not clear, it is treated as an obstacle and the robot backs up.
 
-  Ciclo de control en tiempo real (loop):
-    1) PERCIBIR : lee el gesto (APDS-9960) y mide la distancia al frente (HC-SR04)
-    2) PROCESAR : si hay un obstaculo a menos de 20 cm, ignora "avanzar" y retrocede (lazo cerrado)
-    3) ACTUAR   : mueve los motores con el puente H L298N
+  Real-time control cycle (loop):
+    1) SENSE   : reads the gesture (APDS-9960) and measures the distance ahead (HC-SR04)
+    2) PROCESS : if there is an obstacle closer than 20 cm, ignores "forward" and backs up (closed loop)
+    3) ACT     : drives the motors through the L298N H-bridge
 
-  Libreria: "SparkFun APDS9960 RGB and Gesture Sensor" (Gestor de Bibliotecas).
-  Si apds.init() falla con un modulo clon: abrir SparkFun_APDS9960.h y cambiar
-  "#define APDS9960_ID_2 0x9C" por "#define APDS9960_ID_2 0xA8".
+  Library: "SparkFun APDS9960 RGB and Gesture Sensor" (Library Manager).
+  If apds.init() fails with a clone module: open SparkFun_APDS9960.h and change
+  "#define APDS9960_ID_2 0x9C" to "#define APDS9960_ID_2 0xA8".
 
-  Conexiones
-  ----------
-  L298N    ENA -> D5 (PWM)   IN1 -> D7   IN2 -> D8     (motor IZQUIERDO en OUT1/OUT2)
-           ENB -> D6 (PWM)   IN3 -> D9   IN4 -> D10    (motor DERECHO   en OUT3/OUT4)
-           (quitar los jumpers de ENA y ENB)   +12V -> bateria +   GND -> GND comun
-  HC-SR04  TRIG -> A0   ECHO -> A1   VCC -> riel 5V   GND -> riel GND
-  APDS-9960 VCC -> riel 3,3V (NUNCA 5V)   GND -> riel GND   SDA -> A4   SCL -> A5
-  Protoboard: riel 5V desde el pin 5V del Arduino, riel 3,3V desde el pin 3.3V, GND comun.
-  Bateria 2S (7,4 V) -> VIN del Arduino y +12V del L298N.
+  Wiring
+  ------
+  L298N    ENA -> D5 (PWM)   IN1 -> D7   IN2 -> D8     (LEFT motor on OUT1/OUT2)
+           ENB -> D6 (PWM)   IN3 -> D9   IN4 -> D10    (RIGHT motor on OUT3/OUT4)
+           (remove the ENA and ENB jumpers)   +12V -> battery +   GND -> common GND
+  HC-SR04  TRIG -> A0   ECHO -> A1   VCC -> 5V rail   GND -> GND rail
+  APDS-9960 VCC -> 3.3V rail (NEVER 5V)   GND -> GND rail   SDA -> A4   SCL -> A5
+  Breadboard: 5V rail from the Arduino 5V pin, 3.3V rail from the 3.3V pin, common GND.
+  2S battery (7.4 V) -> Arduino VIN and L298N +12V.
 */
 
 #include <Wire.h>
 #include <SparkFun_APDS9960.h>
 
-// ------------------------- Pines -------------------------
-const uint8_t ENA = 5, IN1 = 7, IN2 = 8;    // motor izquierdo
-const uint8_t ENB = 6, IN3 = 9, IN4 = 10;   // motor derecho
+// ------------------------- Pins -------------------------
+const uint8_t ENA = 5, IN1 = 7, IN2 = 8;    // left motor
+const uint8_t ENB = 6, IN3 = 9, IN4 = 10;   // right motor
 const uint8_t TRIG = A0, ECHO = A1;
 const uint8_t LED_SEGURIDAD = 13;
 
 SparkFun_APDS9960 apds;
 
-// ------------------------- Ajustes -------------------------
-const int DIST_PELIGRO = 20;              // cm: por debajo se ignora "avanzar" y retrocede
-const uint8_t PWM_AVANCE = 190;           // ~5-6 V en los motores con bateria 2S
+// ------------------------- Settings -------------------------
+const int DIST_PELIGRO = 20;              // cm: below this, "forward" is ignored and the robot backs up
+const uint8_t PWM_AVANCE = 190;           // ~5-6 V at the motors with a 2S battery
 const uint8_t PWM_GIRO   = 160;
 const uint8_t PWM_RETRO  = 150;
-const unsigned long T_AVANCE = 1500;      // ms que dura cada comando
+const unsigned long T_AVANCE = 1500;      // ms each command lasts
 const unsigned long T_RETRO  = 1000;
 const unsigned long T_GIRO   = 450;
-const unsigned long T_ESCAPE = 400;       // ms de retroceso al encontrar un obstaculo
-const unsigned long T_ESPERA_MANO = 2000; // ms maximos esperando que el operador retire la mano
-const unsigned long PERIODO_US = 60;      // ms entre mediciones del HC-SR04
-const bool INVERTIR_IZQ = false;          // cambiar si un motor gira al reves
+const unsigned long T_ESCAPE = 400;       // ms of backing up when an obstacle is found
+const unsigned long T_ESPERA_MANO = 2000; // max ms waiting for the operator to pull the hand away
+const unsigned long PERIODO_US = 60;      // ms between HC-SR04 measurements
+const bool INVERTIR_IZQ = false;          // change if a motor spins backwards
 const bool INVERTIR_DER = false;
 
-// Direcciones vistas por el operador, de frente al robot. Como el robot te mira, tu derecha es
-// su izquierda. Si al probar sale otro movimiento, reasigna aqui cada direccion:
+// Directions as seen by the operator, facing the robot. Since the robot faces you, your right is
+// its left. If testing gives a different movement, reassign each direction here:
 const char GESTO_UP = 'F', GESTO_DOWN = 'B', GESTO_LEFT = 'R', GESTO_RIGHT = 'L';
 
-// ------------------------- Estado -------------------------
-char comando = 'S';                 // F, B, L, R o S
+// ------------------------- State -------------------------
+char comando = 'S';                 // F, B, L, R or S
 unsigned long tFinComando = 0;
-bool esperandoMano = false;         // gesto "avanzar" recibido, falta que se retire la mano
+bool esperandoMano = false;         // "forward" gesture received, waiting for the hand to be pulled away
 unsigned long tLimiteMano = 0;
 int distancia = 999;
 int lecturas[3] = {999, 999, 999};
@@ -83,9 +83,9 @@ void setup() {
   detener();
 
   if (apds.init() && apds.enableGestureSensor(false)) {
-    Serial.println(F("Robot listo. Pasa la mano sobre el APDS-9960."));
+    Serial.println(F("Robot ready. Wave your hand over the APDS-9960."));
   } else {
-    Serial.println(F("Aviso: APDS-9960 desconectado, modo USB Serial activo"));
+    Serial.println(F("Warning: APDS-9960 disconnected, USB Serial mode active"));
     // while (true) { digitalWrite(LED_SEGURIDAD, !digitalRead(LED_SEGURIDAD)); delay(150); }
   }
 }
@@ -99,9 +99,9 @@ void loop() {
       fijarComando(c, c == 'S' ? 0 : duracion(c));
     }
   }
-  // ---------- 1. PERCIBIR ----------
+  // ---------- 1. SENSE ----------
   if (apds.isGestureAvailable()) {
-    detener();                       // la lectura del gesto dura mientras la mano pasa: el robot espera quieto
+    detener();                       // reading the gesture lasts while the hand passes: the robot waits still
     leerGesto();
   }
   if (millis() - tUltimaMedida >= PERIODO_US) {
@@ -109,29 +109,29 @@ void loop() {
     distancia = medirDistanciaFiltrada();
   }
 
-  // ---------- 2. PROCESAR ----------
+  // ---------- 2. PROCESS ----------
   if (comando != 'S' && millis() >= tFinComando) {
-    comando = 'S';                   // termino el tiempo del movimiento
+    comando = 'S';                   // the movement time is over
     seguridad = false;
   }
   if (esperandoMano) {
-    if (distancia >= DIST_PELIGRO) {             // la mano ya se retiro: arranca
+    if (distancia >= DIST_PELIGRO) {             // the hand is gone: start
       esperandoMano = false;
       fijarComando('F', T_AVANCE);
-    } else if (millis() > tLimiteMano) {         // sigue algo delante: es un obstaculo
+    } else if (millis() > tLimiteMano) {         // something is still in front: it is an obstacle
       esperandoMano = false;
       fijarComando('B', T_ESCAPE);
       seguridad = true;
-      Serial.println(F("Obstaculo al avanzar: se ignora el gesto y retrocede"));
+      Serial.println(F("Obstacle when moving forward: gesture ignored, backing up"));
     }
   }
   if (comando == 'F' && distancia < DIST_PELIGRO) {
-    fijarComando('B', T_ESCAPE);     // lazo cerrado: ignora el gesto y retrocede
+    fijarComando('B', T_ESCAPE);     // closed loop: ignores the gesture and backs up
     seguridad = true;
-    Serial.println(F("Obstaculo: se ignora el gesto y retrocede"));
+    Serial.println(F("Obstacle: gesture ignored, backing up"));
   }
 
-  // ---------- 3. ACTUAR ----------
+  // ---------- 3. ACT ----------
   ejecutar(comando);
   digitalWrite(LED_SEGURIDAD, seguridad);
   depurar();
@@ -155,8 +155,8 @@ void aplicarGesto(char c) {
   Serial.print(F("Gesto -> ")); Serial.println(c);
   esperandoMano = false;
   if (c == 'F') {
-    // No arranca todavia: la mano esta delante del HC-SR04. Se descartan las lecturas
-    // viejas para exigir medidas nuevas antes de decidir.
+    // Do not start yet: the hand is in front of the HC-SR04. Old readings are discarded
+    // to require new measurements before deciding.
     comando = 'S';
     esperandoMano = true;
     tLimiteMano = millis() + T_ESPERA_MANO;
@@ -185,11 +185,11 @@ int medirDistanciaCm() {
   digitalWrite(TRIG, HIGH); delayMicroseconds(10);
   digitalWrite(TRIG, LOW);
   unsigned long t = pulseIn(ECHO, HIGH, 25000UL);   // 25 ms ~ 4 m
-  if (t == 0) return 999;                            // sin eco = camino libre
+  if (t == 0) return 999;                            // no echo = path is clear
   return t / 58;                                     // us -> cm
 }
 
-// Mediana de las ultimas 3 lecturas: elimina picos falsos por ruido de los motores
+// Median of the last 3 readings: removes false spikes from motor noise
 int medirDistanciaFiltrada() {
   lecturas[0] = lecturas[1];
   lecturas[1] = lecturas[2];
@@ -204,7 +204,7 @@ void ejecutar(char c) {
   switch (c) {
     case 'F': motorIzq(PWM_AVANCE);  motorDer(PWM_AVANCE);  break;
     case 'B': motorIzq(-PWM_RETRO);  motorDer(-PWM_RETRO);  break;
-    case 'L': motorIzq(-PWM_GIRO);   motorDer(PWM_GIRO);    break;   // giro sobre su eje
+    case 'L': motorIzq(-PWM_GIRO);   motorDer(PWM_GIRO);    break;   // turn in place
     case 'R': motorIzq(PWM_GIRO);    motorDer(-PWM_GIRO);   break;
     default:  detener();                                     break;
   }
@@ -226,6 +226,6 @@ void depurar() {
   t = millis();
   Serial.print(F("Dist: "));      Serial.print(distancia);
   Serial.print(F(" cm | Accion: ")); Serial.print(comando);
-  if (esperandoMano) Serial.print(F(" | esperando que retires la mano"));
+  if (esperandoMano) Serial.print(F(" | waiting for you to pull your hand away"));
   Serial.println(seguridad ? F(" | SEGURIDAD") : F(""));
 }

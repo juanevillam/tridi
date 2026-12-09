@@ -1,43 +1,43 @@
 ---
-persona: Juan
-rama: juan/camara-telefono
-sesion: df7aea61-7e34-4d3a-a1b7-8fe84de6e50f
-inicio: 2026-10-24 15:09
-estado: en curso
+person: Juan
+branch: juan/camara-telefono
+session: df7aea61-7e34-4d3a-a1b7-8fe84de6e50f
+started: 2026-10-24 15:09
+status: in progress
 ---
 
-# La imagen del teléfono en En vivo, y la web sin ?api=
+# The phone image in Live, and the web without ?api=
 
-## Objetivo
+## Goal
 
-Que la Mac muestre lo que ve el teléfono, con el esqueleto pintado encima, igual que con la webcam: así se entiende qué está pasando.
+The Mac should show what the phone sees, with the skeleton drawn on top, just like with the webcam: that way you understand what is going on.
 
-## Qué se hizo
+## What was done
 
-- Traje a local los 6 commits de la sesión en la nube (`juan-camara-telefono.bundle`), los pusheé y los shippeé (#92).
-- Probé con el iPhone real por el túnel: funciona bastante bien, pero en la Mac solo se veía el esqueleto sobre fondo vacío.
-- **Contrato:** cada cuadro puede llevar `jpeg` (la imagen de la cámara, base64). Lote hasta 256 KB; el servidor guarda la imagen solo en los últimos 30 cuadros.
-- **`data/`:** `createImageGrabber` en el teléfono (15 fps, 480 px el lado largo, JPEG al 60 %, ~20 KB); `createPhoneSender` la manda en el cuadro de su pose y reintenta sin imágenes viejas; `createPhoneCapture` da `onImage` justo antes del `onPose` del mismo cuadro.
-- **`web/` (carpeta de César, avisarle):** En vivo pone la imagen en el panel de la cámara, debajo del esqueleto, sin espejo (la cámara trasera filma a otro).
+- Brought the 6 commits from the cloud session to local (`juan-camara-telefono.bundle`), pushed them and shipped them (#92).
+- Tested with the real iPhone through the tunnel: it works quite well, but on the Mac you only saw the skeleton on an empty background.
+- **Contract:** each frame can carry `jpeg` (the camera image, base64). Batch up to 256 KB; the server keeps the image only in the last 30 frames.
+- **`data/`:** `createImageGrabber` on the phone (15 fps, 480 px on the long side, JPEG at 60 %, ~20 KB); `createPhoneSender` sends it in the frame of its pose and retries without old images; `createPhoneCapture` fires `onImage` right before the `onPose` of the same frame.
+- **`web/` (César's folder, tell him):** Live puts the image in the camera panel, under the skeleton, not mirrored (the rear camera films someone else).
 
-- **La web encuentra el servidor sola** (pedido de Juan: la URL de la web no debe cambiar). `data/serve.sh` escribe la URL del túnel rápido en un gist secreto de Juan ([78eb7f16…](https://gist.github.com/juanevillam/78eb7f16b9c2d8d21a9abfe6607a98da)) al arrancar y `null` al parar; `findApiUrl` en `data/live/src/api.js` busca `?api=`, luego la última URL guardada si responde, luego el gist (API de GitHub, y el archivo crudo si la API se agotó). `web/src/api.js` lo usa; los mensajes ya no piden el link con `?api=`.
+- **The web finds the server on its own** (Juan's request: the web URL must not change). `data/serve.sh` writes the quick tunnel URL to a secret gist of Juan's ([78eb7f16…](https://gist.github.com/juanevillam/78eb7f16b9c2d8d21a9abfe6607a98da)) on start and `null` on stop; `findApiUrl` in `data/live/src/api.js` looks for `?api=`, then the last saved URL if it responds, then the gist (GitHub API, and the raw file if the API is exhausted). `web/src/api.js` uses it; the messages no longer ask for the link with `?api=`.
 
-## Qué funcionó y qué no
+## What worked and what did not
 
-- `check_relay.py` (35 chequeos) y `check-relay.mjs` con imágenes de tamaño real por el servidor: 58 de 58 imágenes, en orden. `vite build` pasa.
-- En el navegador, con un teléfono falso por un túnel: la imagen se ve y el esqueleto cae justo sobre los puntos dibujados en ella.
-- Gist: la API de GitHub refleja un cambio en ~15 s; el archivo crudo tardó más de 30 s (caché de hasta 5 min, el `?t=` no la salta). Por eso API primero.
-- Probé `serve.sh` real en otro puerto: publicó la URL; la web en `localhost` sin `?api=` y con una URL vieja guardada encontró la nueva y abrió la sesión del teléfono. Ctrl+C dejó el gist en `null`.
-- No probado todavía con el iPhone real: falta medir si 300 KB/s por el túnel mete atraso.
+- `check_relay.py` (35 checks) and `check-relay.mjs` with real-size images through the server: 58 of 58 images, in order. `vite build` passes.
+- In the browser, with a fake phone through a tunnel: the image shows and the skeleton lands right on the points drawn in it.
+- Gist: the GitHub API reflects a change in ~15 s; the raw file took more than 30 s (cache of up to 5 min, `?t=` does not skip it). That is why the API goes first.
+- Tested the real `serve.sh` on another port: it published the URL; the web on `localhost` without `?api=` and with an old saved URL found the new one and opened the phone session. Ctrl+C left the gist at `null`.
+- Not tested yet with the real iPhone: still need to measure whether 300 KB/s through the tunnel adds lag.
 
-## Decisiones
+## Decisions
 
-- JPEG dentro de los cuadros y no WebRTC: va por el mismo túnel que ya anda, sin NAT ni STUN (el wifi de un evento suele bloquear P2P), y la imagen queda pegada a su pose, así que nunca se desfasan.
+- JPEG inside the frames and not WebRTC: it goes through the same tunnel that already works, without NAT or STUN (event wifi often blocks P2P), and the image stays attached to its pose, so they never drift apart.
 
-- Gist y no túnel con nombre: no tenemos dominio en Cloudflare. Riesgo: 60 lecturas por hora por IP a la API sin token; se mitiga leyendo el gist solo cuando la URL guardada no responde, y el archivo crudo de respaldo.
+- Gist and not a named tunnel: we do not have a domain on Cloudflare. Risk: 60 reads per hour per IP to the API without a token; mitigated by reading the gist only when the saved URL does not respond, plus the raw file as a fallback.
 
-## Sigue
+## Next
 
-- Ship, reiniciar `data/serve.sh` (el servidor viejo no acepta `jpeg` ni publica en el gist) y probar con el iPhone abriendo la web normal.
-- Si va lento, bajar a 10 fps o 360 px (`IMAGE_FPS`, `IMAGE_LONG_SIDE` en `data/live/src/relay.js`).
-- Avisar a César del cambio en `web/src/screens/live.js` y `style.css`.
+- Ship, restart `data/serve.sh` (the old server does not accept `jpeg` or publish to the gist) and test with the iPhone opening the normal web.
+- If it is slow, drop to 10 fps or 360 px (`IMAGE_FPS`, `IMAGE_LONG_SIDE` in `data/live/src/relay.js`).
+- Tell César about the change in `web/src/screens/live.js` and `style.css`.

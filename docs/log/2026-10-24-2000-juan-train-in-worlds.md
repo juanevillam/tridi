@@ -1,64 +1,64 @@
 ---
-persona: Juan
-rama: juan/camara-telefono
-sesion: bff48bc3-18e3-4671-a686-8a7c2b44ea8f
-inicio: 2026-10-24 20:00
-estado: cerrada
+person: Juan
+branch: juan/camara-telefono
+session: bff48bc3-18e3-4671-a686-8a7c2b44ea8f
+started: 2026-10-24 20:00
+status: closed
 ---
 
-# Entrenar en los cuatro mundos (ENT-3)
+# Training in the four worlds (ENT-3)
 
-## Objetivo
+## Goal
 
-Que el robot se corrija más rápido y aguante más sin caerse. Se descartó enseñarle a levantarse del piso: cuesta 100-500 M pasos y no cabe en la hackatón.
+Make the robot correct itself faster and hold up longer without falling. Teaching it to get up from the floor was ruled out: it costs 100-500 M steps and does not fit in the hackathon.
 
-## Qué se hizo
+## What was done
 
-- `training/worlds.py`: los mundos de `physics/worlds/` en Python (fricción, masa, motores, viento, empujones, escena de piedras), con las fórmulas de `applyWorld()`. Salen de `rollout.py`, que ahora los importa.
-- `ppo.py --worlds plano,piedras,resbaloso,viento`: cada robot vive en un mundo (robot i → mundo i mod n) y en cada reinicio sortea valores nuevos dentro de sus rangos. Sirve para `stand` y para `mimic`. Los empujones salen del mundo, con `--push-max` como tope (currículum).
-- El checkpoint guarda `worlds`, y `export.py` lo escribe en `policy.json` (los viejos siguen diciendo `["plano"]`).
-- `ppo.py --wind-max`: tope al viento de todos los mundos (m/s), para meterlo de a poco.
-- Corrida `stand-worlds-v1`: continúa `g1-stand-quiet` (`stand-v7b` @ 8 M) con los mismos términos de quietud, 12 M pasos en los 4 mundos.
+- `training/worlds.py`: the worlds from `physics/worlds/` in Python (friction, mass, motors, wind, pushes, stones scene), with the formulas from `applyWorld()`. They come out of `rollout.py`, which now imports them.
+- `ppo.py --worlds plano,piedras,resbaloso,viento`: each robot lives in one world (robot i → world i mod n) and on every reset draws new values within its ranges. It works for `stand` and for `mimic`. The pushes come from the world, with `--push-max` as a cap (curriculum).
+- The checkpoint stores `worlds`, and `export.py` writes it to `policy.json` (the old ones still say `["plano"]`).
+- `ppo.py --wind-max`: cap on the wind of all worlds (m/s), to bring it in gradually.
+- Run `stand-worlds-v1`: continues `g1-stand-quiet` (`stand-v7b` @ 8 M) with the same stillness terms, 12 M steps in the 4 worlds.
 
-## Qué funcionó
+## What worked
 
-- `rollout.py` da lo mismo que antes con `g1-walk` (plano 4,1 s, piedras 3,0, resbaloso 1,6, viento 0,8): el refactor no cambió el dataset.
-- Smoke test de 40 k pasos con `--worlds` en `stand` y `mimic`: corre, exporta, y `policy.json` trae los 4 mundos.
-- Línea base de las políticas de hoy en los mundos (8 episodios de 20 s con empujones): `g1-stand-quiet` aguanta 8/8 en plano, 7/8 en piedras, 7/8 en resbaloso y **3/8 con viento** (media 8,8 s). El viento es el punto débil.
+- `rollout.py` gives the same as before with `g1-walk` (flat 4.1 s, stones 3.0, slippery 1.6, wind 0.8): the refactor did not change the dataset.
+- Smoke test of 40 k steps with `--worlds` in `stand` and `mimic`: it runs, exports, and `policy.json` carries the 4 worlds.
+- Baseline of today's policies in the worlds (8 episodes of 20 s with pushes): `g1-stand-quiet` holds 8/8 on flat, 7/8 on stones, 7/8 on slippery and **3/8 with wind** (mean 8.8 s). Wind is the weak spot.
 
-## Qué no funcionó
+## What did not work
 
-- La caminata no se puede reentrenar con mundos desde esta Mac: sus `.pt` (`walk-v4`) están en la de Pastor, y el ONNX no sirve para `--init`.
+- The walk cannot be retrained with worlds from this Mac: its `.pt` files (`walk-v4`) are on Pastor's, and the ONNX is no good for `--init`.
 
-- `stand-worlds-v1` (25,7 min) no supera a `g1-stand-quiet`. Medidas con 16 episodios de 20 s por mundo, aguantan 20 s:
+- `stand-worlds-v1` (25.7 min) does not beat `g1-stand-quiet`. Measured with 16 episodes of 20 s per world, they hold for 20 s:
 
-  | Mundo | `g1-stand-quiet` | v1 @ 10 M | v1 @ 12 M (final) |
+  | World | `g1-stand-quiet` | v1 @ 10 M | v1 @ 12 M (final) |
   | --- | --- | --- | --- |
-  | Plano | 15/16 | 14/16 | 6/16 |
-  | Piedras | 15/16 | 14/16 | 9/16 |
-  | Resbaloso | 15/16 | 11/16 | 5/16 |
-  | Viento | 4/16 (6,9 s) | 5/16 (8,7 s) | 1/16 (2,7 s) |
+  | Flat | 15/16 | 14/16 | 6/16 |
+  | Stones | 15/16 | 14/16 | 9/16 |
+  | Slippery | 15/16 | 11/16 | 5/16 |
+  | Wind | 4/16 (6.9 s) | 5/16 (8.7 s) | 1/16 (2.7 s) |
 
-  La curva sube hasta ~1,5 M (episodio de 20 s) y después oscila y se degrada (8-12 M: episodios de 7-12 s). Sospecha: el viento de hasta 14 m/s (~59 N constantes) es casi imposible para una postura quieta y desestabiliza todo lo demás, y `--std 0.3` reabrió demasiada exploración sobre una política ya afinada. No se exporta.
+  The curve rises up to ~1.5 M (20 s episode) and then oscillates and degrades (8-12 M: episodes of 7-12 s). Suspicion: wind of up to 14 m/s (~59 N constant) is almost impossible for a still posture and destabilizes everything else, and `--std 0.3` reopened too much exploration on an already tuned policy. It is not exported.
 
-- `stand-worlds-v2` (por etapas, sin `--std`): A con viento ≤6 m/s (6 M pasos, 11,4 min, desde `stand-v7b` @ 8 M) y B con ≤10 m/s (6 M más, desde el final de A). Tampoco gana, con la misma medida:
+- `stand-worlds-v2` (in stages, without `--std`): A with wind ≤6 m/s (6 M steps, 11.4 min, from `stand-v7b` @ 8 M) and B with ≤10 m/s (6 M more, from the end of A). It does not win either, with the same measurement:
 
-  | Mundo | `g1-stand-quiet` | v2a @ 4 M | v2a @ 6 M | v2b @ 2 M | v2b @ 6 M |
+  | World | `g1-stand-quiet` | v2a @ 4 M | v2a @ 6 M | v2b @ 2 M | v2b @ 6 M |
   | --- | --- | --- | --- | --- | --- |
-  | Plano | 15/16 | 12/16 | 12/16 | 11/16 | 8/16 |
-  | Piedras | 15/16 | 13/16 | 11/16 | 6/16 | 11/16 |
-  | Resbaloso | 15/16 | 12/16 | 12/16 | 12/16 | 12/16 |
-  | Viento | 4/16 | 3/16 | 0/16 | 2/16 | 2/16 |
+  | Flat | 15/16 | 12/16 | 12/16 | 11/16 | 8/16 |
+  | Stones | 15/16 | 13/16 | 11/16 | 6/16 | 11/16 |
+  | Slippery | 15/16 | 12/16 | 12/16 | 12/16 | 12/16 |
+  | Wind | 4/16 | 3/16 | 0/16 | 2/16 | 2/16 |
 
-  Con viento suave pierde menos en los pisos que la v1, pero siempre queda bajo la política de hoy, y con viento completo empeora: practicó con uno más suave. Seguir afinando una política ya afinada con los términos de quietud parece desarmarla: hasta el plano baja de 15/16 a 11-12/16 en los primeros 2 M pasos.
+  With mild wind it loses less on the floors than v1, but it always stays below today's policy, and with full wind it gets worse: it practiced with a milder one. Further tuning an already tuned policy with the stillness terms seems to take it apart: even flat drops from 15/16 to 11-12/16 in the first 2 M steps.
 
-## Decisiones
+## Decisions
 
-- Ninguna corrida se exporta: `g1-stand-quiet` sigue siendo la política de pie. Queda el código (`--worlds`, `--wind-max`), que también sirve para la caminata.
+- No run is exported: `g1-stand-quiet` remains the standing policy. The code stays (`--worlds`, `--wind-max`), which also works for the walk.
 
-- Cada robot se queda en un mundo y sortea dentro de él (no cambia de mundo en cada reinicio): la escena de piedras es otro modelo de MuJoCo, y cargarlo en cada reinicio sería lento.
+- Each robot stays in one world and draws within it (it does not change world on every reset): the stones scene is a different MuJoCo model, and loading it on every reset would be slow.
 
-## Sigue
+## Next
 
-- Si se vuelve a intentar: entrenar con mundos desde `g1-stand` (sin términos de quietud) o desde cero (20 M pasos, ~40 min), y agregar la quietud después; o bajar la tasa de aprendizaje al continuar. La medida está en la sesión (8-16 episodios de 20 s por mundo con `StandInWorld`); falta llevarla a `evaluate.py`.
-- Pastor: reentrenar la caminata con `--worlds` y `--push-max 100` desde `walk-v4`.
+- If we try again: train with worlds from `g1-stand` (without stillness terms) or from scratch (20 M steps, ~40 min), and add the stillness afterward; or lower the learning rate when continuing. The measurement is in the session (8-16 episodes of 20 s per world with `StandInWorld`); it still needs to go into `evaluate.py`.
+- Pastor: retrain the walk with `--worlds` and `--push-max 100` from `walk-v4`.

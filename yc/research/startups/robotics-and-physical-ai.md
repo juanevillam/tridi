@@ -1,172 +1,172 @@
-# Robótica e IA física en YC 2026
+# Robotics and physical AI at YC in 2026
 
-**Lo más importante de toda la investigación:** en 2026 YC aceptó al menos una docena de startups que venden **datos o infraestructura para entrenar robots**. Valida el mercado: a YC le interesa. Pero también es una categoría llena, y una de ellas, **Asimov (W26)**, se presenta casi igual que nosotros: *"Real-world human movement data for humanoid robots"*.
+**The most important finding of the whole research:** in 2026 YC accepted at least a dozen startups that sell **data or infrastructure to train robots**. This validates the market: YC is interested. But it is also a crowded category, and one of them, **Asimov (W26)**, presents itself almost exactly like us: *"Real-world human movement data for humanoid robots"*.
 
-Investigado el 27 de octubre de 2026 con sus páginas de YC, Launch YC, sitios web y prensa. Las métricas de tracción son autodeclaradas en los posts de lanzamiento, que se publican durante el batch: **no son lo que tenían al aplicar**. Los videos de lanzamiento no se pudieron ver (YouTube bloqueó la descarga): de los videos solo hay título y canal. Lo marcado "sin verificar" viene de agregadores.
+Researched on October 27, 2026 using their YC pages, Launch YC, websites and press. The traction metrics are self-reported in the launch posts, which are published during the batch: **they are not what they had when they applied**. The launch videos could not be watched (YouTube blocked the download): for the videos we only have the title and channel. Anything marked "unverified" comes from aggregators.
 
-De 801 startups en los cuatro batches de 2026, **104** tocan robótica, hardware o simulación (16 en W26, 20 en Spring, 39 en Summer, 29 en Fall): la categoría crece batch a batch. Lista completa al final.
+Of 801 startups in the four 2026 batches, **104** touch robotics, hardware or simulation (16 in W26, 20 in Spring, 39 in Summer, 29 in Fall): the category grows batch after batch. Full list at the end.
 
 ---
 
-## A. Las más cercanas a Tridi
+## A. The closest to Tridi
 
-### Asimov (W26): el más cercano
+### Asimov (W26): the closest
 
-- **Qué hace:** vende datos de movimiento humano real (hogares y negocios) a laboratorios de humanoides.
-- **Cómo consigue datos:** personas que se graban con el celular en la cabeza (video egocéntrico) y cobran por eso (un artículo cita USD 5-30 la hora); kits de grabación para trabajadores de negocios aliados; y **una empresa de limpieza propia** en el Bay Area cuyos limpiadores graban mientras trabajan. Entregan video egocéntrico, **pose 3D del cuerpo**, profundidad, etiquetas semánticas y segmentación de actividad. **No mencionan retargeting a robots ni corrección física.**
-- **Tracción:** dicen tener de clientes a los laboratorios de robótica más grandes, sin nombrarlos. 5.000+ contribuidores según un artículo (sin verificar).
-- **Fundadores (3):** Lyem Ningthou (investigación de robótica en defensa, pipelines de datos para la US Air Force) y Anshul Verma (Scale AI, Amazon, infraestructura de datos). Compañeros de cuarto en Berkeley; ya habían fundado juntos una startup con ingresos de seis cifras.
-- **Financiamiento:** no público. Bouken Capital dice que invirtió junto a YC, Robinhood Ventures y ángeles de OpenAI, Anthropic, Figure y Scale (sin verificar).
-- **Cómo se presentó:** Launch "On demand human intelligence for robots". Promete un momento GPT-3 para humanoides y pide tres cosas: laboratorios que compren, negocios aliados y gente que grabe.
-- **Para Tridi:** **competidor directo** en "movimiento humano → humanoide". También **cliente posible**: tienen video y pose, pero no física ni el cuerpo del robot.
-- Fuentes: [YC](https://www.ycombinator.com/companies/asimov) · [Launch](https://www.ycombinator.com/launches/PeH-asimov-on-demand-human-intelligence-for-robots) · [sitio](https://tryasimov.ai/) · [StartupHub](https://www.startuphub.ai/ai-news/claudes-corner/2026/claudes-corner-asimov-yc-w2026) · [Bouken](https://boukencapital.substack.com/p/the-kinematics-of-intuition-bringing)
+- **What it does:** sells real human movement data (homes and businesses) to humanoid labs.
+- **How it gets data:** people who record themselves with a phone on their head (egocentric video) and get paid for it (one article cites USD 5-30 per hour); recording kits for workers at partner businesses; and **its own cleaning company** in the Bay Area whose cleaners record while they work. They deliver egocentric video, **3D body pose**, depth, semantic labels and activity segmentation. **They do not mention retargeting to robots or physics correction.**
+- **Traction:** they say their customers are the biggest robotics labs, without naming them. 5,000+ contributors according to one article (unverified).
+- **Founders (3):** Lyem Ningthou (robotics research in defense, data pipelines for the US Air Force) and Anshul Verma (Scale AI, Amazon, data infrastructure). Roommates at Berkeley; they had already founded a startup together with six-figure revenue.
+- **Funding:** not public. Bouken Capital says it invested alongside YC, Robinhood Ventures and angels from OpenAI, Anthropic, Figure and Scale (unverified).
+- **How it presented itself:** Launch "On demand human intelligence for robots". It promises a GPT-3 moment for humanoids and asks for three things: labs that buy, partner businesses, and people who record.
+- **For Tridi:** **direct competitor** in "human movement → humanoid". Also a **possible customer**: they have video and pose, but not physics or the robot's body.
+- Sources: [YC](https://www.ycombinator.com/companies/asimov) · [Launch](https://www.ycombinator.com/launches/PeH-asimov-on-demand-human-intelligence-for-robots) · [website](https://tryasimov.ai/) · [StartupHub](https://www.startuphub.ai/ai-news/claudes-corner/2026/claudes-corner-asimov-yc-w2026) · [Bouken](https://boukencapital.substack.com/p/the-kinematics-of-intuition-bringing)
 
 ### Human Archive (W26)
 
-- **Qué hace:** "Physical AI data lab": datasets multimodales (video, sensores, robots) para laboratorios de IA, con catálogo listo para comprar.
-- **Cómo consigue datos:** hardware propio (estéreo, guantes táctiles, IMU en el cuerpo, cámaras de muñeca; reconstrucción de manos y pose humana) y gorras con cámara para trabajadores gig en India (1.000+ equipos, ~USD 1 la hora base según TechCrunch). Dicen poder capturar 8.000 h al día.
-- **Tracción:** laboratorios sin nombre. Polémica: el gobierno indio abrió una investigación por consentimiento y privacidad; Urban Company y Pronto no quisieron aliarse.
-- **Fundadores:** Raj Patel (dejó Berkeley), Rushil Agarwal (Berkeley, Coinbase), Shloke Patel (Stanford, robótica), Samay Maini. Amigos desde hace 20 años. Equipo de ~100.
-- **Financiamiento:** USD 8,2 M (Wing VC, NVP, YC y ángeles de OpenAI, Nvidia, Google, Meta), mayo de 2026.
-- **Para Tridi:** compite por el mismo presupuesto y marca la escala del sector. Su foco es manos y manipulación.
-- Fuentes: [YC](https://www.ycombinator.com/companies/human-archive) · [TechCrunch](https://techcrunch.com/2026/05/26/human-archive-taps-into-indias-services-startups-to-collect-data-for-physical-ai/) · [Pulse 2.0](https://pulse2.com/human-archive-8-2-million-raised-to-build-training-data-infrastructure-for-physical-ai/) · [OECD](https://oecd.ai/en/incidents/2026-05-26-a30b)
+- **What it does:** "Physical AI data lab": multimodal datasets (video, sensors, robots) for AI labs, with a catalog ready to buy.
+- **How it gets data:** its own hardware (stereo, tactile gloves, body IMU, wrist cameras; hand and human pose reconstruction) and camera caps for gig workers in India (1,000+ devices, ~USD 1 per hour base pay according to TechCrunch). They say they can capture 8,000 h per day.
+- **Traction:** unnamed labs. Controversy: the Indian government opened an investigation over consent and privacy; Urban Company and Pronto declined to partner.
+- **Founders:** Raj Patel (left Berkeley), Rushil Agarwal (Berkeley, Coinbase), Shloke Patel (Stanford, robotics), Samay Maini. Friends for 20 years. Team of ~100.
+- **Funding:** USD 8.2 M (Wing VC, NVP, YC and angels from OpenAI, Nvidia, Google, Meta), May 2026.
+- **For Tridi:** competes for the same budget and shows the scale of the sector. Its focus is hands and manipulation.
+- Sources: [YC](https://www.ycombinator.com/companies/human-archive) · [TechCrunch](https://techcrunch.com/2026/05/26/human-archive-taps-into-indias-services-startups-to-collect-data-for-physical-ai/) · [Pulse 2.0](https://pulse2.com/human-archive-8-2-million-raised-to-build-training-data-infrastructure-for-physical-ai/) · [OECD](https://oecd.ai/en/incidents/2026-05-26-a30b)
 
-### Intelligence Factory (Spring 26): nuestro espejo
+### Intelligence Factory (Spring 26): our mirror
 
-- **Qué hace:** "Human Intelligence for Robots". **Vende modelos** de manipulación, no datos.
-- **Cómo:** "fábricas de datos" con guantes propios (visión, movimiento, tacto) y **retargeting del movimiento humano al robot** (de mano de cinco dedos a pinza). Despliegan en almacenes, supermercados y data centers.
-- **Fundadores (equipo de 10):** Yash Sinha (robótica en ETH Zurich, fundador de Kaio Labs, simulación en F1) y Jalaj Shukla (UPenn GRASP; Dimensional, Blue Sky Robotics). Dicen llevar 5 años desplegando robots.
-- **Financiamiento:** pre-seed con YC y Comma Capital.
-- **Para Tridi:** **mismo concepto** (humano → retargeting → política), pero con manos y guantes. Prueba de que YC compra la idea "de la persona al robot".
-- Fuentes: [YC](https://www.ycombinator.com/companies/intelligence-factory) · [vcbacked](https://www.vcbacked.co/company/intelligence-factory)
+- **What it does:** "Human Intelligence for Robots". **It sells models** for manipulation, not data.
+- **How:** "data factories" with their own gloves (vision, motion, touch) and **retargeting of human motion to the robot** (from a five-finger hand to a gripper). They deploy in warehouses, supermarkets and data centers.
+- **Founders (team of 10):** Yash Sinha (robotics at ETH Zurich, founder of Kaio Labs, simulation in F1) and Jalaj Shukla (UPenn GRASP; Dimensional, Blue Sky Robotics). They say they have been deploying robots for 5 years.
+- **Funding:** pre-seed with YC and Comma Capital.
+- **For Tridi:** **same concept** (human → retargeting → policy), but with hands and gloves. Proof that YC buys the "from the person to the robot" idea.
+- Sources: [YC](https://www.ycombinator.com/companies/intelligence-factory) · [vcbacked](https://www.vcbacked.co/company/intelligence-factory)
 
-### Hemlock (F26): la objeción "el video no basta"
+### Hemlock (F26): the "video is not enough" objection
 
-- **Qué hace:** pulsera EMG que agrega **fuerza y contacto** al video egocéntrico. Su tesis: el video solo pierde la fuerza.
-- **Tracción, con números contra un modelo con nombre:** pi0.5 agarrando huevos, 10 veces más éxito con video + pulsera que con video solo; Gemini enroscando un bombillo, 2,7 veces mejor. Grupo beta.
-- **Fundador:** Julian Olschwang, **fundador solo**. Dejó CMU, laboratorio de biomecatrónica de UCLA, 4 patentes.
-- **Para Tridi:** ataca directo "datos de video". Hay que tener la respuesta lista (ver "Qué cambiamos", punto 3).
-- Fuentes: [YC](https://www.ycombinator.com/companies/hemlock) · [sitio](https://hemlock.inc)
+- **What it does:** EMG wristband that adds **force and contact** to egocentric video. Its thesis: video alone loses the force.
+- **Traction, with numbers against a named model:** pi0.5 grasping eggs, 10 times more success with video + wristband than with video alone; Gemini screwing in a light bulb, 2.7 times better. Beta group.
+- **Founder:** Julian Olschwang, **solo founder**. Left CMU, UCLA biomechatronics lab, 4 patents.
+- **For Tridi:** attacks "video data" directly. We need to have the answer ready (see "What we change", point 3).
+- Sources: [YC](https://www.ycombinator.com/companies/hemlock) · [website](https://hemlock.inc)
 
 ### Hub (Spring 26)
 
-- Red global de personas que graba datos a pedido del cliente, con procedencia verificada (contratan operadores en Brasil, entre otros). Video egocéntrico y multimodal.
-- Dicen haber pasado de contratos de cinco cifras a uno de **siete cifras** en semanas.
-- Armin Kiani (CS y robótica) y Tim Sprecher. Fundada en 2024, equipo de 60. Seed de ~USD 1,7 M liderado por SwissBorg.
-- **Para Tridi:** vende datos crudos. Más **cliente o proveedor** que competidor.
-- Fuentes: [YC](https://www.ycombinator.com/companies/hub) · [Launch](https://www.ycombinator.com/launches/Qoe-hub-real-world-training-data-for-frontier-ai-labs-and-robotics)
+- Global network of people who record data on customer request, with verified provenance (they hire operators in Brazil, among other places). Egocentric and multimodal video.
+- They say they went from five-figure contracts to a **seven-figure** one in weeks.
+- Armin Kiani (CS and robotics) and Tim Sprecher. Founded in 2024, team of 60. Seed of ~USD 1.7 M led by SwissBorg.
+- **For Tridi:** sells raw data. More a **customer or supplier** than a competitor.
+- Sources: [YC](https://www.ycombinator.com/companies/hub) · [Launch](https://www.ycombinator.com/launches/Qoe-hub-real-world-training-data-for-frontier-ai-labs-and-robotics)
 
 ### Datoric (Summer 26)
 
-- Toma las fallas del modelo del cliente, las convierte en hipótesis de qué datos faltan, los recolecta y los entrega como "recetas". Apps por invitación, 300k+ contribuidores.
-- "Casi siete cifras" de ingresos en 30 días (autodeclarado).
-- Nikhil Reddy (UChicago) y Jeffrey Lin (jefe de datos del equipo de robótica de NYU). Origen llamativo: en 2023 automatizaron tareas pagadas de anotación saltándose el control de calidad, ganaron seis cifras y después reportaron las fallas.
-- **Para Tridi:** el patrón "falla del modelo → datos dirigidos" es una buena forma de vender.
-- Fuentes: [YC](https://www.ycombinator.com/companies/datoric) · [sitio](https://www.datoric.com)
+- Takes the customer's model failures, turns them into hypotheses about which data is missing, collects that data and delivers it as "recipes". Invite-only apps, 300k+ contributors.
+- "Almost seven figures" of revenue in 30 days (self-reported).
+- Nikhil Reddy (UChicago) and Jeffrey Lin (head of data for NYU's robotics team). A striking origin: in 2023 they automated paid annotation tasks by bypassing quality control, earned six figures, and then reported the flaws.
+- **For Tridi:** the "model failure → targeted data" pattern is a good way to sell.
+- Sources: [YC](https://www.ycombinator.com/companies/datoric) · [website](https://www.datoric.com)
 
 ### Praxis Robotics (Summer 26)
 
-- Convierte negocios reales en vendedores de datos para robots: video egocéntrico, estéreo, IMU, guantes, escaneos 3D, con hardware propio (parte del equipo en Shenzhen).
-- Dicen tener alcance a ~60k trabajadores en 150+ tipos de lugar, vía conglomerados. Sin clientes nombrados.
-- Rohan Seelamsetty, Dev Karpe, Tommy Li (Penn, Wharton): perfil más de negocios que de robótica.
-- **Para Tridi:** proveedor o cliente de video.
-- Fuente: [YC](https://www.ycombinator.com/companies/praxis-robotics)
+- Turns real businesses into robot data vendors: egocentric video, stereo, IMU, gloves, 3D scans, with their own hardware (part of the team is in Shenzhen).
+- They say they can reach ~60k workers in 150+ types of places, through conglomerates. No named customers.
+- Rohan Seelamsetty, Dev Karpe, Tommy Li (Penn, Wharton): more of a business profile than a robotics one.
+- **For Tridi:** video supplier or customer.
+- Source: [YC](https://www.ycombinator.com/companies/praxis-robotics)
 
 ### DeepReach (Summer 26)
 
-- Fabrica equipos de captura estéreo y se los da a socios locales que montan su propio negocio de datos. "Varios millones" en contratos firmados (autodeclarado); 475 equipos, 100+ socios, 7 países.
-- Tim Li (fundó HireIO y una red de ~70k anotadores) y Chris Liu (PhD en visión, USC, Meta).
-- **Para Tridi:** proveedor o cliente.
-- Fuentes: [YC](https://www.ycombinator.com/companies/deepreach-inc) · [sitio](https://deepreach.ai)
+- Builds stereo capture devices and gives them to local partners who set up their own data business. "Several million" in signed contracts (self-reported); 475 devices, 100+ partners, 7 countries.
+- Tim Li (founded HireIO and a network of ~70k annotators) and Chris Liu (PhD in vision, USC, Meta).
+- **For Tridi:** supplier or customer.
+- Sources: [YC](https://www.ycombinator.com/companies/deepreach-inc) · [website](https://deepreach.ai)
 
 ### Aktoria Robotics (Summer 26)
 
-- "Human as API for robots": teleoperación 24/7 con operadores en India, **México** y EE. UU., 40 ms de latencia. Gancho: todo robot "autónomo" que viste este año tenía una persona detrás.
-- Dos estudiantes de posgrado de robótica en CMU (Jaskaran Singh Walia, Shreenabh Agrawal).
-- **Para Tridi:** otra forma de conseguir demostraciones (teleoperación contra video). Es la idea de **Relevo** (`platanus-ideas`) hecha empresa YC.
-- Fuente: [YC](https://www.ycombinator.com/companies/aktoria-robotics)
+- "Human as API for robots": 24/7 teleoperation with operators in India, **Mexico** and the US, 40 ms of latency. Hook: every "autonomous" robot you saw this year had a person behind it.
+- Two robotics graduate students at CMU (Jaskaran Singh Walia, Shreenabh Agrawal).
+- **For Tridi:** another way to get demonstrations (teleoperation versus video). It is the **Relevo** idea (`platanus-ideas`) turned into a YC company.
+- Source: [YC](https://www.ycombinator.com/companies/aktoria-robotics)
 
-### Otras de esta capa
+### Others in this layer
 
-| Startup | Qué hace | Para Tridi |
+| Startup | What it does | For Tridi |
 | --- | --- | --- |
-| [Axonnic](https://www.ycombinator.com/companies/axonnic) (F26) | EMG que captura intención y fuerza de las manos. Fundadores de Oxford | Complemento |
-| [Shotwell AI](https://www.ycombinator.com/companies/shotwellai) (Spring 26) | Control de calidad y anotación de datos de robots. Fundadores de Gradio (vendida a Hugging Face), Sunday Robotics, Tesla | Partner |
-| [StableBrowse](https://www.ycombinator.com/companies/stablebrowse) (Spring 26) | El one-liner dice "datos para IA física" pero el producto es un navegador para agentes: probable pivot | Nada |
+| [Axonnic](https://www.ycombinator.com/companies/axonnic) (F26) | EMG that captures hand intent and force. Founders from Oxford | Complement |
+| [Shotwell AI](https://www.ycombinator.com/companies/shotwellai) (Spring 26) | Quality control and annotation of robot data. Founders from Gradio (sold to Hugging Face), Sunday Robotics, Tesla | Partner |
+| [StableBrowse](https://www.ycombinator.com/companies/stablebrowse) (Spring 26) | The one-liner says "data for physical AI" but the product is a browser for agents: likely pivot | Nothing |
 
 ---
 
-## B. Simulación, aprendizaje por refuerzo, evaluación y despliegue
+## B. Simulation, reinforcement learning, evaluation and deployment
 
-| Startup | Qué hace | Fundadores | Tracción pública | Para Tridi |
+| Startup | What it does | Founders | Public traction | For Tridi |
 | --- | --- | --- | --- | --- |
-| [Fern](https://www.ycombinator.com/companies/fern-bot) (W26) | Dice "entornos de RL para empresas de robótica", pero su Launch es otro producto: confuso | PhD Purdue, Meta LLaMA; Meta, Citadel | — | Compite en "RL sobre el robot del cliente". Info débil |
-| [One Robot](https://www.ycombinator.com/companies/one-robot) (W26) | World models para evaluar y entrenar robots (textiles, cajas) | JPL, Google, McLaren; Tesla Dojo | — | Partner: evaluar políticas |
-| [Enact](https://www.ycombinator.com/companies/enact) (Summer 26) | RL en el mundo real: correr, detectar fallas, demostrar la recuperación, reentrenar | Stanford IRIS (laboratorio de Chelsea Finn), Meta | pi0.5 de 90/100 a 99/100 con 50 demostraciones | **Espejo de método:** mostrar antes/después |
-| [Robocurve](https://www.ycombinator.com/companies/robocurve) (Summer 26) | Evaluaciones para robots, framework abierto | Harvard, Rhodes Scholar, UK AISI. Fundador solo | v1 abierta, un piloto | Partner: benchmark independiente |
-| [Runtime.si](https://www.ycombinator.com/companies/runtimesi) (F26) | Capa de evaluación en miles de mundos simulados | UPenn GRASP (3) | — | Partner o competidor parcial |
-| [General Instinct](https://www.ycombinator.com/companies/general-instinct) (Spring 26) | Comprime modelos para correr en el chip del robot | Siemens; ex-DeepMind RL | Desplegó pi0.7 con Physical Intelligence | Partner: nuestro ONNX en el robot |
-| [Avea Robotics](https://www.ycombinator.com/companies/avea-robotics) (Spring 26) | Teleoperación con VR | UIUC; software de vuelo NASA y DoD | ~USD 18k de ingreso mensual, ~30 robots. YC la marca **adquirida** | Ejemplo de ingresos tempranos |
-| [OS3](https://www.ycombinator.com/companies/os3) (Summer 26) | Humanoide sobre ruedas a menos de USD 10k; modelo entrenado con ~150k h de video | UCSD, ServiceNow; USC, Coinbase | En hoteles; preventa con depósito | Cliente débil: tiene ruedas |
-| [Nori](https://www.ycombinator.com/companies/noril1) (Summer 26) | "Humanoide" de USD 1.688 (brazos sobre base móvil) | Columbia | USD 440k en ventas en 6 semanas | Cliente débil: no camina |
-| [Standard Physics](https://www.ycombinator.com/companies/standard-physics) (W26) | Simulación de fluidos para edificios | — | — | Nada |
+| [Fern](https://www.ycombinator.com/companies/fern-bot) (W26) | Says "RL environments for robotics companies", but its Launch is a different product: confusing | PhD Purdue, Meta LLaMA; Meta, Citadel | — | Competes in "RL on the customer's robot". Weak info |
+| [One Robot](https://www.ycombinator.com/companies/one-robot) (W26) | World models to evaluate and train robots (textiles, boxes) | JPL, Google, McLaren; Tesla Dojo | — | Partner: evaluate policies |
+| [Enact](https://www.ycombinator.com/companies/enact) (Summer 26) | Real-world RL: run, detect failures, demonstrate the recovery, retrain | Stanford IRIS (Chelsea Finn's lab), Meta | pi0.5 from 90/100 to 99/100 with 50 demonstrations | **Method mirror:** show before/after |
+| [Robocurve](https://www.ycombinator.com/companies/robocurve) (Summer 26) | Evaluations for robots, open framework | Harvard, Rhodes Scholar, UK AISI. Solo founder | Open v1, one pilot | Partner: independent benchmark |
+| [Runtime.si](https://www.ycombinator.com/companies/runtimesi) (F26) | Evaluation layer across thousands of simulated worlds | UPenn GRASP (3) | — | Partner or partial competitor |
+| [General Instinct](https://www.ycombinator.com/companies/general-instinct) (Spring 26) | Compresses models to run on the robot's chip | Siemens; ex-DeepMind RL | Deployed pi0.7 with Physical Intelligence | Partner: our ONNX on the robot |
+| [Avea Robotics](https://www.ycombinator.com/companies/avea-robotics) (Spring 26) | Teleoperation with VR | UIUC; NASA and DoD flight software | ~USD 18k monthly revenue, ~30 robots. YC marks it as **acquired** | Example of early revenue |
+| [OS3](https://www.ycombinator.com/companies/os3) (Summer 26) | Humanoid on wheels for under USD 10k; model trained on ~150k h of video | UCSD, ServiceNow; USC, Coinbase | In hotels; presale with deposit | Weak customer: it has wheels |
+| [Nori](https://www.ycombinator.com/companies/noril1) (Summer 26) | USD 1,688 "humanoid" (arms on a mobile base) | Columbia | USD 440k in sales in 6 weeks | Weak customer: it does not walk |
+| [Standard Physics](https://www.ycombinator.com/companies/standard-physics) (W26) | Fluid simulation for buildings | — | — | Nothing |
 
 ---
 
-## C. Ojo: lo básico de nuestro pipeline ya es abierto
+## C. Watch out: the basics of our pipeline are already open
 
-Un partner va a preguntar "¿por qué no usar GMR + BeyondMimic?". Hoy existen, gratis:
+A partner will ask "why not use GMR + BeyondMimic?". Today these exist, for free:
 
-- **GVHMR + GMR:** video → G1 en un comando ([GMR](https://github.com/apx103/gmr)).
-- **NVIDIA GEM-X:** pose de una cámara → G1, licencia comercial Apache 2.0 ([repo](https://github.com/thinhlpg/GEM-X)).
+- **GVHMR + GMR:** video → G1 in one command ([GMR](https://github.com/apx103/gmr)).
+- **NVIDIA GEM-X:** pose from one camera → G1, Apache 2.0 commercial license ([repo](https://github.com/thinhlpg/GEM-X)).
 - Paper "SAM 3D Body → G1" ([arXiv 2512.21573](https://arxiv.org/abs/2512.21573v1)).
-- **G1 Moves** (marzo de 2026): 60 clips para G1 **con políticas entrenadas incluidas**, algunos desde video de una cámara ([sitio](https://exptech-g1-moves.static.hf.space/index.html)).
+- **G1 Moves** (March 2026): 60 clips for G1 **with trained policies included**, some from single-camera video ([website](https://exptech-g1-moves.static.hf.space/index.html)).
 
-La técnica sola no es foso. Lo que nos diferencia tiene que medirse (punto 4 abajo).
-
----
-
-## Qué aprendemos
-
-### Quién compite de verdad
-
-- **Asimov** es el directo: casi el mismo one-liner y entrega pose 3D. Ellos capturan **video nuevo** con una operación de gente grabando; nosotros convertimos **video que ya existe** en movimiento **que el robot puede hacer** (G1) más una política. Ellos ganan en volumen y operación; nosotros estamos más cerca de algo que corre en el robot.
-- **Human Archive** cruza en pose humana, pero va a manos y tiene escala.
-- **Intelligence Factory** es el mismo concepto en manos.
-- **Hub, Datoric, Praxis, DeepReach, Aktoria** compiten por el presupuesto de datos de los laboratorios, pero venden datos crudos o teleoperación.
-- **El hueco:** casi todos apuntan a **manipulación con las manos**. Nadie de la lista hace **movimiento de cuerpo entero para humanoides con piernas** (caminar, equilibrio, gestos, deporte). Es nuestro lugar, aunque hoy la demanda pagada es menor que la de manipulación.
-
-### El patrón de los aceptados
-
-- **Fundadores:** vienen de un laboratorio de robótica top (GRASP, CMU, Stanford, ETH, Berkeley), de infraestructura de datos (Scale AI, redes de anotadores), o ya hicieron una startup con ingresos. Equipos de 2 a 4, casi todos en San Francisco. Hay fundadores solos (Hemlock, Robocurve).
-- **Un acceso que otros no tienen:** empresa de limpieza propia (Asimov), trabajadores en India (Human Archive), conglomerados (Praxis), red de socios (DeepReach). La pregunta implícita: "¿qué tienes tú que otro no puede conseguir?".
-- **Los que no tienen ingresos muestran una mejora medida contra un modelo con nombre** (Hemlock: 10x en pi0.5; Enact: 90 → 99 de 100).
-- **El cliente:** todos dicen "laboratorios de IA / empresas de humanoides" sin nombres; es un mercado de pocos compradores. Lo concreto es el caso de uso (huevos, bombillo, cajas), no el nombre.
-
-### Qué cambiamos en la aplicación
-
-1. **No presentarnos como vendedores de datos.** Esa categoría ya tiene 8+ empresas YC con operación, hardware y capital. Somos la **capa de conversión**: cualquier video humano → movimiento de cuerpo entero que el robot puede ejecutar + la política que lo hace. "Datos de movimiento" es la frase de Asimov; la nuestra es **"movimiento que tu robot de verdad puede hacer"**.
-2. **Nicho explícito:** cuerpo entero de humanoides con piernas, empezando por el G1. Decir que es una elección: los demás están en manos.
-3. **Responder a Hemlock antes de que pregunten:** el video no trae fuerza, pero nuestra simulación produce trayectorias con contactos, torques y equilibrio consistentes, y descarta las imposibles. Honestos: **fuerzas inferidas en simulación, no medidas**.
-4. **Responder "¿por qué no GMR o G1 Moves?" con números:** comparar retargeting crudo contra Tridi en pies que patinan, piernas que atraviesan el piso, porcentaje del clip que se sigue sin caer, y tiempo y costo por clip. Los aceptados sin ingresos ganan con antes/después.
-5. **Convertir el "todavía no camina" en plan con fecha:** "3,5 s de 11,8 hoy; clip completo para X". Mejor aún: subir esa cifra antes del 2 de noviembre.
-6. **Señal de usuarios esta semana:** escribir a 10-20 dueños o laboratorios de G1 (universidades, gente que publica demos de G1 en X y YouTube) y ofrecer convertir sus videos gratis. Publicar un dataset de muestra en Hugging Face. Uno o dos "sí lo usaríamos / pagaríamos" con nombre valen más que cualquier tamaño de mercado.
-7. **Canal B2B:** licenciar el pipeline a Asimov, Praxis, DeepReach o Hub como post-procesamiento de su video. Es una venta concreta que no compite con su operación.
-8. **Fundadores:** dejar claro quién hizo el RL, el retargeting y la simulación. Las 36 horas como prueba de velocidad. Caracas como ventaja de costo y resiliencia, con mudanza a SF.
-
-### Quién podría ser cliente o partner
-
-- **Clientes del pipeline:** Asimov, Human Archive, Praxis, DeepReach, Hub, Datoric: tienen montañas de video humano y venden a laboratorios de humanoides; convertirlo a movimiento factible les sube el valor.
-- **Partners técnicos:** Shotwell (calidad), Runtime.si, One Robot, Robocurve (evaluar nuestras políticas), General Instinct (nuestro ONNX en el chip del robot), Hemlock y Axonnic (fuerza en manos).
-- **Clientes finales:** los mejores no están en esta lista: laboratorios y dueños de Unitree G1/H1 y empresas de humanoides con piernas.
+The technique alone is not a moat. What sets us apart has to be measured (point 4 below).
 
 ---
 
-## Las 104 de 2026 que tocan robótica, hardware o simulación
+## What we learn
 
-Filtro: etiqueta Robotics o una palabra clave (robot, humanoid, embodied, physical AI, motion, teleop, simulation, dexterity, actuator, world model) en el one-liner. Algunas son falsos positivos (simulación de mercado, por ejemplo); se dejan para no perder ninguna.
+### Who really competes
 
-| Startup | Batch | Qué hace | Dónde |
+- **Asimov** is the direct one: almost the same one-liner, and it delivers 3D pose. They capture **new video** with an operation of people recording; we turn **video that already exists** into motion **that the robot can do** (G1) plus a policy. They win on volume and operations; we are closer to something that runs on the robot.
+- **Human Archive** overlaps on human pose, but goes for hands and has scale.
+- **Intelligence Factory** is the same concept for hands.
+- **Hub, Datoric, Praxis, DeepReach, Aktoria** compete for the labs' data budget, but they sell raw data or teleoperation.
+- **The gap:** almost all of them target **manipulation with the hands**. Nobody on the list does **whole-body motion for legged humanoids** (walking, balance, gestures, sports). That is our place, even though today the paid demand is smaller than for manipulation.
+
+### The pattern of the accepted startups
+
+- **Founders:** they come from a top robotics lab (GRASP, CMU, Stanford, ETH, Berkeley), from data infrastructure (Scale AI, annotator networks), or they already built a startup with revenue. Teams of 2 to 4, almost all in San Francisco. There are solo founders (Hemlock, Robocurve).
+- **Access that others do not have:** its own cleaning company (Asimov), workers in India (Human Archive), conglomerates (Praxis), partner network (DeepReach). The implicit question: "what do you have that someone else cannot get?".
+- **Those without revenue show a measured improvement against a named model** (Hemlock: 10x on pi0.5; Enact: 90 → 99 out of 100).
+- **The customer:** they all say "AI labs / humanoid companies" without names; it is a market with few buyers. The concrete part is the use case (eggs, light bulb, boxes), not the name.
+
+### What we change in the application
+
+1. **Do not present ourselves as data vendors.** That category already has 8+ YC companies with operations, hardware and capital. We are the **conversion layer**: any human video → whole-body motion the robot can execute + the policy that does it. "Movement data" is Asimov's phrase; ours is **"motion your robot can actually do"**.
+2. **Explicit niche:** whole body of legged humanoids, starting with the G1. Say it is a choice: the others are on hands.
+3. **Answer Hemlock before they ask:** video does not carry force, but our simulation produces trajectories with consistent contacts, torques and balance, and discards the impossible ones. Be honest: **forces inferred in simulation, not measured**.
+4. **Answer "why not GMR or G1 Moves?" with numbers:** compare raw retargeting against Tridi on feet that slide, legs that go through the floor, percentage of the clip followed without falling, and time and cost per clip. The accepted startups without revenue win with before/after.
+5. **Turn "it does not walk yet" into a plan with a date:** "3.5 s of 11.8 today; full clip by X". Even better: raise that number before November 2.
+6. **User signal this week:** write to 10-20 G1 owners or labs (universities, people who post G1 demos on X and YouTube) and offer to convert their videos for free. Publish a sample dataset on Hugging Face. One or two named "yes, we would use it / pay for it" are worth more than any market size.
+7. **B2B channel:** license the pipeline to Asimov, Praxis, DeepReach or Hub as post-processing of their video. It is a concrete sale that does not compete with their operation.
+8. **Founders:** make clear who did the RL, the retargeting and the simulation. The 36 hours as proof of speed. Caracas as a cost and resilience advantage, with a move to SF.
+
+### Who could be a customer or partner
+
+- **Pipeline customers:** Asimov, Human Archive, Praxis, DeepReach, Hub, Datoric: they have mountains of human video and sell to humanoid labs; converting it into feasible motion raises its value.
+- **Technical partners:** Shotwell (quality), Runtime.si, One Robot, Robocurve (evaluate our policies), General Instinct (our ONNX on the robot's chip), Hemlock and Axonnic (force in hands).
+- **End customers:** the best ones are not on this list: Unitree G1/H1 labs and owners, and companies building legged humanoids.
+
+---
+
+## The 104 startups of 2026 that touch robotics, hardware or simulation
+
+Filter: Robotics tag or a keyword (robot, humanoid, embodied, physical AI, motion, teleop, simulation, dexterity, actuator, world model) in the one-liner. Some are false positives (market simulation, for example); they are kept so none is lost.
+
+| Startup | Batch | What it does | Where |
 | --- | --- | --- | --- |
 | [Asimov](https://www.ycombinator.com/companies/asimov) | Winter 2026 | Real-world human movement data for humanoid robots | San Francisco, CA, USA; Remote |
 | [Brumby](https://www.ycombinator.com/companies/brumby) | Winter 2026 | Robot Cowboys that Herd Cattle with AI Drones | Sydney, NSW, Australia |

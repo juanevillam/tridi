@@ -1,14 +1,14 @@
-# Voces: gente importante hablando de robots
+# Voices: important people talking about robots
 
-Transcripciones de charlas, podcasts y entrevistas de referentes (fundadores, investigadores, inversores) que hablan de robótica, humanoides o datos para robots, cuando lo que dicen aplica a Tridi. Las usamos como guía.
+Transcripts of talks, podcasts and interviews by leading figures (founders, researchers, investors) who talk about robotics, humanoids or data for robots, when what they say applies to Tridi. We use them as guidance.
 
-Cada entrada tiene dos archivos:
+Each entry has two files:
 
-- `YYYY-MM-<persona>-<tema>.md`: el resumen, con minutos y citas cortas, lo que significa para Tridi y los siguientes pasos.
-- `YYYY-MM-<persona>-<tema>-transcripcion.md`: la transcripción cruda del tramo, con marcas de tiempo del video completo.
+- `YYYY-MM-<person>-<topic>.md`: the summary, with minutes and short quotes, what it means for Tridi and the next steps.
+- `YYYY-MM-<person>-<topic>-transcript.md`: the raw transcript of the segment, with timestamps from the full video.
 
-**Cómo agregar una:** se baja el audio con `yt-dlp -f bestaudio`, se corta el tramo con `ffmpeg -ss <inicio> -to <fin>` a WAV mono de 16 kHz, se transcribe con `whisper-cli` (`ggml-large-v3-turbo-q5_0`, `-l en -osrt`) y las marcas se corren al minuto real del video. El video no se guarda en el repo.
+**How to add one:** download the audio with `yt-dlp -f bestaudio`, cut the segment with `ffmpeg -ss <start> -to <end>` to 16 kHz mono WAV, transcribe it with `whisper-cli` (`ggml-large-v3-turbo-q5_0`, `-l en -osrt`) and shift the timestamps to the real minute of the video. The video is not stored in the repo.
 
-| Fecha | Quién | Dónde | Tema | Resumen |
+| Date | Who | Where | Topic | Summary |
 | --- | --- | --- | --- | --- |
-| 2026-02 | Elon Musk | Dwarkesh Patel | Optimus, datos para humanoides, sim-to-real, Unitree | [`2026-02-elon-musk-optimus.md`](2026-02-elon-musk-optimus.md) |
+| 2026-02 | Elon Musk | Dwarkesh Patel | Optimus, data for humanoids, sim-to-real, Unitree | [`2026-02-elon-musk-optimus.md`](2026-02-elon-musk-optimus.md) |

@@ -1,28 +1,28 @@
-# Video de fundadores (1 minuto)
+# Founder video (1 minute)
 
-Lo que YC pide: un minuto, **todos los fundadores en cuadro**, cámara simple. Lo usan para ver cómo hablan y cómo se relacionan entre ellos, no para ver producción. Nada de música, cortes ni slides.
+What YC asks for: one minute, **all the founders in frame**, simple camera. They use it to see how we talk and how we relate to each other, not to see production value. No music, cuts or slides.
 
-## Lo que hacen los que entraron
+## What the ones who got in do
 
-Transcribimos los 65 videos de aplicación públicos de 2022 a 2026 ([`research/startups/public-applications.md`](research/startups/public-applications.md)):
+We transcribed the 65 public application videos from 2022 to 2026 ([`research/startups/public-applications.md`](research/startups/public-applications.md)):
 
-- Mediana de **62 s** y **~177 palabras por minuto**.
-- Todos juntos, una sola toma, sin edición.
-- Orden: nombre + credencial concreta → cómo se conocen → de dónde sale el problema → qué construyen → avance con números y fecha → cierre de una línea.
-- Los de robótica sin ingresos muestran algo físico funcionando detrás y dan la próxima fecha.
-- **Formato recomendado para Tridi:** como Polymath Robotics (S22), el producto corriendo en pantalla (el G1 aguantando empujones) y nosotros en una ventanita, o nosotros sentados con la laptop mostrando el robot detrás.
+- Median of **62 s** and **~177 words per minute**.
+- Everyone together, a single take, no editing.
+- Order: name + a concrete credential → how they met → where the problem comes from → what they build → progress with numbers and a date → one-line close.
+- The robotics teams with no revenue show something physical working behind them and give the next date.
+- **Recommended format for Tridi:** like Polymath Robotics (S22), the product running on screen (the G1 taking pushes) and us in a small window, or us sitting with the laptop showing the robot behind us.
 
-## Reglas
+## Rules
 
-- En inglés. Si el inglés de alguien es flojo, que hable menos, pero que hable: igual cuenta que esté.
-- Grabar en una o dos tomas, sin editar. Luz de frente, sin contraluz, audio limpio (sin eco, sin ventilador).
-- Mirar a la cámara, no a una pantalla con el guion. Practicar hasta decirlo natural; no leerlo.
-- Lo que dice cada uno: **quién es + qué hizo en Tridi**, en una frase. Después, qué es Tridi y por qué nosotros.
-- 60 segundos son ~150 palabras en total.
+- In English. If someone's English is weak, they should speak less, but they should speak: it still counts that they are there.
+- Record in one or two takes, no editing. Light from the front, no backlight, clean audio (no echo, no fan).
+- Look at the camera, not at a screen with the script. Practice until it sounds natural; do not read it.
+- What each person says: **who they are + what they did on Tridi**, in one sentence. Then, what Tridi is and why us.
+- 60 seconds is ~150 words in total.
 
-## Guion (borrador, ~140 palabras)
+## Script (draft, ~140 words)
 
-> **[CEO, TODO quién]** Hi, we're Tridi. We turn an ordinary phone video of a person into training data for humanoid robots.
+> **[CEO, TODO who]** Hi, we're Tridi. We turn an ordinary phone video of a person into training data for humanoid robots.
 >
 > **[Pastor]** I'm Pastor. I built the physics: our Unitree G1 robot in MuJoCo and how human motion maps onto its body.
 >
@@ -34,11 +34,11 @@ Transcribimos los 65 videos de aplicación públicos de 2022 a 2026 ([`research/
 >
 > **[CEO]** LLMs learned from the internet. Robots have no internet of motion. We built the whole pipeline in 36 hours at a hackathon in Caracas, and it's live. Now we want to make robots learn any motion from a video.
 
-`TODO(equipo)`: ajustar a quién es fundador de verdad, y reemplazar la última frase con lo más fuerte que tengamos el día de grabar (una conversación con un cliente, segundos de caminata).
+`TODO(team)`: adjust to who the founders really are, and replace the last sentence with the strongest thing we have on recording day (a conversation with a customer, seconds of walking).
 
-## Antes de grabar
+## Before recording
 
-- [ ] Fundadores y CEO decididos ([`founders.md`](founders.md))
-- [ ] Todos en el mismo lugar, o una videollamada grabada con todos en pantalla si no se puede (peor, pero vale)
-- [ ] 3 ensayos cronometrados
-- [ ] Subir a YouTube como **no listado** o directo al formulario, según lo que pida
+- [ ] Founders and CEO decided ([`founders.md`](founders.md))
+- [ ] Everyone in the same place, or a recorded video call with everyone on screen if that is not possible (worse, but acceptable)
+- [ ] 3 timed rehearsals
+- [ ] Upload to YouTube as **unlisted** or directly to the form, depending on what it asks for

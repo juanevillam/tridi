@@ -1,127 +1,127 @@
-# 🧊 Tridi: cómo funciona (contexto para el pitch)
+# 🧊 Tridi: how it works (context for the pitch)
 
-## La idea
+## The idea
 
-Grabas a una persona con el celular, sacamos su esqueleto 3D, se lo pasamos al robot (Unitree G1) y una red neuronal aprende a hacer ese movimiento con física real, sin caerse.
+You record a person with your phone, we extract their 3D skeleton, we pass it to the robot (Unitree G1) and a neural network learns to do that motion with real physics, without falling.
 
-**¿Por qué no copiar el video directo?** El video no tiene física: si el robot solo repite la pose, los pies patinan y se cae. El video le dice *qué* hacer; la física le enseña *cómo*.
+**Why not copy the video directly?** Video has no physics: if the robot only repeats the pose, its feet slide and it falls. The video tells it *what* to do; physics teaches it *how*.
 
-**¿Por qué no un LLM?** El LLM decide a dónde ir. Nuestra red decide cómo mover 29 motores 50 veces por segundo sin caerse: chiquita (265 KB) y rapidísima, corre en el navegador.
+**Why not an LLM?** The LLM decides where to go. Our network decides how to move 29 motors 50 times per second without falling: tiny (265 KB) and very fast, it runs in the browser.
 
-## El recorrido
+## The pipeline
 
-1️⃣ **Video → esqueleto 3D:** 33 puntos del cuerpo en 3D, 30 veces por segundo
-2️⃣ **Esqueleto → robot:** a las 29 articulaciones del G1 (3,2 cm de error)
-3️⃣ **Practica:** 64 robots simulados lo intentan millones de veces; ganan puntos si se parecen al humano sin caerse (aprendizaje por refuerzo)
-4️⃣ **4 mundos:** plano, piedras, resbaloso y viento. Hoy los usamos para probar; la caminata se entrenó solo en plano
-5️⃣ **Entrega:** el cerebro entrenado (ONNX) + el dataset de las pruebas
+1️⃣ **Video → 3D skeleton:** 33 body points in 3D, 30 times per second
+2️⃣ **Skeleton → robot:** onto the 29 joints of the G1 (3,2 cm error)
+3️⃣ **Practice:** 64 simulated robots try it millions of times; they earn points if they look like the human without falling (reinforcement learning)
+4️⃣ **4 worlds:** flat, rocks, slippery and wind. Today we use them for testing; the walk was trained only on flat ground
+5️⃣ **Delivery:** the trained brain (ONNX) + the dataset from the tests
 
-## Verdad hoy (no inflar)
+## Truth today (do not inflate)
 
-✅ Se para y aguanta la mayoría de los empujones de 250 N
-✅ Copia a una persona en vivo desde la cámara
-🟡 Caminar: sigue 3,5 s de 11,8 del clip, todavía no camina solo
-❌ No probado en un G1 real (siguiente paso)
+✅ It stands up and withstands most 250 N pushes
+✅ It copies a person live from the camera
+🟡 Walking: it follows 3,5 s of the 11,8 s clip, it does not walk on its own yet
+❌ Not tested on a real G1 (next step)
 
-**Escalera:** sin entrenar se cae en 1,1 s → 3 M pasos: 4,2 s → 10 M: 9,6 s → entrenado: 20 s de pie sin girar
-
----
-
-# 🔧 Parte técnica
-
-**Esqueleto:** YOLO11-pose + ByteTrack siguen a cada persona → MediaPipe Pose (heavy) da los 33 puntos 3D en metros → si YOLO y MediaPipe no coinciden, el cuadro se descarta → Savitzky-Golay (video) / One Euro (en vivo) quitan el temblor. Hay que grabar de perfil.
-
-**Retargeting:** cinemática inversa sobre el modelo MuJoCo del G1 (29 articulaciones, 33 kg). Sin cabeza ni dedos.
-
-**La red:** MLP 256 → 128 → 64 (ELU), actor-crítico (una decide los motores, otra estima qué tan bien va). ~70 mil parámetros. Entran 93 números (190 en imitación: suma la pose que viene en 0,1 y 0,25 s), salen 29 objetivos de motor. Decide cada 20 ms en < 1 ms con onnxruntime-web.
-
-**Entrenamiento:** PPO en MuJoCo (física a 250 Hz), 64 robots en paralelo en la CPU de una M2. Recompensa estilo DeepMimic: ángulos (0,5), pelvis (0,2), pies (0,15), velocidad (0,15), torso (0,1). Arranca en un instante al azar del clip y se corta si se aleja más de 0,6 m o se cae. Los mundos sortean fricción, masa, motores, viento y empujones en cada reinicio (domain randomization).
-
-**Después:** cada checkpoint se exporta a ONNX (la escalera) → `rollout.py` graba el dataset en los 4 mundos → `deliver.py` arma la entrega. Web y Python coinciden: diferencia máxima 3e-8.
+**Ladder:** untrained it falls in 1,1 s → 3 M steps: 4,2 s → 10 M: 9,6 s → trained: 20 s standing without turning
 
 ---
 
-# 🧠 La red en vivo: de la Mac al navegador
+# 🔧 Technical part
 
-**La idea:** lo que se ve en la web no es un video ni una animación inventada. Es la red real mientras aprende: cada 2 s la Mac le saca una foto y el navegador la dibuja en 3D.
+**Skeleton:** YOLO11-pose + ByteTrack track each person → MediaPipe Pose (heavy) gives the 33 3D points in meters → if YOLO and MediaPipe do not agree, the frame is discarded → Savitzky-Golay (video) / One Euro (live) remove the jitter. You have to record from the side.
 
-1️⃣ **La Mac entrena.** `data/serve.sh` levanta el servidor; al dar Entrenar, lanza PPO. Los logs quedan en `data/server_data/train/<id>/`
-2️⃣ **Foto cada 2 s** (`training/netlive.py`): toma la red tal como está (la misma que después sale en ONNX), le pasa los últimos 16 pasos de un robot y guarda qué hizo cada neurona, las 500 conexiones más fuertes por capa, cuánto cambió cada capa y las curvas de recompensa → `net.json`
-3️⃣ **El servidor la sirve** en `GET /train/{id}/net` (~25 KB con gzip)
-4️⃣ **Túnel de Cloudflare:** saca la Mac a internet. Su URL cambia, así que `serve.sh` la escribe en un gist y la web la lee de ahí
-5️⃣ **El navegador la pinta** con three.js (`web/src/netview.js`), pidiéndola cada 2 s
+**Retargeting:** inverse kinematics on the MuJoCo model of the G1 (29 joints, 33 kg). No head or fingers.
 
-**Qué se ve:**
-• Cada esfera es una neurona real: 190 entradas → 256 → 128 → 64 → 29 motores
-• Verde = se activa en positivo, azul = negativo
-• Las líneas son las conexiones más fuertes; las chispas, por donde pasa más señal ahora
-• Los 16 pasos se repiten en loop hasta que llega la foto siguiente, así se mueve sin saltos
+**The network:** MLP 256 → 128 → 64 (ELU), actor-critic (one decides the motors, the other estimates how well it is going). ~70 thousand parameters. 93 numbers go in (190 in imitation: it adds the pose coming at 0,1 and 0,25 s), 29 motor targets come out. It decides every 20 ms in < 1 ms with onnxruntime-web.
 
-**Límites:** va con hasta ~2 s de retraso; si la Mac o el túnel se apagan, la vista se congela; si falla la foto, el entrenamiento sigue igual.
+**Training:** PPO in MuJoCo (physics at 250 Hz), 64 robots in parallel on the CPU of an M2. DeepMimic-style reward: angles (0,5), pelvis (0,2), feet (0,15), velocity (0,15), torso (0,1). It starts at a random moment of the clip and stops if it drifts more than 0,6 m away or falls. The worlds randomize friction, mass, motors, wind and pushes on every reset (domain randomization).
 
-**Para el pitch:** "Es la red real mientras aprende. Cada 2 segundos la Mac le saca una foto y el navegador la dibuja: cuando cambian los pesos, cambia lo que ves."
+**After:** each checkpoint is exported to ONNX (the ladder) → `rollout.py` records the dataset in the 4 worlds → `deliver.py` builds the delivery. Web and Python agree: maximum difference 3e-8.
 
 ---
 
-# ❓ ¿Por qué no usamos Jev (TypeSafe AI)?
+# 🧠 The live network: from the Mac to the browser
 
-**Qué es Jev:** un modelo que toma el estado de un programa y responde preguntas tipadas: elegir entre opciones, dar un puntaje o un sí/no con probabilidad. Sirve para clasificar, enrutar y puntuar. Corre por API en la nube, en 70-500 ms.
+**The idea:** what you see on the web is not a video or a made-up animation. It is the real network while it learns: every 2 s the Mac takes a snapshot of it and the browser draws it in 3D.
 
-**Por qué no sirve para mover el robot:**
-• **Latencia:** el robot decide cada 20 ms. Jev tarda de 70 a 500 ms, más el viaje por internet: el robot ya se cayó antes de recibir la respuesta
-• **Tipo de salida:** Jev elige entre opciones discretas. Nosotros necesitamos 29 números continuos (el ángulo de cada motor), 50 veces por segundo
-• **No sabe de física:** nuestra red aprendió probando millones de veces en MuJoCo. Jev nunca sintió una caída
-• **Tiene que correr en el robot:** nuestra política pesa 265 KB, decide en menos de 1 ms y funciona sin internet
+1️⃣ **The Mac trains.** `data/serve.sh` starts the server; when you press Train, it launches PPO. The logs go to `data/server_data/train/<id>/`
+2️⃣ **Snapshot every 2 s** (`training/netlive.py`): it takes the network as it is (the same one that later comes out in ONNX), feeds it the last 16 steps of a robot and saves what each neuron did, the 500 strongest connections per layer, how much each layer changed and the reward curves → `net.json`
+3️⃣ **The server serves it** at `GET /train/{id}/net` (~25 KB with gzip)
+4️⃣ **Cloudflare tunnel:** exposes the Mac to the internet. Its URL changes, so `serve.sh` writes it to a gist and the web reads it from there
+5️⃣ **The browser draws it** with three.js (`web/src/netview.js`), requesting it every 2 s
 
-**Dónde sí encajaría:** arriba, en la capa que decide *qué* hacer: "¿este video sirve para entrenar?", "¿qué movimiento toca ahora?", "¿este episodio cuenta como caída?". Igual que el LLM: él decide a dónde ir, nuestra red lleva al robot sin caerse.
+**What you see:**
+• Each sphere is a real neuron: 190 inputs → 256 → 128 → 64 → 29 motors
+• Green = positive activation, blue = negative
+• The lines are the strongest connections; the sparks, where the most signal is flowing right now
+• The 16 steps repeat in a loop until the next snapshot arrives, so it moves without jumps
 
-**Para el pitch:** "Jev decide qué hacer en milisegundos; nuestra red mueve 29 motores en menos de uno. Son capas distintas y se complementan."
+**Limits:** it runs up to ~2 s behind; if the Mac or the tunnel shuts down, the view freezes; if the snapshot fails, training keeps going as normal.
+
+**For the pitch:** "It is the real network while it learns. Every 2 seconds the Mac takes a snapshot of it and the browser draws it: when the weights change, what you see changes."
 
 ---
 
-# ⚠️ Preguntas peligrosas (ensayar)
+# ❓ Why don't we use Jev (TypeSafe AI)?
 
-Estas son las que nos pueden hundir. Mejor decirlas nosotros primero que dejar que las diga el jurado.
+**What Jev is:** a model that takes the state of a program and answers typed questions: choose between options, give a score or a yes/no with a probability. It is useful to classify, route and score. It runs through an API in the cloud, in 70-500 ms.
 
-## 🔥 Las que más duelen
+**Why it does not work for moving the robot:**
+• **Latency:** the robot decides every 20 ms. Jev takes 70 to 500 ms, plus the round trip over the internet: the robot has already fallen before it gets the answer
+• **Output type:** Jev chooses between discrete options. We need 29 continuous numbers (the angle of each motor), 50 times per second
+• **It knows nothing about physics:** our network learned by trying millions of times in MuJoCo. Jev never felt a fall
+• **It has to run on the robot:** our policy weighs 265 KB, decides in less than 1 ms and works without internet
 
-**"El robot no camina."**
-Es verdad y lo decimos primero. Hoy la caminata sigue 3,5 s de un clip de 11,8. Lo que sí funciona es la cadena entera: video → esqueleto → robot → entrenamiento → entrega. Falta que la política aguante el clip completo, y eso es cuestión de más entrenamiento.
+**Where it would fit:** above, in the layer that decides *what* to do: "is this video good for training?", "which motion comes next?", "does this episode count as a fall?". Same as the LLM: it decides where to go, our network carries the robot there without falling.
 
-**"La política que se para no usa el video para nada."**
-La más peligrosa. Es verdad: aprende a pararse de una recompensa, no de un clip. Pero es la base de todo: un robot que no sabe equilibrarse no puede imitar nada. Primero aprende a no caerse, después a moverse como la persona.
+**For the pitch:** "Jev decides what to do in milliseconds; our network moves 29 motors in less than one. They are different layers and they complement each other."
 
-**"¿Esto funciona en un G1 real?"**
-No lo hemos probado. En simulación no modelamos el retardo de los motores ni el ruido de los sensores, que es justo lo que cambia en el robot real. Entregamos en ONNX, el formato que corre un robot, así que probarlo es el siguiente paso.
+---
 
-## 🔧 Técnicas
+# ⚠️ Dangerous questions (rehearse)
 
-**"¿Qué es suyo, si todo es MuJoCo, MediaPipe y PyTorch?"**
-Las piezas son estándar; la cadena es nuestra. Elegir y seguir a una persona entre varias, reconstruir por dónde camina (MediaPipe no lo da), pasarlo al G1, la recompensa de imitación y que la web y Python den exactamente lo mismo.
+These are the ones that can sink us. Better that we say them first than let the judges say them.
 
-**"¿Por qué hablan de piedras y viento?"**
-Porque ahí probamos al robot: un robot que solo vio piso perfecto no sirve en la calle. Ojo: la caminata se entrenó solo en piso plano. Entrenarla también en los 4 mundos es lo que sigue.
+## 🔥 The ones that hurt most
 
-## 🥊 Competencia
+**"The robot does not walk."**
+It is true and we say it first. Today the walk follows 3,5 s of an 11,8 s clip. What does work is the whole pipeline: video → skeleton → robot → training → delivery. What is missing is a policy that holds the full clip, and that is a matter of more training.
 
-**"Ultimate Bots Studio ya hace video a robot."**
-Sí, pero usan una política ya hecha de NVIDIA. Nosotros entrenamos una política nueva por cada video, y entregamos esa política más el dataset.
+**"The standing policy does not use the video at all."**
+The most dangerous one. It is true: it learns to stand from a reward, not from a clip. But it is the base of everything: a robot that cannot balance cannot imitate anything. First it learns not to fall, then to move like the person.
 
-**"VideoMimic lo hizo en 2025."**
-VideoMimic es un paper de investigación con un robot de laboratorio. Nosotros lo convertimos en un producto que cualquiera usa desde el navegador.
+**"Does this work on a real G1?"**
+We have not tested it. In simulation we do not model motor delay or sensor noise, which is exactly what changes on the real robot. We deliver in ONNX, the format a robot runs, so testing it is the next step.
 
-**"AMASS es gratis y es mocap limpio."**
-Pero tiene pocos movimientos, y LAFAN1 o EgoDex no se pueden usar comercialmente. El video tiene todos los movimientos del mundo. Esa ventaja pesa cuando la imitación funcione bien.
+## 🔧 Technical
 
-## 💰 Negocio
+**"What is yours, if everything is MuJoCo, MediaPipe and PyTorch?"**
+The pieces are standard; the pipeline is ours. Picking and tracking one person among several, reconstructing where they walk (MediaPipe does not give that), transferring it to the G1, the imitation reward, and making the web and Python give exactly the same result.
 
-**"¿Los datos son suyos?"**
-Los videos de YouTube los usamos para probar y demostrar. Para vender hacen falta videos propios o con licencia, y lo sabemos.
+**"Why do you talk about rocks and wind?"**
+Because that is where we test the robot: a robot that has only seen a perfect floor is useless on the street. Careful: the walk was trained only on flat ground. Training it in the 4 worlds as well is what comes next.
 
-**"¿Cuánto cuesta producir esto?"**
-No es cero: no pagamos por grabar, pero sí el cómputo, unos 30-70 min de laptop por política. En GPU en la nube serían minutos.
+## 🥊 Competition
 
-**"¿Qué venden?"** (en menos de 10 s)
-"Convertimos video común en data y cerebros entrenados para robots humanoides."
+**"Ultimate Bots Studio already does video to robot."**
+Yes, but they use a ready-made NVIDIA policy. We train a new policy for each video, and we deliver that policy plus the dataset.
 
-**Regla:** si no sabemos algo, decimos "no lo sabemos todavía". Inventar nos cuesta toda la credibilidad.
+**"VideoMimic did it in 2025."**
+VideoMimic is a research paper with a lab robot. We turn it into a product anyone can use from the browser.
+
+**"AMASS is free and it is clean mocap."**
+But it has few motions, and LAFAN1 or EgoDex cannot be used commercially. Video has every motion in the world. That advantage matters once imitation works well.
+
+## 💰 Business
+
+**"Is the data yours?"**
+We use YouTube videos to test and demonstrate. To sell we need our own or licensed videos, and we know it.
+
+**"How much does it cost to produce this?"**
+It is not zero: we do not pay to record, but we do pay for compute, about 30-70 min of laptop time per policy. On a cloud GPU it would be minutes.
+
+**"What do you sell?"** (in less than 10 s)
+"We turn ordinary video into data and trained brains for humanoid robots."
+
+**Rule:** if we do not know something, we say "we do not know yet". Making things up costs us all our credibility.

@@ -1,95 +1,95 @@
-# Robot Explorador Autónomo — Integración Sim-to-Real con Tridi (Lab 3)
+# Autonomous Explorer Robot — Sim-to-Real Integration with Tridi (Lab 3)
 
-**Autores del robot:** Luigi D'Aquaro / Jorge Younes  
-**Integración Sim-to-Real y Policy 50 Hz:** Tridi (`luigi-lab3.onnx`)
+**Robot authors:** Luigi D'Aquaro / Jorge Younes  
+**Sim-to-Real integration and 50 Hz Policy:** Tridi (`luigi-lab3.onnx`)
 
 ---
 
-## 📦 Qué incluye esta carpeta
+## 📦 What this folder includes
 
-1. **`robot_gestos/robot_gestures.ino` (EL ARCHIVO PRINCIPAL):**
-   - Es el código final que ya tiene cargado tu Arduino UNO ahorita mismo.
-   - Incluye la **policy neuronal de Tridi corriendo a 50 Hz (cada 20 ms)** en C nativo (`pasoPolicyTridi()`), control diferencial suave por PWM en las dos ruedas (`L298N`), y evasión de obstáculos en lazo cerrado en 4 etapas (freno activo en seco → reversa → giro de 90° → verificación de camino libre).
-   - **No requiere instalar ninguna librería externa** (usa solo `<Wire.h>` y `<math.h>` que ya vienen con Arduino IDE).
+1. **`robot_gestos/robot_gestures.ino` (THE MAIN FILE):**
+   - It is the final code your Arduino UNO already has loaded right now.
+   - It includes **Tridi's neural policy running at 50 Hz (every 20 ms)** in native C (`pasoPolicyTridi()`), smooth differential PWM control on both wheels (`L298N`), and closed-loop obstacle avoidance in 4 stages (hard active brake → reverse → 90° turn → clear-path check).
+   - **It does not require installing any external library** (it only uses `<Wire.h>` and `<math.h>`, which already come with the Arduino IDE).
 2. **`robot_gestos_original/robot_gestures_original.ino`:**
-   - Respaldo exacto de tu código original antes de los cambios.
-3. **`tridi_policy/luigi-lab3.onnx` y `luigi-lab3.json`:**
-   - El archivo binario `.onnx` de la red neuronal exportada por Tridi (`obs_dim = 15`, `nu = 2` motores a `20.94 rad/s = 200 RPM`) y sus metadatos.
+   - Exact backup of your original code before the changes.
+3. **`tridi_policy/luigi-lab3.onnx` and `luigi-lab3.json`:**
+   - The binary `.onnx` file of the neural network exported by Tridi (`obs_dim = 15`, `nu = 2` motors at `20.94 rad/s = 200 RPM`) and its metadata.
 4. **`simulacion_mujoco/` (`luigi.xml`, `scene.xml`, `assets/*.stl`):**
-   - El gemelo digital físico en MuJoCo armado con las 6 piezas STL de tu CAD.
+   - The physical digital twin in MuJoCo built from the 6 STL parts of your CAD.
 
 ---
 
-## 🔍 Diagnóstico electrónico importante de tu robot físico (para tu informe de Lab 3)
+## 🔍 Important electronic diagnosis of your physical robot (for your Lab 3 report)
 
-Al medir en vivo los pines de tu Arduino UNO por USB encontramos **2 detalles de hardware clave** que explican por qué fallaban las librerías estándar:
+By measuring the pins of your Arduino UNO live over USB we found **2 key hardware details** that explain why the standard libraries failed:
 
-1. **Tu sensor `APDS-9960` (módulo morado) tiene `Chip ID = 0x9E`:**
-   - La librería oficial `SparkFun_APDS9960` solo acepta `0xAB` o `0x9C` (e incluso poniendo el parche común `0xA8` seguía rechazándolo porque tu chip responde `0x9E` en el registro `0x92`). Por eso `apds.init()` devolvía `false` y apagaba el sensor.
-   - **Solución implementada:** En `robot_gestures.ino` inicializamos el `APDS-9960` escribiendo directamente sus registros I2C en la dirección `0x39` (`writeApdsReg` / `readApdsReg`) en modo **Radar Infrarrojo continuo (`40 Hz`, sin gestos bloqueantes)** y con `Wire.setWireTimeout(3000, true)` para que el bus I2C jamás pueda congelar el Arduino.
-   - Al encender el robot, durante los primeros `150 ms` mide automáticamente el reflejo infrarrojo del aire libre (`baseProxIr`, aprox. `18–20`) y fija el umbral de disparo en `baseProxIr + 8`. Apenas acercas la mano o se acerca a un mueble/sofá, el valor sube por encima del umbral y dispara la maniobra de esquive.
-2. **Lectura no bloqueante del `HC-SR04` (`TRIG = A0, ECHO = A1`):**
-   - En vez de usar `pulseIn()` (que detiene el procesador hasta `47.1 ms` cuando no hay eco cercano y congela el control de los motores), configuramos la **interrupción por cambio de pin del ATmega328P (`ISR(PCINT1_vect)` sobre `A1`)**. Así mide los ecos ultrasónicos en segundo plano en `0.01 ms` sin frenar jamás el ciclo de `50 Hz` de la red.
+1. **Your `APDS-9960` sensor (purple module) has `Chip ID = 0x9E`:**
+   - The official `SparkFun_APDS9960` library only accepts `0xAB` or `0x9C` (and even with the common `0xA8` patch it still rejected it, because your chip answers `0x9E` in register `0x92`). That is why `apds.init()` returned `false` and turned the sensor off.
+   - **Implemented solution:** In `robot_gestures.ino` we initialize the `APDS-9960` by writing its I2C registers directly at address `0x39` (`writeApdsReg` / `readApdsReg`) in **continuous Infrared Radar mode (`40 Hz`, no blocking gestures)** and with `Wire.setWireTimeout(3000, true)` so the I2C bus can never freeze the Arduino.
+   - When the robot turns on, during the first `150 ms` it automatically measures the infrared reflection of open air (`baseProxIr`, approx. `18–20`) and sets the trigger threshold at `baseProxIr + 8`. As soon as you bring your hand close or it gets close to a piece of furniture/sofa, the value rises above the threshold and triggers the avoidance maneuver.
+2. **Non-blocking reading of the `HC-SR04` (`TRIG = A0, ECHO = A1`):**
+   - Instead of using `pulseIn()` (which stops the processor for up to `47.1 ms` when there is no nearby echo and freezes motor control), we set up the **ATmega328P pin-change interrupt (`ISR(PCINT1_vect)` on `A1`)**. That way it measures the ultrasonic echoes in the background in `0.01 ms` without ever slowing down the network's `50 Hz` loop.
 
 ---
 
-## 🛠️ PARTE 1: Cómo cargarlo o modificarlo TÚ SOLO (Sin IA)
+## 🛠️ PART 1: How to load or modify it ON YOUR OWN (Without AI)
 
-### Cómo subir el código desde tu computadora (Windows o Mac)
-1. Abre **Arduino IDE**.
-2. Ve a **File → Open...** y abre el archivo **`robot_gestos/robot_gestures.ino`**.
-3. **Apaga el switch negro de la protoboard (`O`)** y conecta el robot por cable USB a tu computadora.
-4. En Arduino IDE selecciona:
+### How to upload the code from your computer (Windows or Mac)
+1. Open **Arduino IDE**.
+2. Go to **File → Open...** and open the file **`robot_gestos/robot_gestures.ino`**.
+3. **Turn off the black switch on the breadboard (`O`)** and connect the robot to your computer with a USB cable.
+4. In Arduino IDE select:
    - **Tools → Board → Arduino AVR Boards → Arduino Uno**
-   - **Tools → Port →** el puerto USB de tu Arduino (`COM3`/`COM4` en Windows o `/dev/cu.usbserial-...` en Mac).
-5. Haz clic en el botón **Upload (`→`, flecha arriba a la izquierda)** y espera a que diga **Done uploading**.
-6. **Prueba en la mesa antes de soltarlo:** Con el cable USB aún conectado y el switch en `O`, acerca tu mano a `5–10 cm` frente al sensor morado: verás que **se enciende el LED naranja (`L`, pin 13)** en la placa del Arduino UNO.
-7. Desconecta el cable USB, pon el robot en el piso y pasa el switch negro a **`I` (encendido)**:
-   - El LED parpadea **2 segundos** mientras está quieto (para darte tiempo de soltarlo).
-   - Luego arranca solo con la policy de Tridi y esquiva cualquier obstáculo.
+   - **Tools → Port →** your Arduino's USB port (`COM3`/`COM4` on Windows or `/dev/cu.usbserial-...` on Mac).
+5. Click the **Upload (`→`, arrow at the top left)** button and wait until it says **Done uploading**.
+6. **Test it on the table before letting it go:** With the USB cable still connected and the switch on `O`, bring your hand to `5–10 cm` in front of the purple sensor: you will see **the orange LED (`L`, pin 13) turn on** on the Arduino UNO board.
+7. Disconnect the USB cable, put the robot on the floor and move the black switch to **`I` (on)**:
+   - The LED blinks for **2 seconds** while it stays still (to give you time to let it go).
+   - Then it starts on its own with Tridi's policy and avoids any obstacle.
 
-### Parámetros que puedes ajustar fácil arriba en `robot_gestures.ino` (líneas 29–49)
-Si quieres que detecte obstáculos desde más lejos, gire más grados o vaya más rápido/lento, solo cambia estos números al inicio del archivo y vuelve a darle **Upload**:
+### Parameters you can easily adjust at the top of `robot_gestures.ino` (lines 29–49)
+If you want it to detect obstacles from farther away, turn more degrees or go faster/slower, just change these numbers at the start of the file and press **Upload** again:
 
-- **Sensibilidad del sensor frontal (línea 149):**
+- **Front sensor sensitivity (line 149):**
   ```cpp
   umbralProxPeligro = baseProxIr + 8;
   ```
-  - Si quieres que detecte la mano/muebles **desde más lejos** (más sensible), cámbialo a `baseProxIr + 5`.
-  - Si en un salón muy iluminado esquiva solo sin que haya nada enfrente, cámbialo a `baseProxIr + 12`.
-- **Duración del retroceso y del giro al esquivar (líneas 45–47):**
+  - If you want it to detect the hand/furniture **from farther away** (more sensitive), change it to `baseProxIr + 5`.
+  - If in a very bright room it avoids on its own with nothing in front, change it to `baseProxIr + 12`.
+- **Duration of the reverse and the turn when avoiding (lines 45–47):**
   ```cpp
-  const unsigned long T_FRENO_SECO = 160;   // ms de freno inverso en seco
-  const unsigned long T_FIN_RETRO  = 780;   // ms totales hasta terminar de retroceder
-  const unsigned long T_FIN_GIRO   = 1460;  // ms totales hasta terminar de girar (~90°)
+  const unsigned long T_FRENO_SECO = 160;   // ms of hard reverse braking
+  const unsigned long T_FIN_RETRO  = 780;   // total ms until it finishes reversing
+  const unsigned long T_FIN_GIRO   = 1460;  // total ms until it finishes turning (~90°)
   ```
-  - Si en el piso de la universidad quieres que **gire más ángulo** al esquivar, sube `T_FIN_GIRO` de `1460` a `1650`.
-  - Si quieres que **retroceda más distancia**, sube `T_FIN_RETRO` de `780` a `1000` (y `T_FIN_GIRO` a `1680`).
+  - If on the university floor you want it to **turn a wider angle** when avoiding, raise `T_FIN_GIRO` from `1460` to `1650`.
+  - If you want it to **reverse a longer distance**, raise `T_FIN_RETRO` from `780` to `1000` (and `T_FIN_GIRO` to `1680`).
 
 ---
 
-## 🤖 PARTE 2: Prompt listo para usar CON IA (Claude / ChatGPT / Cursor)
+## 🤖 PART 2: Ready-to-use prompt WITH AI (Claude / ChatGPT / Cursor)
 
-Si quieres pedirle a una IA (Claude, ChatGPT, etc.) que le agregue funciones nuevas o cambie el comportamiento del robot **sin que te dañe lo que ya funciona**, cópiale y pégale exactamente este prompt junto con el archivo `robot_gestures.ino`:
+If you want to ask an AI (Claude, ChatGPT, etc.) to add new features or change the robot's behavior **without breaking what already works**, copy and paste exactly this prompt together with the `robot_gestures.ino` file:
 
 ```text
-Actúa como un ingeniero experto en sistemas embebidos (Arduino UNO / ATmega328P) y robótica móvil Sim-to-Real.
+Act as an expert engineer in embedded systems (Arduino UNO / ATmega328P) and Sim-to-Real mobile robotics.
 
-Aquí tienes el archivo `robot_gestures.ino` que actualmente corre y funciona perfecto en mi robot físico de dos ruedas diferenciales.
+Here is the `robot_gestures.ino` file that currently runs and works perfectly on my physical two-wheel differential robot.
 
-CONTEXTO CRÍTICO DE HARDWARE QUE NO DEBES ROMPER:
-1. Pines del puente H L298N:
-   - Motor izquierdo: ENA = D5 (PWM), IN1 = D7, IN2 = D8
-   - Motor derecho:   ENB = D6 (PWM), IN3 = D9, IN4 = D10
-   - Motores amarillos TT con reductora (200 RPM = 20.94 rad/s max). Su zona muerta por fricción estática en el piso es PWM < 115, por lo que `radsToPwm()` mapea [1.2 .. 20.94] rad/s al rango efectivo PWM [115 .. 200].
-2. Sensor frontal I2C APDS-9960 (SDA = A4, SCL = A5, dirección I2C = 0x39):
-   - ¡MUY IMPORTANTE!: Mi módulo físico APDS-9960 tiene Chip ID = 0x9E (registro 0x92). NO uses la librería `SparkFun_APDS9960` porque su `.init()` rechaza el ID 0x9E y además `readGesture()` tiene un `while(1)` bloqueante.
-   - Mantén siempre la inicialización y lectura directa por registros I2C (`writeApdsReg` / `readApdsReg` sobre 0x39) con `Wire.setWireTimeout(3000, true)` y lectura del registro `PDATA` (0x9C) cada 25 ms con auto-calibración de `baseProxIr` al arrancar.
-3. Sensor ultrasónico HC-SR04 (TRIG = A0, ECHO = A1):
-   - Se lee de forma NO bloqueante mediante la interrupción `ISR(PCINT1_vect)` en `A1` (`PCINT9`) disparando `TRIG` cada 70 ms solo cuando `ECHO == LOW` (porque cuando no hay eco su timeout interno dura 47.1 ms; jamás uses `pulseIn()` bloqueante).
-4. Cerebro autónomo (`pasoPolicyTridi()` a 50 Hz = cada 20 ms):
-   - Ejecuta la policy exportada de Tridi (`luigi-lab3.onnx`): integra la odometría `thetaL` y `thetaR`, evalúa el oscilador diferencial suave `phase = 0.11 * (thetaL + thetaR)` y, cuando `hayObstaculo()` se activa (por IR o por ultrasonido), ejecuta la maniobra de esquive en 4 etapas en lazo cerrado (freno activo en seco -230 PWM -> reversa -> giro sobre su eje -> verificación de despeje `caminoLibreTrasGiro()`).
+CRITICAL HARDWARE CONTEXT THAT YOU MUST NOT BREAK:
+1. L298N H-bridge pins:
+   - Left motor:  ENA = D5 (PWM), IN1 = D7, IN2 = D8
+   - Right motor: ENB = D6 (PWM), IN3 = D9, IN4 = D10
+   - Yellow TT gear motors (200 RPM = 20.94 rad/s max). Their dead zone from static friction on the floor is PWM < 115, so `radsToPwm()` maps [1.2 .. 20.94] rad/s to the effective PWM range [115 .. 200].
+2. Front I2C sensor APDS-9960 (SDA = A4, SCL = A5, I2C address = 0x39):
+   - VERY IMPORTANT!: My physical APDS-9960 module has Chip ID = 0x9E (register 0x92). Do NOT use the `SparkFun_APDS9960` library, because its `.init()` rejects ID 0x9E and also `readGesture()` has a blocking `while(1)`.
+   - Always keep the direct I2C register initialization and reading (`writeApdsReg` / `readApdsReg` on 0x39) with `Wire.setWireTimeout(3000, true)` and reading of the `PDATA` register (0x9C) every 25 ms with auto-calibration of `baseProxIr` at startup.
+3. HC-SR04 ultrasonic sensor (TRIG = A0, ECHO = A1):
+   - It is read in a NON-blocking way through the `ISR(PCINT1_vect)` interrupt on `A1` (`PCINT9`), firing `TRIG` every 70 ms only when `ECHO == LOW` (because when there is no echo its internal timeout lasts 47.1 ms; never use blocking `pulseIn()`).
+4. Autonomous brain (`pasoPolicyTridi()` at 50 Hz = every 20 ms):
+   - It runs Tridi's exported policy (`luigi-lab3.onnx`): it integrates the `thetaL` and `thetaR` odometry, evaluates the smooth differential oscillator `phase = 0.11 * (thetaL + thetaR)` and, when `hayObstaculo()` triggers (by IR or by ultrasound), runs the closed-loop 4-stage avoidance maneuver (hard active brake -230 PWM -> reverse -> turn in place -> clearance check `caminoLibreTrasGiro()`).
 
-Conservando intactas estas reglas de hardware, ayúdame a hacer el siguiente cambio en `robot_gestures.ino`:
-[ESCRIBE AQUÍ LO QUE QUIERAS CAMBIAR O AGREGAR]
+Keeping these hardware rules intact, help me make the following change in `robot_gestures.ino`:
+[WRITE HERE WHAT YOU WANT TO CHANGE OR ADD]
 ```

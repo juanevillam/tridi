@@ -1,28 +1,28 @@
-# Bitácora: Sync de skills de auditoría desde portafolio + estrategia P&ID ZAKA
+# Session log: Sync of audit skills from the portfolio + ZAKA P&ID strategy
 
-- **Persona:** Juan (`@juanevillam`)
-- **Rama:** `juan/sync-portfolio-skills`
-- **Fecha:** 2026-11-24 17:07
+- **Person:** Juan (`@juanevillam`)
+- **Branch:** `juan/sync-portfolio-skills`
+- **Date:** 2026-11-24 17:07
 
-## Qué se hizo
+## What was done
 
-1. **Sync local con `origin/main`:** Fast-forward de `main` (`aaedfbd..5671dc3`) trayendo el flujo comercial de 2 pasos de `#/assembler` de Pastor (`.dxf` + `.pdf` vectorial, 6 muestras `AC1009` en `data/pid_samples/`, FDS + `.csv` I/O + `.scl`/`.L5K`) y el `ROADMAP.md` actualizado.
-2. **Actualización de la suite de auditorías de Tridi desde `~/Code/portfolio` (post-freeze nov 2026):**
-   - Nueva skill **`tridi-motion-audit`** (portada de `portfolio-motion-audit`): Frame-0 stalls, capas `backdrop-filter`/`blur()` ocultas, propiedades no compositadas, `rAF`/`ResizeObserver` y `prefers-reduced-motion`.
-   - **`tridi-a11y-audit`**: añadido `inert` + `aria-hidden="true"` en capas cubiertas/modales, orden estricto de `Escape` y `aria-busy="true"` + `role="status"` en procesos largos (P&ID / video / WASM).
-   - **`tridi-release-audit`**: añadida verificación de favicons/Search Console/`security.txt` y gate de delta audits pendientes.
-   - **`tridi-quality`**, **`docs/audit-playbook.md`** y **`AGENTS.md`**: actualizados al sistema de **9 comandos** e incorporada la **Regla Obligatoria de Pre-Commit Delta Audit** (matriz Archivo → Skill para re-ejecutar solo el delta de las skills afectadas sobre `git diff --name-only` antes de cada commit tras cambios aprobados).
-   - Espejado byte-a-byte en `.agents/skills/`, `.claude/skills/` y `.claude/commands/`.
+1. **Local sync with `origin/main`:** Fast-forward of `main` (`aaedfbd..5671dc3`), bringing in Pastor's 2-step commercial flow for `#/assembler` (`.dxf` + vector `.pdf`, 6 `AC1009` samples in `data/pid_samples/`, FDS + `.csv` I/O + `.scl`/`.L5K`) and the updated `ROADMAP.md`.
+2. **Update of the Tridi audit suite from `~/Code/portfolio` (post-freeze Nov 2026):**
+   - New skill **`tridi-motion-audit`** (ported from `portfolio-motion-audit`): Frame-0 stalls, hidden `backdrop-filter`/`blur()` layers, non-composited properties, `rAF`/`ResizeObserver`, and `prefers-reduced-motion`.
+   - **`tridi-a11y-audit`**: added `inert` + `aria-hidden="true"` on covered layers/modals, strict `Escape` order, and `aria-busy="true"` + `role="status"` on long processes (P&ID / video / WASM).
+   - **`tridi-release-audit`**: added checks for favicons/Search Console/`security.txt` and a gate for pending delta audits.
+   - **`tridi-quality`**, **`docs/audit-playbook.md`** and **`AGENTS.md`**: updated to the **9-command** system and added the **Mandatory Pre-Commit Delta Audit Rule** (File → Skill matrix to re-run only the delta of the affected skills over `git diff --name-only` before each commit after approved changes).
+   - Mirrored byte-for-byte in `.agents/skills/`, `.claude/skills/` and `.claude/commands/`.
 
-3. **Ship de skills (`PR #42`) y Delta Audit en `#/assembler` (`juan/assembler-delta-audit`):**
-   - Mergeado `PR #42` a `main` vía `scripts/ship.sh`.
-   - Aplicados Batch 1 + 2 + 3 del delta audit (`craft` + `motion` + `parity` + `a11y`) sobre `web/src/screens/assembler.js`, `assembler.css` y `strings/assembler.js`:
-     - Accesibilidad por teclado en dropzone y cargas `.stl`/`.ino` (`.asm-sr-input` + `:focus-within`), `aria-busy="true"` + `try/catch` en `loadFile`, `role="tab"` + `aria-label` bilingüe en tablists/SVGs/`<select>`, y botón Copy con restauración automática sin romper i18n.
-     - Ticker 2D optimizado: reutiliza `currentDag` cacheado (cero re-parseo del `.dxf` cada 900 ms) y pausa en `document.hidden` o `prefers-reduced-motion: reduce`.
-     - Tokens CSS migrados a `--ink`/`--ink-soft`/`--muted`/`--bg`/`--hover`/`--dur-micro`, chevron rotatorio en `<details>`, padding móvil `< 600px`, bloque `@media (prefers-reduced-motion: reduce)`, paridad ES/EN en Modo CAD y limpieza de 18 llaves i18n huérfanas (`assembler.js` `41.91 kB` → `40.79 kB`).
-   - Verificado: `npm --prefix web run check` (`697` claves, `469` lookups OK) y `npm --prefix web run build` (`799 ms`).
+3. **Ship of the skills (`PR #42`) and Delta Audit on `#/assembler` (`juan/assembler-delta-audit`):**
+   - Merged `PR #42` into `main` via `scripts/ship.sh`.
+   - Applied Batches 1 + 2 + 3 of the delta audit (`craft` + `motion` + `parity` + `a11y`) to `web/src/screens/assembler.js`, `assembler.css` and `strings/assembler.js`:
+     - Keyboard accessibility on the dropzone and the `.stl`/`.ino` uploads (`.asm-sr-input` + `:focus-within`), `aria-busy="true"` + `try/catch` in `loadFile`, `role="tab"` + bilingual `aria-label` on tablists/SVGs/`<select>`, and a Copy button with automatic restore that does not break i18n.
+     - Optimized 2D ticker: reuses the cached `currentDag` (zero re-parsing of the `.dxf` every 900 ms) and pauses on `document.hidden` or `prefers-reduced-motion: reduce`.
+     - CSS tokens migrated to `--ink`/`--ink-soft`/`--muted`/`--bg`/`--hover`/`--dur-micro`, rotating chevron on `<details>`, mobile padding `< 600px`, a `@media (prefers-reduced-motion: reduce)` block, ES/EN parity in CAD Mode, and cleanup of 18 orphan i18n keys (`assembler.js` `41.91 kB` → `40.79 kB`).
+   - Verified: `npm --prefix web run check` (`697` keys, `469` lookups OK) and `npm --prefix web run build` (`799 ms`).
 
-## Qué sigue
+## Next
 
-- Confirmar si hacemos `scripts/ship.sh` de `juan/assembler-delta-audit` a `main`.
-- Definir con Juan qué pantalla del producto mejorar primero (`#/simulations`, `#/assembler`, `#/live`, `#/upload` o `#/delivery`).
+- Confirm whether we run `scripts/ship.sh` from `juan/assembler-delta-audit` to `main`.
+- Decide with Juan which product screen to improve first (`#/simulations`, `#/assembler`, `#/live`, `#/upload` or `#/delivery`).

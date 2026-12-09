@@ -1,60 +1,60 @@
-# Fundadores
+# Founders
 
-> **Hoy (9 dic 2026):** Pastor, Juan y Ale. César aplicó a YC W27 como fundador y dejó el equipo en noviembre. Esta página es el borrador previo a W27; lo enviado está en [`yc-w27-reference.md`](yc-w27-reference.md).
+> **Today (Dec 9, 2026):** Pastor, Juan and Ale. César applied to YC W27 as a founder and left the team in November. This page is the draft from before W27; what was sent is in [`yc-w27-reference.md`](yc-w27-reference.md).
 
-**Primera decisión, y bloquea todo lo demás:** quiénes aplican como fundadores de Tridi. YC pregunta cuánto tiempo dedica cada uno, y un fundador que no se va a dedicar full-time si entramos es una bandera roja. Mejor tres comprometidos que cuatro a medias.
+**First decision, and it blocks everything else:** who applies as a founder of Tridi. YC asks how much time each person commits, and a founder who will not go full-time if we get in is a red flag. Better three committed than four halfway.
 
-| Persona | GitHub | Qué hizo en Tridi | Commits en el hack | ¿Fundador? | ¿Full-time si entramos? | Ciudad |
+| Person | GitHub | What they did on Tridi | Commits in the hack | Founder? | Full-time if we get in? | City |
 | --- | --- | --- | --- | --- | --- | --- |
-| Juan Villa | @juanevillam | Video → esqueleto 3D (`data/`), entrenamiento e imitación (`training/`), servidor de video, buena parte de la web y el flujo del equipo | 80 | TODO | TODO | Barquisimeto `TODO: confirmar` |
-| Pastor José Jiménez Lucena | @torpass | Física: G1 en MuJoCo, retargeting, mundos, primera política de pie (`physics/`, `training/`). Venía de su MVP "Sombra" | 28 | TODO | TODO | TODO |
-| César Martinez | @cisorm | Experiencia web de la simulación (`web/`) | 29 | TODO | TODO | TODO |
-| Ale Hernandez | @alehernandezt | Estrategia, producto, pitch y guion (no programa) | 10 | TODO | TODO | TODO |
+| Juan Villa | @juanevillam | Video → 3D skeleton (`data/`), training and imitation (`training/`), video server, a good part of the web and the team workflow | 80 | TODO | TODO | Barquisimeto `TODO: confirm` |
+| Pastor José Jiménez Lucena | @torpass | Physics: G1 in MuJoCo, retargeting, worlds, first standing policy (`physics/`, `training/`). Came from his "Sombra" MVP | 28 | TODO | TODO | TODO |
+| César Martinez | @cisorm | Web experience of the simulation (`web/`) | 29 | TODO | TODO | TODO |
+| Ale Hernandez | @alehernandezt | Strategy, product, pitch and script (does not code) | 10 | TODO | TODO | TODO |
 
-Los commits no miden el trabajo (Ale hizo el pitch, que no deja commits): sirven para responder "quién escribe código".
+Commits do not measure the work (Ale made the pitch, which leaves no commits): they help answer "who writes code".
 
-## Lo que YC mira en el equipo
+## What YC looks at in the team
 
-- **Que haya fundadores técnicos que construyen.** Lo tenemos: el producto entero lo hicimos nosotros en 36 horas.
-- **Que se conozcan de antes y hayan trabajado juntos.** `TODO(equipo)`: ¿cómo se conocieron? ¿desde cuándo? Contarlo en una frase.
-- **Un CEO claro.** Alguien habla primero en el video y en la entrevista. `TODO(equipo)`: decidir quién.
-- **Compromiso.** Si alguno tiene empleo o empresa, decir qué pasa con eso si entramos.
-- **Velocidad y determinación.** Cosas difíciles que cada uno hizo, con números.
+- **Technical founders who build.** We have it: we made the whole product ourselves in 36 hours.
+- **That they knew each other before and have worked together.** `TODO(team)`: how did you meet? Since when? Say it in one sentence.
+- **A clear CEO.** Someone speaks first in the video and in the interview. `TODO(team)`: decide who.
+- **Commitment.** If anyone has a job or a company, say what happens to it if we get in.
+- **Speed and determination.** Hard things each person did, with numbers.
 
-## Perfil de cada uno (para el formulario)
+## Each person's profile (for the form)
 
-El formulario pide a cada fundador: educación, trabajos, LinkedIn, y una respuesta a algo como *"Please tell us about the most impressive thing you've built or achieved"* y *"Tell us about a time you most successfully hacked some (non-computer) system to your advantage"*. Escribirlas en inglés, concretas, con números.
+The form asks each founder for: education, jobs, LinkedIn, and an answer to something like *"Please tell us about the most impressive thing you've built or achieved"* and *"Tell us about a time you most successfully hacked some (non-computer) system to your advantage"*. Write them in English, concrete, with numbers.
 
 ### Juan
 
-- Educación: `TODO`
-- Trabajo: `TODO`
-- Empresa actual: **Sálvalo**, marketplace de packs de comida de comercios a menor precio, en piloto en Barquisimeto y Cabudare, con app en las tiendas (iOS y Android) y web; con Abrahan `TODO: confirmar roles`. `TODO: métricas del piloto (comercios, packs, usuarios)`. También **Tripealo** `TODO: qué es`.
-- Otros: apps propias publicadas (`juanevillam.com`), `TODO`.
-- Lo más impresionante: `TODO`. Candidatos: llevar Sálvalo de cero a las tiendas con comercios reales; en Tridi, el pipeline de video a robot y el entrenamiento en 36 horas.
-- Hack de un sistema no informático: `TODO`.
+- Education: `TODO`
+- Work: `TODO`
+- Current company: **Sálvalo**, a marketplace for food packs from shops at a lower price, in pilot in Barquisimeto and Cabudare, with an app in the stores (iOS and Android) and a website; with Abrahan `TODO: confirm roles`. `TODO: pilot metrics (shops, packs, users)`. Also **Tripealo** `TODO: what it is`.
+- Other: his own published apps (`juanevillam.com`), `TODO`.
+- Most impressive: `TODO`. Candidates: taking Sálvalo from zero to the app stores with real shops; on Tridi, the video-to-robot pipeline and the training in 36 hours.
+- Hack of a non-computer system: `TODO`.
 
 ### Pastor
 
-- Educación, trabajo: `TODO(pastor)`
-- Lo más impresionante: `TODO(pastor)`. Candidato: su MVP Sombra (cámara web → esqueleto 3D → robot en el navegador), hecho antes del hack.
-- Tripealo / Sálvalo: `TODO: ¿participa?`
+- Education, work: `TODO(pastor)`
+- Most impressive: `TODO(pastor)`. Candidate: his Sombra MVP (webcam → 3D skeleton → robot in the browser), built before the hack.
+- Tripealo / Sálvalo: `TODO: is he involved?`
 
 ### César
 
-- Educación, trabajo: `TODO(cesar)`
-- Lo más impresionante: `TODO(cesar)`
+- Education, work: `TODO(cesar)`
+- Most impressive: `TODO(cesar)`
 
 ### Ale
 
-- Educación, trabajo: `TODO(ale)`
-- Lo más impresionante: `TODO(ale)`
-- Ojo: un fundador no técnico tiene que mostrar qué aporta que los técnicos no: ventas, clientes, operación. Esta semana, el mejor aporte es conseguir las conversaciones con clientes.
+- Education, work: `TODO(ale)`
+- Most impressive: `TODO(ale)`
+- Note: a non-technical founder has to show what they bring that the technical ones do not: sales, customers, operations. This week, the best contribution is getting the customer conversations.
 
-## Para cada uno, antes del deadline
+## For each person, before the deadline
 
-1. Cuenta en [apply.ycombinator.com](https://apply.ycombinator.com) y aceptar la invitación al equipo de la aplicación.
-2. Perfil de fundador completo, en inglés.
-3. LinkedIn al día (los partners lo abren).
-4. Estar en el video de 1 minuto.
-5. Disponibilidad para entrevista por video en noviembre y diciembre, y para ir a San Francisco de enero a marzo de 2027 (visa: [`legal-and-equity.md`](legal-and-equity.md)).
+1. Account on [apply.ycombinator.com](https://apply.ycombinator.com) and accept the invitation to the application's team.
+2. Complete founder profile, in English.
+3. Up-to-date LinkedIn (the partners open it).
+4. Be in the 1-minute video.
+5. Availability for a video interview in November and December, and to go to San Francisco from January to March 2027 (visa: [`legal-and-equity.md`](legal-and-equity.md)).

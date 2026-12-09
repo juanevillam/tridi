@@ -1,55 +1,55 @@
 ---
-persona: Juan
-rama: juan/movimiento-vivo
-sesion: 9e1e141f-dfbf-4a82-b38f-319ed897e6e3
-inicio: 2026-10-24 17:05
-estado: en curso
+person: Juan
+branch: juan/movimiento-vivo
+session: 9e1e141f-dfbf-4a82-b38f-319ed897e6e3
+started: 2026-10-24 17:05
+status: in progress
 ---
 
-# Landing: espacio que avanza, menos texto, marca y design system nuevos
+# Landing: space bar that advances, less text, new brand and design system
 
-## Objetivo
+## Goal
 
-Que la barra espaciadora haga avanzar el landing, que "Probar en vivo" lleve a las formas de probar, menos texto en el Gym y en el cierre, y una marca (logo + wordmark) y un design system más llamativos para equipos de humanoides. Solo desktop por ahora; mobile viene después.
+Make the space bar advance the landing, make "Probar en vivo" ("Try it live") lead to the ways of trying it, less text in the Gym and the closing, and a brand (logo + wordmark) and design system that stand out more for humanoid teams. Desktop only for now; mobile comes later.
 
-## Qué se hizo
+## What was done
 
-- `web/src/screens/home.js`: espacio en el hero empuja al robot; más abajo va a la siguiente parada (cada etapa del Gym: 0, 10 M, 40 M, 60 M pasos; luego Policy y el cierre). Al final, el navegador hace scroll normal.
-- "Probar en vivo" del header ya no abre la cámara: baja a `#probar` ("Los robots ya tienen cuerpo...") con las cuatro tarjetas justo debajo del manifiesto.
-- Gym: fuera el texto de intro, la explicación de pasos, el veredicto repetido y la gráfica del log. Queda número de pasos, eje, una frase por etapa, dos cifras y el estado en vivo.
-- Cierre: fuera la frase de "la IA aprendió a hablar...", los chips de terrenos, las etiquetas y detalles de las tarjetas; el footer en una línea. Las tarjetas van antes de los hitos.
-- `web/src/brand.js` (nuevo): logo = cubo visto desde arriba (tres caras en tres tonos de lima, el "3D") cuyas aristas internas son una persona con los brazos arriba, con el pecho como articulación cuadrada. Wordmark "tridi" en 800 con los puntos de las íes como articulaciones cuadradas lima. Favicon igual (`web/index.html`).
-- Design system (`web/src/style.css`): grafito frío `#08090b`, señal lima `#c8ff2e` (antes naranja `#ff4f1a`), bordes rectos `--r-1` 2 px y `--r-2` 4 px (adiós pills), escala de espaciado de 4 px `--s-1`..`--s-9`, puntos clave cuadrados. `landing.css` y `delivery.css` usan los tokens; los colores 3D (flecha, anillo, telemetría, esqueleto, overlay de video, bandera) pasan a lima.
+- `web/src/screens/home.js`: space in the hero pushes the robot; further down it goes to the next stop (each Gym stage: 0, 10 M, 40 M, 60 M steps; then Policy and the closing). At the end, the browser scrolls normally.
+- The header's "Probar en vivo" no longer opens the camera: it scrolls down to `#probar` ("Los robots ya tienen cuerpo..." / "Robots already have a body...") with the four cards right below the manifesto.
+- Gym: removed the intro text, the steps explanation, the repeated verdict and the log chart. What is left: the step count, axis, one sentence per stage, two figures and the live status.
+- Closing: removed the "la IA aprendió a hablar..." ("AI learned to talk...") sentence, the terrain chips, the card labels and details; the footer on one line. The cards go before the milestones.
+- `web/src/brand.js` (new): logo = a cube seen from above (three faces in three shades of lime, the "3D") whose inner edges are a person with arms up, with the chest as a square joint. Wordmark "tridi" in 800 weight with the dots of the i's as lime square joints. Same favicon (`web/index.html`).
+- Design system (`web/src/style.css`): cool graphite `#08090b`, lime signal `#c8ff2e` (was orange `#ff4f1a`), straight edges `--r-1` 2 px and `--r-2` 4 px (goodbye pills), 4 px spacing scale `--s-1`..`--s-9`, square keypoints. `landing.css` and `delivery.css` use the tokens; the 3D colors (arrow, ring, telemetry, skeleton, video overlay, flag) move to lime.
 
-## Qué funcionó
+## What worked
 
-- Probado en el navegador a 1440x900: espacio recorre Gym 0 → 10 M → 40 M → 60 M → Policy → cierre; en el hero suma empujones; el botón del header aterriza con `#probar` a 112 px del borde. `vite build` pasa.
+- Tested in the browser at 1440x900: space goes through Gym 0 → 10 M → 40 M → 60 M → Policy → closing; in the hero it adds pushes; the header button lands with `#probar` 112 px from the edge. `vite build` passes.
 
-## Qué no funcionó
+## What did not work
 
-- Primera versión del logo (cubo visto desde abajo con piernas) se leía como joystick; la pose en "Y" sobre la cara superior se lee como persona.
+- The first logo version (a cube seen from below with legs) read as a joystick; the "Y" pose on the top face reads as a person.
 
-## Decisiones
+## Decisions
 
-- Lima en vez de naranja: corta sobre la calle cálida del film y es el color de "en vivo" en herramientas de robótica. Toca `web/` (área de César): avisarle.
-- `project-logo.png` (archivo de entrega) no se tocó: falta regenerarlo con el logo nuevo si el equipo lo aprueba.
+- Lime instead of orange: it cuts through the film's warm street and it is the "live" color in robotics tools. It touches `web/` (César's area): tell him.
+- `project-logo.png` (submission file) was not touched: it still needs to be regenerated with the new logo if the team approves it.
 
-## Segunda vuelta: fondo más simple y móvil
+## Second pass: simpler background and mobile
 
-- Fondo de las pantallas de la app (`web/src/dots/stage.js`, `style.css`): 600 → 220 puntos, grises al 55 %, sin empuje ni cambio de color con el cursor; el brillo que seguía al cursor pasa a un degradado lima fijo y tenue arriba.
-- Landing en móvil (`landing.css`, bloque `max-width: 860px`, y `home.js`): no es el desktop apretado. Por pantalla, un título corto y una cosa: hero = título + "Empújalo"; Capture = video y esqueleto como dos tiles arriba + "Del video al robot"; Gym = número de pasos, chips de las 4 etapas y una frase; Policy = "Cabe en un correo" + 4 tiles 2x2; cierre = manifiesto + filas con ícono y flecha + hitos de una línea; footer sin párrafo. Títulos cortos con `.only-narrow`, copy largo con `.only-wide`.
-- Probado a 375x812: sin scroll horizontal, el botón del header ("Probar") aterriza en las filas. Desktop sin cambios (ningún `.only-narrow` visible). `vite build` pasa.
+- Background of the app screens (`web/src/dots/stage.js`, `style.css`): 600 → 220 dots, gray at 55 %, no push or color change with the cursor; the glow that followed the cursor becomes a fixed, faint lime gradient at the top.
+- Landing on mobile (`landing.css`, `max-width: 860px` block, and `home.js`): it is not the squeezed desktop. Per screen, a short title and one thing: hero = title + "Empújalo" ("Push it"); Capture = video and skeleton as two tiles on top + "Del video al robot" ("From video to robot"); Gym = step count, chips for the 4 stages and one sentence; Policy = "Cabe en un correo" ("Fits in an email") + 4 tiles 2x2; closing = manifesto + rows with icon and arrow + one-line milestones; footer without a paragraph. Short titles with `.only-narrow`, long copy with `.only-wide`.
+- Tested at 375x812: no horizontal scroll, the header button ("Probar" / "Try") lands on the rows. Desktop unchanged (no `.only-narrow` visible). `vite build` passes.
 
-## Tercera vuelta: móvil con más contexto, y las otras pantallas
+## Third pass: mobile with more context, and the other screens
 
-- Landing móvil: el recorte quedó corto de contexto. Vuelve una línea por sección (hero, Capture, Gym, Policy, cierre), los 3 pasos del hero en chips cortos, las etiquetas de video y esqueleto, las cifras del Gym y los hitos con su prueba. Las filas de "Probar" llevan subtítulo.
-- Policy: "cabe en un correo" no se entendía. Ahora "Te llevas el cerebro entrenado del robot" + "Una red neuronal pequeña (la política) que mueve al robot sola. Corre en tu navegador.", también en desktop.
-- `.only-wide` / `.only-narrow` pasan a `style.css` (globales, 860 px) para usarlos en todas las pantallas.
-- Pantallas de la app en móvil (`style.css`, bloque de 720 px): encabezado en una línea (flecha + título), barra de botones pegada abajo en En vivo, ejemplo 16:9 y botones en grilla en Subir; en Simulaciones los clips en carrusel horizontal justo bajo la escena y los deslizadores de física plegados bajo "Ajustar la física" (`<details>`, abierto en desktop); notas con versión corta (`stage.js`). Entrega (`delivery.css`, 640 px): estado en 3 líneas, sin notas largas ni specs de formatos ni el ejemplo de código, archivos en una fila con su botón.
-- Probado a 375x812 en las 5 pantallas, sin scroll horizontal; desktop revisado en landing y Simulaciones. `vite build` pasa.
+- Mobile landing: the cut left too little context. One line per section comes back (hero, Capture, Gym, Policy, closing), the 3 hero steps as short chips, the video and skeleton labels, the Gym figures and the milestones with their proof. The "Probar" rows get a subtitle.
+- Policy: "cabe en un correo" ("fits in an email") was not understood. Now "Te llevas el cerebro entrenado del robot" ("You take the robot's trained brain with you") + "Una red neuronal pequeña (la política) que mueve al robot sola. Corre en tu navegador." ("A small neural network (the policy) that moves the robot on its own. It runs in your browser."), also on desktop.
+- `.only-wide` / `.only-narrow` move to `style.css` (global, 860 px) to use them on every screen.
+- App screens on mobile (`style.css`, 720 px block): header on one line (arrow + title), button bar stuck to the bottom in Live, 16:9 example and buttons in a grid in Upload; in Simulations the clips in a horizontal carousel right below the scene and the physics sliders folded under "Ajustar la física" ("Tune the physics") (`<details>`, open on desktop); notes with a short version (`stage.js`). Delivery (`delivery.css`, 640 px): status in 3 lines, without long notes or format specs or the code example, files in one row with their button.
+- Tested at 375x812 on the 5 screens, no horizontal scroll; desktop checked on the landing and Simulations. `vite build` passes.
 
-## Sigue
+## Next
 
-- Revisar `#/camara` (la del teléfono) y los estados de Subir con el servidor prendido (subiendo, procesando, listo) en móvil.
-- Exportar el logo nuevo a `project-logo.png` (1000x1000) si se aprueba.
-- Las otras pantallas (`upload`, `live`, `simulations`) heredan tokens pero no se revisaron una por una.
+- Check `#/camara` (the phone one) and the Upload states with the server on (uploading, processing, ready) on mobile.
+- Export the new logo to `project-logo.png` (1000x1000) if it is approved.
+- The other screens (`upload`, `live`, `simulations`) inherit tokens but were not reviewed one by one.

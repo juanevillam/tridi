@@ -1,51 +1,51 @@
 ---
-persona: Juan
-rama: juan/pipeline
-sesion: defcc784-f5a3-4adf-9878-528b78712c19
-inicio: 2026-10-24 05:10
-estado: en curso
+person: Juan
+branch: juan/pipeline
+session: defcc784-f5a3-4adf-9878-528b78712c19
+started: 2026-10-24 05:10
+status: in progress
 ---
 
-# Cadena de entrenamiento por clip: contrato, ENT-4, ENT-5 y SRV-1..3
+# Per-clip training chain: contract, ENT-4, ENT-5 and SRV-1..3
 
-## Objetivo
+## Goal
 
-Que un clip (de la cámara o de un video) se entrene solo en el servidor y entregue política y datos: revisar el contrato propuesto, exportar cada checkpoint a ONNX (ENT-4), generar los datos (ENT-5) y la cola de entrenamiento del servidor (SRV-1 a SRV-3). Sin tocar `imitate.py`, la recompensa ni la observación (son de Pastor). Respaldo para las 12:00: un clip de jumping jacks.
+That a clip (from the camera or from a video) trains on its own on the server and delivers a policy and data: review the proposed contract, export each checkpoint to ONNX (ENT-4), generate the data (ENT-5) and the server's training queue (SRV-1 to SRV-3). Without touching `imitate.py`, the reward or the observation (they are Pastor's). Backup for 12:00: a jumping jacks clip.
 
-## Qué se hizo
+## What was done
 
-- **Contrato vigente** (shipeado, `docs(contract)`): las partes del 2026-10-24 sirven como están. Cambios: `policy.json` suma `followed_s` y `duration_s` (el servidor los lee de ahí para el progreso); cada episodio de los datos suma `push_n`; el ejemplo de mundo ahora es el `piedras.json` real (escena `scene_mjx_stones.xml`, campo `why`); `task: "mimic"` es `--task walk` en `training.ppo`; `worlds` es `["plano"]` hasta ENT-3.
-- **ENT-4** (`training/ppo.py`, `export.py`): cada checkpoint se exporta a ONNX al guardarse (`<prefix>-step-<N>.onnx` + `.json`), con `worlds`, `followed_s` y `duration_s` sumados a lo que ya escribía (`task`, `motion`). `--every N` guarda checkpoints extra; `--export-dir`, `--policy-prefix`, `--no-export`.
-- **ENT-5** (`training/rollout.py`): la política final (el ONNX, lo que recibe el cliente) en N episodios por mundo desde el inicio del clip, con cada parámetro sorteado en el rango de `physics/worlds/<id>.json` y aplicado igual que `applyWorld()` de `physics/src/sim.js` (fricción de los pares pie-piso, masa e inercia, kp/kv/torque, viento con la misma fórmula, empujones). Guarda `datasets/<clip_id>.zip` con `meta.json` + `rollouts.npz` del contrato.
-- **SRV-1..3** (`data/server.py`): `POST /clips` con sus validaciones; cola de entrenamiento aparte de la de videos (de a uno, 3 en espera) que encadena `retarget --out → training.ppo --task mimic --motion (exporta cada checkpoint) → training.rollout` como subprocesos en su propio grupo de procesos (cancelar mata también los workers de PPO); `GET /train/{id}` lee `progress.csv` y los `.json` exportados; `GET` de motions, policies y datasets. Prueba nueva: `data/check_training.py`.
+- **Current contract** (shipped, `docs(contract)`): the 2026-10-24 parts work as they are. Changes: `policy.json` adds `followed_s` and `duration_s` (the server reads them from there for the progress); each data episode adds `push_n`; the world example is now the real `piedras.json` (scene `scene_mjx_stones.xml`, field `why`); `task: "mimic"` is `--task walk` in `training.ppo`; `worlds` is `["plano"]` until ENT-3.
+- **ENT-4** (`training/ppo.py`, `export.py`): each checkpoint is exported to ONNX when saved (`<prefix>-step-<N>.onnx` + `.json`), with `worlds`, `followed_s` and `duration_s` added to what it already wrote (`task`, `motion`). `--every N` saves extra checkpoints; `--export-dir`, `--policy-prefix`, `--no-export`.
+- **ENT-5** (`training/rollout.py`): the final policy (the ONNX, what the client receives) in N episodes per world from the start of the clip, with each parameter drawn from the range in `physics/worlds/<id>.json` and applied the same way as `applyWorld()` in `physics/src/sim.js` (friction of the foot-floor pairs, mass and inertia, kp/kv/torque, wind with the same formula, pushes). It saves `datasets/<clip_id>.zip` with the contract's `meta.json` + `rollouts.npz`.
+- **SRV-1..3** (`data/server.py`): `POST /clips` with its validations; a training queue separate from the video queue (one at a time, 3 waiting) that chains `retarget --out → training.ppo --task mimic --motion (exports each checkpoint) → training.rollout` as subprocesses in their own process group (canceling also kills the PPO workers); `GET /train/{id}` reads `progress.csv` and the exported `.json` files; `GET` for motions, policies and datasets. New test: `data/check_training.py`.
 
-## Qué funcionó
+## What worked
 
-- `uv run --project data python -m data.check_training`: 29 comprobaciones en ~20 s con la cadena real y 8 k pasos (validaciones 400/413/422, id propio, mismo `train_id` para el mismo clip, cola llena 409, cancelar en espera, 3 checkpoints exportados con `followed_s`, motion, políticas y dataset con las formas del contrato, rutas fuera de las carpetas 404).
-- Cancelar un entrenamiento corriendo: el `uv`, el `python` y los 8 workers terminan (sin procesos huérfanos).
-- La fuerza de contacto de los pies sale con signo bien: de pie, +z ≈ el peso del robot.
-- La política `stand` sigue exportando igual (con `task: "stand"`).
+- `uv run --project data python -m data.check_training`: 29 checks in ~20 s with the real chain and 8 k steps (validations 400/413/422, own id, same `train_id` for the same clip, full queue 409, cancel while waiting, 3 exported checkpoints with `followed_s`, motion, policies and dataset with the contract's shapes, paths outside the folders 404).
+- Canceling a running training: the `uv`, the `python` and the 8 workers end (no orphan processes).
+- The feet contact force comes out with the right sign: standing, +z ≈ the robot's weight.
+- The `stand` policy still exports the same (with `task: "stand"`).
 
-## Qué no funcionó
+## What did not work
 
-- **Choque con Pastor:** mientras trabajaba, Pastor shipeó ENT-2 (`--task mimic --motion`, el checkpoint guarda `task` y `motion`) y SIM-4 (`--out`), y yo había hecho lo mismo en `ppo.py`, `vec.py` y el retargeting. El rebase chocó en 4 archivos: descarté mi versión de `--motion` y de `--out` (la suya es más completa) y rehice ENT-4 encima de la suya. Mi rama vieja quedó como `backup/juan-pipeline-pre-rebase` (local).
-- Límite: la política no camina (ENT-1 sigue en Pastor), así que hoy los datos tienen episodios de menos de 1 s. La cadena se probó con entrenamientos cortísimos, no con 20 M pasos.
+- **Clash with Pastor:** while I was working, Pastor shipped ENT-2 (`--task mimic --motion`, the checkpoint saves `task` and `motion`) and SIM-4 (`--out`), and I had done the same in `ppo.py`, `vec.py` and the retargeting. The rebase conflicted in 4 files: I dropped my version of `--motion` and `--out` (his is more complete) and redid ENT-4 on top of his. My old branch stayed as `backup/juan-pipeline-pre-rebase` (local).
+- Limit: the policy does not walk (ENT-1 is still with Pastor), so today the data has episodes shorter than 1 s. The chain was tested with very short trainings, not with 20 M steps.
 
-- **Respaldo de jumping jacks:** `clip_2026-10-24_jumping-jacks-nasm_01` (YouTube `uLVt6u15L98`, NASM, segundos 0 a 5,2), en `data/clips/` y `physics/motions/`. Extracción con `data.extract` (el mismo código que el servidor): 100% válido, verificado con `data.overlay`. Retargeting: 98% al alcance, la pelvis se mueve 0,3 m en total. `diagnose_reference`: pies sin hundirse ni en el aire, ningún ángulo fuera de rango; con la pelvis sostenida, 0,115 rad de error en las piernas (como la caminata, 0,123) y `right_hip_roll` hasta 200 ms detrás; los pies tocan el piso cuando la referencia lo pide solo el 31% del tiempo. Ojo: el clip limpio nunca tiene los dos pies en el aire, y los jumping jacks sí tienen vuelo. Lo decide Pastor (`imitate.Motion`).
+- **Jumping jacks backup:** `clip_2026-10-24_jumping-jacks-nasm_01` (YouTube `uLVt6u15L98`, NASM, seconds 0 to 5.2), in `data/clips/` and `physics/motions/`. Extraction with `data.extract` (the same code as the server): 100% valid, verified with `data.overlay`. Retargeting: 98% within reach, the pelvis moves 0.3 m in total. `diagnose_reference`: feet neither sinking nor in the air, no angle out of range; with the pelvis held, 0.115 rad of error in the legs (like the walk, 0.123) and `right_hip_roll` up to 200 ms behind; the feet touch the floor when the reference asks for it only 31% of the time. Note: the clean clip never has both feet in the air, and jumping jacks do have flight. Pastor decides (`imitate.Motion`).
 
-## Qué no funcionó (video)
+## What did not work (video)
 
-- Los videos libres (Coverr) son en cámara lenta. YouTube bloqueó la descarga desde la red del evento ("Sign in to confirm you're not a bot", 429), incluso con yt-dlp actualizado. Desde esta app no se pueden leer las cookies de Chrome (macOS lo impide); se bajó desde Terminal.app con `--cookies-from-browser chrome` (perfil `Default`).
-- Del video de NASM solo sirven 5,2 s: después la cámara hace zoom.
+- The free videos (Coverr) are in slow motion. YouTube blocked the download from the event network ("Sign in to confirm you're not a bot", 429), even with an updated yt-dlp. From this app Chrome's cookies cannot be read (macOS prevents it); it was downloaded from Terminal.app with `--cookies-from-browser chrome` (profile `Default`).
+- Only 5.2 s of the NASM video are usable: after that the camera zooms.
 
-## Decisiones
+## Decisions
 
-- Los checkpoints extra de `--every` se nombran por el umbral (como los de siempre), no por el paso exacto.
-- Los datos se generan con el ONNX y no con los pesos de torch: es lo que se entrega.
-- Los trabajos de entrenamiento viven en memoria como los de video; sus archivos quedan en `TRIDI_DATA_DIR`.
+- The extra `--every` checkpoints are named by the threshold (like the usual ones), not by the exact step.
+- The data is generated with the ONNX and not with the torch weights: it is what gets delivered.
+- Training jobs live in memory like the video jobs; their files stay in `TRIDI_DATA_DIR`.
 
-## Sigue
+## Next
 
-- Pastor: revisar y entrenar `clip_2026-10-24_jumping-jacks-nasm_01` (respaldo de ENT-1).
-- César: WEB-2/WEB-3 ya pueden usar `POST /clips`, `POST /clips/{id}/train`, `GET /train/{id}` y las descargas.
-- Pastor: `ppo.py` ahora exporta cada checkpoint por defecto (en la carpeta del run); `--no-export` lo apaga si molesta en sus pruebas. `export.py` mide `followed_s` (suma ~1 s por checkpoint).
+- Pastor: review and train `clip_2026-10-24_jumping-jacks-nasm_01` (ENT-1 backup).
+- César: WEB-2/WEB-3 can now use `POST /clips`, `POST /clips/{id}/train`, `GET /train/{id}` and the downloads.
+- Pastor: `ppo.py` now exports each checkpoint by default (in the run folder); `--no-export` turns it off if it gets in the way of his tests. `export.py` measures `followed_s` (adds ~1 s per checkpoint).

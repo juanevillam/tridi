@@ -1,41 +1,41 @@
-# Recursos
+# Resources
 
-## Oficiales de YC (leer antes de escribir)
+## Official YC resources (read before writing)
 
-| Qué | Enlace |
+| What | Link |
 | --- | --- |
-| Aplicar (fechas del batch actual) | https://www.ycombinator.com/apply |
-| Formulario | https://apply.ycombinator.com |
-| El trato estándar | https://www.ycombinator.com/deal |
-| Preguntas frecuentes | https://www.ycombinator.com/faq |
-| Cómo aplicar (consejos de YC) | https://www.ycombinator.com/howtoapply |
-| Requests for Startups (qué buscan) | https://www.ycombinator.com/rfs |
-| Startup School (gratis, cursos y búsqueda de cofundador) | https://www.startupschool.org |
-| Empresas YC de robótica (para ver quién ya existe) | https://www.ycombinator.com/companies/industry/robotics |
+| Apply (dates of the current batch) | https://www.ycombinator.com/apply |
+| Form | https://apply.ycombinator.com |
+| The standard deal | https://www.ycombinator.com/deal |
+| Frequently asked questions | https://www.ycombinator.com/faq |
+| How to apply (YC's advice) | https://www.ycombinator.com/howtoapply |
+| Requests for Startups (what they are looking for) | https://www.ycombinator.com/rfs |
+| Startup School (free, courses and cofounder matching) | https://www.startupschool.org |
+| YC robotics companies (to see who already exists) | https://www.ycombinator.com/companies/industry/robotics |
 
-## Ensayos de Paul Graham que más aplican
+## Paul Graham essays that apply most
 
 - [How to Apply to Y Combinator](https://paulgraham.com/writing44.html)
 - [How to Get Startup Ideas](https://paulgraham.com/startupideas.html)
 - [Do Things that Don't Scale](https://paulgraham.com/ds.html)
 - [What We Look for in Founders](https://paulgraham.com/founders.html)
 
-`TODO`: abrir los enlaces de ensayos y verificar que sigan en esas URLs.
+`TODO`: open the essay links and check that they are still at those URLs.
 
-## Práctica de entrevista
+## Interview practice
 
-- Lista de preguntas de entrevista YC que circula entre fundadores: buscar "YC interview questions" (Startup School tiene una versión). Practicar todas.
-- La skill `/simulacro` del repo privado `platanus-ideas` interroga sobre el pitch y el repo de Tridi.
+- List of YC interview questions that circulates among founders: search for "YC interview questions" (Startup School has a version). Practice all of them.
+- The `/simulacro` skill in the private repo `platanus-ideas` questions you about Tridi's pitch and repo.
 
-## Investigación propia
+## Our own research
 
-- Mercado de datos para robots, con fuentes: [`research/robotics-market.md`](research/robotics-market.md) (copia del 19 de octubre; incluye Relevo y Freno)
-- Competencia del track en el hackathon: `platanus-ideas/docs/research/competencia/three-dimensional.md`
-- Contexto técnico y preguntas peligrosas del pitch: [`technical-context.md`](technical-context.md) (copia de `tridi-contexto.md` del hackathon)
-- Pitch y guiones del hackathon: [`docs/pitch/`](../docs/pitch)
+- Robot data market, with sources: [`research/robotics-market.md`](research/robotics-market.md) (copy from October 19; includes Relevo and Freno)
+- Competition in the hackathon track: `platanus-ideas/docs/research/competencia/three-dimensional.md`
+- Technical context and dangerous pitch questions: [`technical-context.md`](technical-context.md) (copy of `tridi-contexto.md` from the hackathon)
+- Hackathon pitch and scripts: [`docs/pitch/`](../docs/pitch)
 
-## Fuentes de fechas y trato (consultadas el 27 de octubre de 2026)
+## Sources for dates and deal (checked on October 27, 2026)
 
-- [YC Apply](https://www.ycombinator.com/apply): W27, deadline 2 de noviembre 8pm PT, respuesta antes del 11 de diciembre.
-- [YC Deal](https://www.ycombinator.com/deal): USD 500.000 (125.000 por 7 % + 375.000 SAFE sin tope con MFN).
-- [Round Funded](https://www.roundfunded.com/en/blogs/how-to-apply-to-y-combinator-2026): preguntas del formulario 2026 (terceros, verificar).
+- [YC Apply](https://www.ycombinator.com/apply): W27, deadline November 2 8pm PT, answer before December 11.
+- [YC Deal](https://www.ycombinator.com/deal): USD 500.000 (125.000 for 7 % + 375.000 uncapped SAFE with MFN).
+- [Round Funded](https://www.roundfunded.com/en/blogs/how-to-apply-to-y-combinator-2026): 2026 form questions (third party, verify).

@@ -1,51 +1,51 @@
-# Bitácora
+# Session log
 
-El historial de git, pero con contexto: por cada sesión de trabajo (una conversación con un agente, o un rato trabajando a mano) queda un archivo con qué se buscaba, qué se hizo, qué funcionó, qué no y qué sigue. Así cualquiera de los 4, o su agente, sabe en un minuto qué pasó mientras no estaba.
+The git history, but with context: for each work session (a conversation with an agent, or a while working by hand) there is one file with what we were after, what was done, what worked, what did not and what comes next. This way any of the 4, or their agent, knows in a minute what happened while they were away.
 
-## Reglas
+## Rules
 
-- **Un archivo por sesión**, no por prompt. Se crea en el primer prompt que cambia algo y **se actualiza después de cada prompt** de esa misma sesión.
-- **Nombre:** `AAAA-MM-DD-HHMM-<persona>-<tema>.md` (por ejemplo `2026-10-24-0130-pastor-colisiones.md`). La hora y la persona evitan choques entre los 4.
-- **Cada uno escribe solo sus archivos.** Nadie edita la bitácora de otro: si algo de otra sesión estaba mal, se dice en la tuya.
-- La línea `sesion:` lleva el id de la sesión de Claude Code (el hook se lo da al agente en cada prompt). Así el agente encuentra su archivo aunque la conversación se compacte. Si trabajas a mano, pon `manual`.
-- Se commitea con el trabajo y llega a `main` con `scripts/ship.sh`.
-- Corto y concreto: lo que le sirve a otro para seguir, no una narración. Los números, con su porqué.
-- Al terminar la sesión: `estado: cerrada`, y si cambió algo del estado general, se actualiza tu sección en [`../status.md`](../status.md).
+- **One file per session**, not per prompt. It is created on the first prompt that changes something and **is updated after every prompt** of that same session.
+- **Name:** `YYYY-MM-DD-HHMM-<person>-<topic>.md` (for example `2026-10-24-0130-pastor-colisiones.md`). The time and the person avoid clashes among the 4.
+- **Each person writes only their own files.** Nobody edits someone else's session log: if something in another session was wrong, say so in yours.
+- The `session:` line holds the Claude Code session id (the hook gives it to the agent on every prompt). This way the agent finds its file even if the conversation is compacted. If you work by hand, put `manual`.
+- It is committed with the work and reaches `main` through `scripts/ship.sh`.
+- Short and concrete: what helps someone else continue, not a narrative. Numbers, with their reason.
+- When the session ends: `status: closed`, and if something in the overall status changed, update your section in [`../status.md`](../status.md).
 
-## Plantilla
+## Template
 
 ```markdown
 ---
-persona: Pastor
-rama: pastor/fisica
-sesion: <id de la sesión, o "manual">
-inicio: 2026-10-24 01:30
-estado: en curso
+person: Pastor
+branch: pastor/fisica
+session: <session id, or "manual">
+started: 2026-10-24 01:30
+status: in progress
 ---
 
-# <Tema en pocas palabras>
+# <Topic in a few words>
 
-## Objetivo
+## Goal
 
-Qué se quería lograr en esta sesión.
+What this session set out to achieve.
 
-## Qué se hizo
+## What was done
 
-- Cambio concreto, con el archivo o el commit.
+- Concrete change, with the file or the commit.
 
-## Qué funcionó
+## What worked
 
-- Lo que quedó andando y cómo se comprobó.
+- What ended up working and how it was checked.
 
-## Qué no funcionó
+## What did not work
 
-- Lo que se intentó y falló, y por qué. Ahorra que otro lo intente de nuevo.
+- What was tried and failed, and why. It saves someone else from trying it again.
 
-## Decisiones
+## Decisions
 
-- Decisión y su porqué. Si afecta a otros, va también a [`../decisiones/`](../decisiones).
+- Decision and its reason. If it affects others, it also goes to [`../decisiones/`](../decisiones).
 
-## Sigue
+## Next
 
-- Lo pendiente, y quién lo necesita.
+- What is pending, and who needs it.
 ```

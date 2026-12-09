@@ -1,67 +1,67 @@
 ---
-persona: Juan
-rama: juan/studio-overhaul
-sesion: a3bf16e0-f171-4c8c-8304-fe92949c7d47
-inicio: 2026-11-24 17:55
-estado: cerrada
+person: Juan
+branch: juan/studio-overhaul
+session: a3bf16e0-f171-4c8c-8304-fe92949c7d47
+started: 2026-11-24 17:55
+status: closed
 ---
 
-# Studio Product Overhaul (Fases 1 a 6)
+# Studio Product Overhaul (Phases 1 to 6)
 
-## Objetivo
+## Goal
 
-Ejecutar el overhaul completo de Tridi Studio (`#/live`, `#/camera`, `#/upload`, `#/simulations`, `#/delivery`, `#/assembler`) en rama local `juan/studio-overhaul` sin tocar `main` ni pushear, unificando shell visual, arreglando cámara móvil/laptop, agregando colisión física real para la silla en MuJoCo y habilitando captura local de video 24/7 en `#/upload`.
+Run the full overhaul of Tridi Studio (`#/live`, `#/camera`, `#/upload`, `#/simulations`, `#/delivery`, `#/assembler`) on the local branch `juan/studio-overhaul` without touching `main` or pushing: unify the visual shell, fix the mobile/laptop camera, add real physical collision for the chair in MuJoCo and enable 24/7 local video capture in `#/upload`.
 
-## Qué se hizo
+## What was done
 
-- **Fase 1 + Fase 4 (`feat(web): unify Studio shell, sticky delivery bar, and playback speed controls`):**
-  - `.app-topbar` sticky con Liquid Glass y active-state hover immunity en `web/src/style.css`; radios unificados (círculos para íconos solos, pills para botones de acción, `--r-card: 12px` para paneles) y misma geometría 2-pane (`--studio-stage-h`) entre `#/live` y `#/upload`.
-  - Removido el mini-header `.screen-toolbar` extra de `#/assembler` (`web/src/screens/assembler.js`), moviendo el toggle P&ID/CAD al `rightSlot` de `.app-topbar` y compactando el ritmo vertical en `web/src/screens/assembler.css`.
-  - `#/delivery`: `.dl-toolbar` sticky bajo `.app-topbar` en desktop (estático en móvil `< 1100px`), `SPEEDS = [0.25, 0.5, 1, 2]`, fix de especificidad CSS con `:where(.dl button:not(.app-topbar button))` para `.dl-speeds`/`.dl-seg` y sincronización inmediata de `pipVideo.playbackRate` al cambiar velocidad.
-- **Fase 2 + Fase 3 (`feat(live): full-viewport Liquid Glass dock, upper-body mode, and fast pose-only phone camera`):**
-  - `#/live` rediseñado a altura completa de viewport (`calc(100svh - var(--topbar-h) - 42px)`) con dock flotante Liquid Glass centrado y máquina de estados estricta (`idle` / `connecting` / `live` / `saved`) en `web/src/screens/live.js` y `web/src/style.css`.
-  - Modo tren superior automático (`upperBodyOnly`) en `physics/src/retarget.js` y `physics/src/index.js`: bloquea piernas y pies a `standQ` cuando están fuera de cuadro en vivo y muestra chip tranquilo `"Modo tren superior"`.
-  - `#/camera` (`web/src/screens/phone.js`, `data/live/src/index.js`, `data/live/src/relay.js`): `getUserMedia` inmediato al tocar antes de bajar MediaPipe WASM, resolución acotada a `480×360` y `24 fps`, `hands: false`, y envío solo de JSON de pose (~1 KB/frame, sin JPEGs pesados cada tick).
-- **Fase 5 (`feat(simulations): add MuJoCo chair collision, curate clips, clamp feet, and declutter UI`):**
-  - Agregado `SIT_CHAIR_SCENE` en `physics/src/scenes.js` (cajas estáticas transparentes de asiento `z = 0..0.42 m` y respaldo `x = -0.46 m` con pares de contacto explícitos contra el G1), alineado 1:1 con `chair.glb` en `web/src/props.js` y activado automáticamente para `clip_sentarse-02-gvhmr` en `web/src/stage.js`.
-  - Ocultados `clip_correr-perfil-gvhmr` y `clip_bailar-grupo-02-gvhmr` del showcase por defecto en `web/src/screens/simulations.js`.
-  - Clamp de altura de suelo `Math.max(0, -lowest)` en `physics/src/retarget.js`.
-  - UI de `#/simulations` más limpia: sliders avanzados `.tune` plegados por defecto en desktop y móvil, sidebar `360px` y `.pane-label` en pill Liquid Glass.
-- **Fase 6 (`feat(upload): browser-local MediaPipe video capture with optional GPU server mode`):**
-  - Agregado `extractPoseClipFromVideo` en `data/live/src/index.js` (seek determinista a `25 fps` con MediaPipe PoseLandmarker + filtros de `createLiveCapture` en el navegador).
-  - `#/upload` (`web/src/screens/upload.js`, `web/src/screens/strings/upload.js`, `web/src/style.css`) abre directo en `pick` con modo `Navegador (24/7)` por defecto sin bloquear si el túnel a Mac está apagado, manteniendo el modo opcional `Servidor GPU (3D / RL)` cuando el servidor responde.
-- **Ronda 2 — Pulido Desktop + Mobile en 3 pantallas core (`#/`, `#/simulations`, `#/live`):**
-  - **Landing (`#/`, `fix(landing): ...`):** Fuera borde verde curvo superior en `.panel`, fuera `.scroll-cue` y `.phone-arrows`, `.topbar` y `.btn` unificados con Studio (`--r-card: 12px`, pills), menú móvil circular (`36×36 px`), `Open Studio` movido dentro del menú móvil con acordeón Studio cerrado por defecto, Hero móvil en 2 líneas sin pills de pasos, fuerza Gym en pasos de `100..500 N`, robot saluda (`clip_saludar-02-gvhmr`) en Tridi Policy, footer sin solapar `.tries` y equipo en grid `2×2` en móvil.
-  - **Simulations (`#/simulations`, `fix(simulations): ...`):** Zoom y línea vertical de pies empatados 1:1 entre humano y robot + botón `Reset view` y alineación automática al ángulo del video, fuerzas `100 / 300 / 500 N`, `#speed` ancho fijo (`72px`, cero CLS), `.mode` concéntrico (`999px`), PiP compacto uniforme (`138×104 px`) con labels consistentes (`Clic para ampliar` / `Clic para minimizar`), `Sitting down` conserva mundo normal (`sceneId !== 'silla'`), `Stones` sin borde cuadrado artificial, viento pausado al pausar simulación, `World`/`Place`/`Tune` ocultos en `Without physics`, sliders en grid `2×2` y `clip_lavar-04-gvhmr` oculto del showcase.
-  - **Live Camera (`#/live`, `fix(live): ...`):** Dock de una fila sin CLS, eliminado botón duplicado (`Stop & save` + `×` descartar), copy sin disculpas de limitaciones, toggle `Vista fija` / `Cámara libre` (auto-desbloquea al arrastrar el 3D), QR más grande con estilo 3D y sin texto de sesión, y `.app-topnav` móvil en tira horizontal de 1 sola línea en todas las pantallas Studio.
+- **Phase 1 + Phase 4 (`feat(web): unify Studio shell, sticky delivery bar, and playback speed controls`):**
+  - Sticky `.app-topbar` with Liquid Glass and active-state hover immunity in `web/src/style.css`; unified radii (circles for icon-only buttons, pills for action buttons, `--r-card: 12px` for panels) and the same 2-pane geometry (`--studio-stage-h`) between `#/live` and `#/upload`.
+  - Removed the extra `.screen-toolbar` mini-header from `#/assembler` (`web/src/screens/assembler.js`), moving the P&ID/CAD toggle to the `rightSlot` of `.app-topbar` and tightening the vertical rhythm in `web/src/screens/assembler.css`.
+  - `#/delivery`: sticky `.dl-toolbar` under `.app-topbar` on desktop (static on mobile `< 1100px`), `SPEEDS = [0.25, 0.5, 1, 2]`, CSS specificity fix with `:where(.dl button:not(.app-topbar button))` for `.dl-speeds`/`.dl-seg`, and immediate sync of `pipVideo.playbackRate` when the speed changes.
+- **Phase 2 + Phase 3 (`feat(live): full-viewport Liquid Glass dock, upper-body mode, and fast pose-only phone camera`):**
+  - `#/live` redesigned to full viewport height (`calc(100svh - var(--topbar-h) - 42px)`) with a centered floating Liquid Glass dock and a strict state machine (`idle` / `connecting` / `live` / `saved`) in `web/src/screens/live.js` and `web/src/style.css`.
+  - Automatic upper-body mode (`upperBodyOnly`) in `physics/src/retarget.js` and `physics/src/index.js`: locks legs and feet to `standQ` when they are out of frame in live mode and shows a calm `"Modo tren superior"` chip.
+  - `#/camera` (`web/src/screens/phone.js`, `data/live/src/index.js`, `data/live/src/relay.js`): `getUserMedia` right on tap before downloading MediaPipe WASM, resolution capped at `480×360` and `24 fps`, `hands: false`, and only pose JSON is sent (~1 KB/frame, no heavy JPEGs every tick).
+- **Phase 5 (`feat(simulations): add MuJoCo chair collision, curate clips, clamp feet, and declutter UI`):**
+  - Added `SIT_CHAIR_SCENE` in `physics/src/scenes.js` (transparent static boxes for the seat `z = 0..0.42 m` and the backrest `x = -0.46 m`, with explicit contact pairs against the G1), aligned 1:1 with `chair.glb` in `web/src/props.js` and turned on automatically for `clip_sentarse-02-gvhmr` in `web/src/stage.js`.
+  - Hid `clip_correr-perfil-gvhmr` and `clip_bailar-grupo-02-gvhmr` from the default showcase in `web/src/screens/simulations.js`.
+  - Floor height clamp `Math.max(0, -lowest)` in `physics/src/retarget.js`.
+  - Cleaner `#/simulations` UI: advanced `.tune` sliders collapsed by default on desktop and mobile, `360px` sidebar and `.pane-label` as a Liquid Glass pill.
+- **Phase 6 (`feat(upload): browser-local MediaPipe video capture with optional GPU server mode`):**
+  - Added `extractPoseClipFromVideo` in `data/live/src/index.js` (deterministic seek at `25 fps` with MediaPipe PoseLandmarker + the `createLiveCapture` filters in the browser).
+  - `#/upload` (`web/src/screens/upload.js`, `web/src/screens/strings/upload.js`, `web/src/style.css`) opens straight into `pick` with `Navegador (24/7)` mode by default, without blocking if the tunnel to the Mac is off, while keeping the optional `Servidor GPU (3D / RL)` mode when the server responds.
+- **Round 2: Desktop + Mobile polish on 3 core screens (`#/`, `#/simulations`, `#/live`):**
+  - **Landing (`#/`, `fix(landing): ...`):** Removed the curved green top border on `.panel`, removed `.scroll-cue` and `.phone-arrows`, `.topbar` and `.btn` unified with Studio (`--r-card: 12px`, pills), circular mobile menu (`36×36 px`), `Open Studio` moved inside the mobile menu with the Studio accordion closed by default, mobile Hero on 2 lines without step pills, Gym force in steps of `100..500 N`, robot waves (`clip_saludar-02-gvhmr`) in Tridi Policy, footer no longer overlapping `.tries` and team in a `2×2` grid on mobile.
+  - **Simulations (`#/simulations`, `fix(simulations): ...`):** Zoom and the vertical foot line matched 1:1 between human and robot + `Reset view` button and automatic alignment to the video angle, forces `100 / 300 / 500 N`, fixed-width `#speed` (`72px`, zero CLS), concentric `.mode` (`999px`), uniform compact PiP (`138×104 px`) with consistent labels (`Clic para ampliar` / `Clic para minimizar`), `Sitting down` keeps the normal world (`sceneId !== 'silla'`), `Stones` without an artificial square border, wind paused when the simulation is paused, `World`/`Place`/`Tune` hidden in `Without physics`, sliders in a `2×2` grid and `clip_lavar-04-gvhmr` hidden from the showcase.
+  - **Live Camera (`#/live`, `fix(live): ...`):** One-row dock with no CLS, removed the duplicate button (`Stop & save` + `×` discard), copy without apologies about limitations, `Vista fija` / `Cámara libre` toggle (unlocks automatically when the 3D view is dragged), larger QR with 3D style and no session text, and mobile `.app-topnav` as a single-line horizontal strip on every Studio screen.
 
-- **Pulido interactivo Landing + Simulations + Live (desktop y móvil):**
-  - Header unificado: hover neutro blanco/glass en `Capture`, `Gym`, `Policy`, `Studio ▾`, `Milestones` y selector de idioma (`.lang-trigger`); botón `How it learns` igualado en superficie y hover a `Open Studio`.
-  - Menú móvil fullscreen edge-to-edge con selector de idioma arriba a la izquierda, líneas divisoras full-bleed con padding interno y `Open Studio` de `52px` alineado en la misma posición vertical exacta que `Push it`.
-  - Hero desktop con cámara 3/4 más cercana (`dist: 1.52`, `aim: 1.02`) y Hero móvil con fila única de 3 chips + órbita libre desactivada en pantallas táctiles/móviles.
-  - Nota técnica registrada: la ligera inclinación lateral del torso en reposo tras ~3 s viene del equilibrio aprendido por el checkpoint `g1-stand.onnx` (300M); para dejarlo 100% recto en física hace falta reentrenar `g1-stand` con mayor penalización de `waist_roll`.
+- **Interactive polish of Landing + Simulations + Live (desktop and mobile):**
+  - Unified header: neutral white/glass hover on `Capture`, `Gym`, `Policy`, `Studio ▾`, `Milestones` and the language selector (`.lang-trigger`); the `How it learns` button matched to `Open Studio` in surface and hover.
+  - Edge-to-edge fullscreen mobile menu with the language selector at the top left, full-bleed divider lines with inner padding and a `52px` `Open Studio` aligned at the exact same vertical position as `Push it`.
+  - Desktop Hero with a closer 3/4 camera (`dist: 1.52`, `aim: 1.02`) and mobile Hero with a single row of 3 chips + free orbit turned off on touch/mobile screens.
+  - Technical note recorded: the slight sideways lean of the torso at rest after ~3 s comes from the balance learned by the `g1-stand.onnx` (300M) checkpoint; to make it 100% straight in physics, `g1-stand` needs to be retrained with a higher `waist_roll` penalty.
 
-- **Estandarización del Design System (`docs/design-system.md`):**
-  - Documentadas las reglas congeladas tras el pulido del Header + Hero (3 niveles de superficie sobre WebGL, popovers unificados sin bordes anidados, GPU compositing sin flickering, navbar móvil attached con scroll lock y fade puro, copy-budget ES/EN y progressive disclosure para pantallas densas de Studio). Enlazado en `docs/README.md` y `AGENTS.md` para que cualquier agente futuro lo siga automáticamente.
+- **Design System standardization (`docs/design-system.md`):**
+  - Documented the rules frozen after the Header + Hero polish (3 surface levels over WebGL, unified popovers without nested borders, GPU compositing without flickering, attached mobile navbar with scroll lock and pure fade, ES/EN copy budget and progressive disclosure for dense Studio screens). Linked in `docs/README.md` and `AGENTS.md` so any future agent follows it automatically.
 
-## Qué funcionó
+## What worked
 
-- `npm --prefix data/live run check` pasó en verde.
-- `npm --prefix physics run check` pasó las 13 suites (incluyendo paridad `0.0e+0` en retargeting, escenas, mundos y assembler).
-- `npm --prefix web run check` pasó con 100% de paridad ES/EN y todos los lookups resueltos.
-- `npm --prefix web run build` compiló `web/dist` limpio con 0 errores en cada fase.
+- `npm --prefix data/live run check` passed green.
+- `npm --prefix physics run check` passed all 13 suites (including `0.0e+0` parity in retargeting, scenes, worlds and assembler).
+- `npm --prefix web run check` passed with 100% ES/EN parity and every lookup resolved.
+- `npm --prefix web run build` built `web/dist` cleanly with 0 errors in every phase.
 
-## Qué no funcionó
+## What did not work
 
-- Sin fallos bloqueantes. Un detalle detectado y corregido a tiempo: `.dl button:not(.app-topbar button)` en `delivery.css` tenía especificidad `(0,2,2)` que pisaba `.dl-speeds button` `(0,1,1)` — resuelto envolviendo el reset en `:where(...)`.
+- No blocking failures. One detail caught and fixed in time: `.dl button:not(.app-topbar button)` in `delivery.css` had specificity `(0,2,2)`, which overrode `.dl-speeds button` `(0,1,1)`; solved by wrapping the reset in `:where(...)`.
 
-## Decisiones
+## Decisions
 
-- Se rebasió `juan/studio-overhaul` sobre `origin/main` (dejando `main` local intacto) para incorporar la regla §2.5 del `audit-playbook.md` y el delta audit previo de `#/assembler`.
-- En `#/camera` se envía solo pose JSON (sin JPEG) para recortar >95% de ancho de banda por el túnel de Cloudflare; `#/live` renderiza el esqueleto limpio sobre el fondo oscuro del panel.
-- Los clips `clip_correr-perfil-gvhmr` y `clip_bailar-grupo-02-gvhmr` se mantienen en `preloaded.json` para no romper `#/delivery`, pero se ocultan del gallery por defecto en `#/simulations`.
+- `juan/studio-overhaul` was rebased onto `origin/main` (leaving local `main` untouched) to bring in rule §2.5 of `audit-playbook.md` and the earlier delta audit of `#/assembler`.
+- In `#/camera` only pose JSON is sent (no JPEG) to cut >95% of bandwidth through the Cloudflare tunnel; `#/live` renders the clean skeleton over the panel's dark background.
+- The clips `clip_correr-perfil-gvhmr` and `clip_bailar-grupo-02-gvhmr` stay in `preloaded.json` so `#/delivery` does not break, but they are hidden from the default gallery in `#/simulations`.
 
-## Sigue
+## Next
 
-- Juan prueba manualmente el build de producción en local (`npm --prefix web run preview -- --host`) en las 5 pantallas + celular (`#/camera`).
-- Tras aprobación manual de Juan, hacer `scripts/ship.sh` y push cuando él indique.
+- Juan manually tests the production build locally (`npm --prefix web run preview -- --host`) on the 5 screens + phone (`#/camera`).
+- After Juan's manual approval, run `scripts/ship.sh` and push when he says so.

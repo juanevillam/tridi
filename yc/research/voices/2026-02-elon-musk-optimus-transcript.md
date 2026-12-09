@@ -1,9 +1,9 @@
-# Transcripción cruda: Elon Musk sobre humanoides y Optimus (Dwarkesh Patel, feb 2026)
+# Raw transcript: Elon Musk on humanoids and Optimus (Dwarkesh Patel, Feb 2026)
 
-- Video: [Elon Musk – "In 36 months, the cheapest place to put AI will be space"](https://youtu.be/BYXbuik3dgA?t=4642), Dwarkesh Patel, publicado el 2026-02-05.
-- Tramo: de 1:17:00 a 1:30:40. El bloque de robots va de 1:17:22 a 1:30:21.
-- La hicimos con whisper.cpp (`large-v3-turbo`) sin corrección manual, así que puede tener errores de transcripción. Las marcas de tiempo son del video completo.
-- El resumen y lo que aplica a Tridi están en [`2026-02-elon-musk-optimus.md`](2026-02-elon-musk-optimus.md).
+- Video: [Elon Musk – "In 36 months, the cheapest place to put AI will be space"](https://youtu.be/BYXbuik3dgA?t=4642), Dwarkesh Patel, published on 2026-02-05.
+- Segment: from 1:17:00 to 1:30:40. The robot block runs from 1:17:22 to 1:30:21.
+- We made it with whisper.cpp (`large-v3-turbo`) with no manual correction, so it may have transcription errors. The timestamps are from the full video.
+- The summary and what applies to Tridi are in [`2026-02-elon-musk-optimus.md`](2026-02-elon-musk-optimus.md).
 
 [1:17:00] That would be much worse than if all of the cells in your spreadsheet were calculated by
 

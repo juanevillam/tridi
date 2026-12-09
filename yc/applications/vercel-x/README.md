@@ -1,9 +1,9 @@
 # Vercel X
 
-- **Programa:** [Vercel X](https://vercel.com/x/apply), en San Francisco. Cierre: 29 nov 2026, 11:59 PM PT.
-- **Envió:** Pastor, como aplicante principal. Participantes: Juan y Ale. César no, porque no iba a viajar; hoy ya no está en el equipo.
-- **Fecha exacta de envío:** `TODO(pastor)`, antes del 29 nov.
-- **Respuestas:** [`answers.md`](answers.md), sacadas del documento que se copió al formulario. Vercel no deja ver la aplicación enviada.
-- **Video:** [`video-script.md`](video-script.md). `TODO(pastor)`: el enlace no listado que se puso.
-- **Código enlazado:** `github.com/juanevillam/tridi`. Por eso el repo sigue público hasta que respondan.
-- **Resultado:** pendiente.
+- **Program:** [Vercel X](https://vercel.com/x/apply), in San Francisco. Deadline: Nov 29, 2026, 11:59 PM PT.
+- **Sent by:** Pastor, as the main applicant. Participants: Juan and Ale. Not César, because he was not going to travel; today he is no longer on the team.
+- **Exact send date:** `TODO(pastor)`, before Nov 29.
+- **Answers:** [`answers.md`](answers.md), taken from the document that was copied into the form. Vercel does not let you see a sent application.
+- **Video:** [`video-script.md`](video-script.md). `TODO(pastor)`: the unlisted link that was used.
+- **Linked code:** `github.com/juanevillam/tridi`. That is why the repo stays public until they answer.
+- **Result:** pending.

@@ -1,48 +1,48 @@
 ---
-persona: Juan
-rama: juan/studio-overhaul
-sesion: 8218dc4f-4ef9-4d1a-bf92-d5f441a9c4bf
-inicio: 2026-11-26 15:45
-estado: abierta
+person: Juan
+branch: juan/studio-overhaul
+session: 8218dc4f-4ef9-4d1a-bf92-d5f441a9c4bf
+started: 2026-11-26 15:45
+status: open
 ---
 
-# Landing visual 3D scrolleable de Tridi Industrial (`/industrial`)
+# Scrollable 3D visual landing for Tridi Industrial (`/industrial`)
 
-## Objetivo
+## Goal
 
-Reemplazar la vista genérica de `vertical.js` para `/industrial` por una experiencia 3D scrolleable cinematográfica en `juan/studio-overhaul` enfocada en `factory_cell` (banda transportadora + prensa selladora + pistón desviador + brazo robótico paletizador de 6 ejes + gabinete PLC S7-1200 / PackML) dentro de un entorno de planta futurista dark-monochrome con acentos `--signal: #c8ff2e`, aislada en `web/src/landing/industrial/` con carga diferida en `web/src/router.js` y sin tocar `/`, `home.js`, `header.js` ni `milestones`.
+Replace the generic `vertical.js` view for `/industrial` with a cinematic scrollable 3D experience in `juan/studio-overhaul` focused on `factory_cell` (conveyor belt + sealing press + diverter piston + 6-axis palletizing robot arm + PLC S7-1200 / PackML cabinet) inside a futuristic dark-monochrome plant environment with `--signal: #c8ff2e` accents, isolated in `web/src/landing/industrial/` with lazy loading in `web/src/router.js` and without touching `/`, `home.js`, `header.js` or `milestones`.
 
-## Qué se hizo
+## What was done
 
-- **Módulos dedicados en `web/src/landing/industrial/`:**
-  - `industrial-world.js`: escena WebGL Three.js procedural sincrónica (`0` `.glb` externos, sin espera de MuJoCo WASM, `FILM_PIXEL_RATIO = 1.5`, PMREM arquitectónico y `dispose()` completo de GPU/ResizeObserver/rAF al desmontar). Replica la geometría y estaciones reales de `physics/models/factory_cell/factory_cell.xml` (tolva/pesaje `ST-01`, visión + pórtico sellador + torreta Andon `ST-02/03`, pistón neumático + bandeja rechazo + Euro-pallet `ST-04`, gabinete NEMA 12 PLC S7-1200 + HMI, haces ópticos `PE-01/PE-02/PE-03` en `--signal`) más un brazo robótico articulado de 6 ejes y nave industrial minimalista con cerchas, luminarias lineales y anillo holográfico de foco por estación.
-  - `industrial-landing.js`: narrativa en 3 capítulos + cierre unificado (`closingSectionHTML` + `footerHTML`), smooth scroll Lenis + cámaras interpoladas por capítulo, selector interactivo de 4 estaciones en Capítulo 2 (`Tridi Assembler`), toggle en vivo de modo PLC (`Sync óptico 0,0 % merma` vs `Timer fijo 28,0 % patinaje`) y recetas `ISA-88` (`250 g / 500 g / 1 kg`) en Capítulo 3 (`Validación física & PLC / PackML`), HUD unificado inferior derecho (`PACKML · EXECUTE / FAULT`, ciclo, merma y LEDs `PE-01..03`) y CTAs a `/assembler`, `/simulations/factory_cell` y `/delivery`.
-  - `industrial.css`: estilos encapsulados bajo `.industrial-landing` siguiendo `docs/design-system.md` (un solo CTA verde por capítulo, inmunidad de contraste activo en `:hover`, layout móvil `<= 860px` con scroll-snap y `.phone-arrows`).
-  - `strings.js`: diccionario bilingüe ES/EN completo registrado en `web/scripts/check-i18n.mjs`.
-- **Conexión lazy en `web/src/router.js`:** `/industrial` carga `./landing/industrial/industrial-landing.js` como chunk separado (`39.95 kB` JS / `14.00 kB` gzip; `5.28 kB` CSS / `1.51 kB` gzip).
+- **Dedicated modules in `web/src/landing/industrial/`:**
+  - `industrial-world.js`: synchronous procedural Three.js WebGL scene (`0` external `.glb`, no wait for MuJoCo WASM, `FILM_PIXEL_RATIO = 1.5`, architectural PMREM and full `dispose()` of GPU/ResizeObserver/rAF on unmount). It replicates the real geometry and stations of `physics/models/factory_cell/factory_cell.xml` (hopper/weighing `ST-01`, vision + sealing gantry + Andon tower `ST-02/03`, pneumatic piston + reject tray + Euro-pallet `ST-04`, NEMA 12 PLC S7-1200 cabinet + HMI, `PE-01/PE-02/PE-03` optical beams in `--signal`) plus an articulated 6-axis robot arm and a minimalist industrial hall with trusses, linear light fixtures and a holographic focus ring per station.
+  - `industrial-landing.js`: 3-chapter narrative + unified closing (`closingSectionHTML` + `footerHTML`), Lenis smooth scroll + interpolated cameras per chapter, interactive 4-station selector in Chapter 2 (`Tridi Assembler`), live PLC mode toggle (`Sync óptico 0,0 % merma` vs `Timer fijo 28,0 % patinaje`) and `ISA-88` recipes (`250 g / 500 g / 1 kg`) in Chapter 3 (`Validación física & PLC / PackML`), unified bottom-right HUD (`PACKML · EXECUTE / FAULT`, cycle, scrap and `PE-01..03` LEDs) and CTAs to `/assembler`, `/simulations/factory_cell` and `/delivery`.
+  - `industrial.css`: styles scoped under `.industrial-landing` following `docs/design-system.md` (a single green CTA per chapter, active contrast immunity on `:hover`, mobile layout `<= 860px` with scroll-snap and `.phone-arrows`).
+  - `strings.js`: full bilingual ES/EN dictionary registered in `web/scripts/check-i18n.mjs`.
+- **Lazy wiring in `web/src/router.js`:** `/industrial` loads `./landing/industrial/industrial-landing.js` as a separate chunk (`39.95 kB` JS / `14.00 kB` gzip; `5.28 kB` CSS / `1.51 kB` gzip).
 
-## Qué funcionó
+## What worked
 
-- `npm --prefix web run check`: `17` diccionarios ES/EN (`983` claves), `750` lookups, `check-skeleton` y `check-video-overlay` en verde.
-- `npm --prefix web run build`: Vite `8.3.4` (`411` módulos) en `776 ms`, chunk `industrial-landing` separado.
-- Verificación visual en navegador real (`1440×900` desktop y `390×844` móvil) con `0` errores de consola/WebGL tanto en carga/interacción como al desmontar ruta hacia `/rovers`.
+- `npm --prefix web run check`: `17` ES/EN dictionaries (`983` keys), `750` lookups, `check-skeleton` and `check-video-overlay` green.
+- `npm --prefix web run build`: Vite `8.3.4` (`411` modules) in `776 ms`, separate `industrial-landing` chunk.
+- Visual check in a real browser (`1440×900` desktop and `390×844` mobile) with `0` console/WebGL errors both during load/interaction and when unmounting the route toward `/rovers`.
 
-## Qué no funcionó (y se corrigió)
+## What did not work (and was fixed)
 
-- Primera pasada de screenshots detectó: (1) regla global `button:hover:not(:disabled)` sobreescribiendo el fondo verde del botón de estación activo al hacer hover, (2) `.eyebrow` redundante al lado de `.hero-platforms`, (3) tercer CTA (`Ver Entregables`) en `#validation` rozando el borde inferior a `900 px` de alto, y (4) encuadre móvil demasiado cerrado en Hero. Todo corregido y re-verificado en screenshots v2.
+- The first pass of screenshots found: (1) the global rule `button:hover:not(:disabled)` overriding the green background of the active station button on hover, (2) a redundant `.eyebrow` next to `.hero-platforms`, (3) a third CTA (`Ver Entregables`) in `#validation` touching the bottom edge at `900 px` height, and (4) a mobile framing that was too tight in the Hero. All fixed and re-verified in v2 screenshots.
 
-## Decisiones
+## Decisions
 
-- Usar una escena Three.js dedicada en `industrial-world.js` (reflejando las coordenadas/estaciones reales de `physics/models/factory_cell/factory_cell.xml`) en lugar de compartir el singleton MuJoCo G1 de `robot-host.js`, para obtener arranque instantáneo, 0 interferencia con `/` y `dispose()` WebGL determinista al cambiar de ruta.
+- Use a dedicated Three.js scene in `industrial-world.js` (mirroring the real coordinates/stations of `physics/models/factory_cell/factory_cell.xml`) instead of sharing the MuJoCo G1 singleton from `robot-host.js`, to get instant startup, 0 interference with `/` and a deterministic WebGL `dispose()` when changing routes.
 
-- **Iteración v3 (feedback de Juan — escala, densidad, iluminación `world.js`, copy Hero y drag-orbit):**
-  - `industrial-world.js`: escalada a mega-fábrica 1:1 (celda principal `6.0 m`, silo dosificador `2.8 m`, pórtico sellador `2.45 m`, brazo industrial de 6 ejes `2.4 m`, gabinete NEMA 12 Siemens S7-1200 + pantalla HMI SCADA renderizada en canvas `2.15 m`), sumadas 2 líneas paralelas activas (`z = ±5.8 m`) con brazos y cajas en movimiento, puente grúa móvil superior, 2 AGVs autónomos en pasillos, mezzanine elevada, racks AS/RS, iluminación ciber-crepuscular idéntica a `world.js` (`0x151c29`, `Sky` PMREM, piso PBR `world-textures.js`, conos volumétricos Fresnel y pools elípticos). Corregida la dirección de drag-and-drop (`z - sin(az)` idéntico a `home.js`).
-  - `strings.js` + `industrial.css`: recortado el Hero al mismo presupuesto de copy de Humanoides (`Plantas que corren / antes del PLC`), lede de 2 líneas sin corte a la izquierda, y foco orbital dinámico por estación al cambiar entre `ST-01`, `ST-02/03`, `ST-04` y `PLC S7-1200`.
+- **Iteration v3 (Juan's feedback — scale, density, `world.js` lighting, Hero copy and drag-orbit):**
+  - `industrial-world.js`: scaled to a 1:1 mega-factory (main cell `6.0 m`, dosing silo `2.8 m`, sealing gantry `2.45 m`, 6-axis industrial arm `2.4 m`, NEMA 12 Siemens S7-1200 cabinet + canvas-rendered SCADA HMI screen `2.15 m`), added 2 active parallel lines (`z = ±5.8 m`) with moving arms and boxes, a moving overhead crane, 2 autonomous AGVs in the aisles, a raised mezzanine, AS/RS racks, and cyber-twilight lighting identical to `world.js` (`0x151c29`, `Sky` PMREM, PBR floor `world-textures.js`, Fresnel volumetric cones and elliptical pools). Fixed the drag-and-drop direction (`z - sin(az)`, identical to `home.js`).
+  - `strings.js` + `industrial.css`: trimmed the Hero to the same copy budget as Humanoids (`Plantas que corren / antes del PLC`), a 2-line lede with no cut on the left, and dynamic orbital focus per station when switching between `ST-01`, `ST-02/03`, `ST-04` and `PLC S7-1200`.
 
-- **Iteración v4 (IK físico de paletizado + Giga-Factory campus amplio y calmo):**
-  - `industrial-world.js`: reemplazado el movimiento oscilatorio por **IK analítico de 2 eslabones con easing quíntico (minimum-jerk)** en el brazo de 6 ejes: la caja frena en el tope del buffer (`x = 2.35`), el gripper la toma físicamente, describe un arco suave y la apila en el Euro-pallet (`2×2×2`, 8 posiciones reales); al completarse los 8 espacios, el shuttle desliza el pallet lleno por la cama de rodillos mientras entra un pallet vacío (cero cajas desapareciendo). En modo `slip`, el pistón empuja la caja por la rampa inclinada con caída por gravedad hacia un contenedor de rechazo con paredes.
-  - Mundo ampliado a campus **Giga-Factory de `140×80 m`** con cámara shift-lens arquitectónica idéntica a `home.js` (`m[9] = -m[5] * tan(el)` + `Sky` + `FogExp2 0.0135`): 3 zonas diferenciadas (bahía central + 2 líneas paralelas calmas a `z = ±9.5 m`, ala de silos de acero inoxidable con tuberías aéreas y mezzanine de sala de control acristalada con escalera) y props variados (montacargas eléctrico, remolcador con pallet, 2 AMRs estacionados en base de carga, estaciones de operador HMI + gabinetes de herramientas, bolardos de seguridad y jardineras arquitectónicas con árboles interiores).
+- **Iteration v4 (physical palletizing IK + wide and calm Giga-Factory campus):**
+  - `industrial-world.js`: replaced the oscillating motion with **analytic 2-link IK with quintic (minimum-jerk) easing** on the 6-axis arm: the box stops at the buffer end stop (`x = 2.35`), the gripper physically picks it up, traces a smooth arc and stacks it on the Euro-pallet (`2×2×2`, 8 real positions); when the 8 slots are full, the shuttle slides the full pallet along the roller bed while an empty pallet comes in (zero boxes disappearing). In `slip` mode, the piston pushes the box down the inclined ramp, falling by gravity into a walled reject bin.
+  - World expanded to a **`140×80 m` Giga-Factory** campus with an architectural shift-lens camera identical to `home.js` (`m[9] = -m[5] * tan(el)` + `Sky` + `FogExp2 0.0135`): 3 distinct zones (central bay + 2 calm parallel lines at `z = ±9.5 m`, a stainless-steel silo wing with overhead piping and a glass-walled control room mezzanine with stairs) and varied props (electric forklift, tugger with pallet, 2 AMRs parked at a charging base, HMI operator stations + tool cabinets, safety bollards and architectural planters with indoor trees).
 
-## Sigue
+## Next
 
-- Iterar visualmente con Juan sobre `/industrial` en `juan/studio-overhaul` (sin deploy ni merge/push a `main`).
+- Iterate visually with Juan on `/industrial` in `juan/studio-overhaul` (no deploy and no merge/push to `main`).

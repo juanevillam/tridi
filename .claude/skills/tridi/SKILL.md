@@ -1,11 +1,11 @@
 ---
 name: tridi
-description: Tridi team workflow (Juan, Pastor, Ale). Use it to set up a teammate's machine (/tridi setup - clone juanevillam/tridi, hooks, dependencies, personal branch), to catch up on where the company and the YC application stand (/tridi estado), and whenever working in the tridi repo - syncing with main, shipping with scripts/ship.sh, keeping the session log in docs/log, auto-syncing the 2-layer documentation in docs/, or working on the Y Combinator application in yc/. Trigger on /tridi, "set up tridi", "ponme al día", "ship this", "update the bitácora", or any work inside the tridi repo.
+description: Tridi team workflow (Juan, Pastor, Ale). Use it to set up a teammate's machine (/tridi setup - clone juanevillam/tridi, hooks, dependencies, personal branch), to catch up on where the company and the YC application stand (/tridi status), and whenever working in the tridi repo - syncing with main, shipping with scripts/ship.sh, keeping the session log in docs/log, auto-syncing the 2-layer documentation in docs/, or working on the Y Combinator application in yc/. Trigger on /tridi, "set up tridi", "catch me up", "ship this", "update the session log", or any work inside the tridi repo.
 ---
 
 # Tridi: team workflow
 
-Talk to the person in Spanish. Code, commits and PRs in English. The repo's `AGENTS.md` is the source of truth; this skill is the short path.
+Talk to the person in English. Everything in the repo is English: code, commits, PRs, docs and session logs. The repo's `AGENTS.md` is the source of truth; this skill is the short path.
 
 ## What Tridi is, in one breath
 
@@ -25,9 +25,9 @@ Stop at the first failure and give the exact fix.
 4. **Hooks:** `scripts/setup.sh` (pre-push guard for `main`, `pull.rebase`, `rerere`).
 5. **Dependencies:** `uv` (`brew install uv`) then `uv sync` in `data/` and `training/`; `npm install` in `web/`, `physics/` and `data/live/`. The first `data` run downloads its models to `data/models/`.
 6. **Branch:** ask their name and first topic: `git switch -c <name>/<topic>` (lowercase, no accents).
-7. **Close:** tell them to open Claude Code / Antigravity inside `tridi/` and trust the folder so its hooks run, then run `/tridi estado`.
+7. **Close:** tell them to open Claude Code / Antigravity inside `tridi/` and trust the folder so its hooks run, then run `/tridi status`.
 
-## `/tridi estado`
+## `/tridi status`
 
 Read, in order, and summarize in a few lines what changed and what is next for this person:
 
@@ -45,12 +45,12 @@ Read, in order, and summarize in a few lines what changed and what is next for t
     1. **Layer 1 (Human-First):** `docs/ROADMAP.md` and `docs/status.md` (plus `docs/README.md` if a new active document is created).
     2. **Layer 2 (Technical):** `docs/infra-and-security.md`, `docs/architecture-and-sim2real.md`, or `docs/contract.md` depending on the area touched.
   - **Public Mirror Boundary:** `yc/` lives exclusively in the private repo `juanevillam/tridi` and must **NEVER** be pushed to the public mirror `Torpass/tridi`.
-- **Session log:** one file per session in `docs/log/` (`YYYY-MM-DD-HHMM-<person>-<topic>.md`, `sesion: <id from the bitacora hook>`), updated before finishing every reply. Template in `docs/log/README.md`.
+- **Session log:** one file per session in `docs/log/` (`YYYY-MM-DD-HHMM-<person>-<topic>.md`, `session: <id from the log hook>`), updated before finishing every reply. Template in `docs/log/README.md`.
 
 ## Working on the YC application
 
 - Every claim must be backed by `yc/truth-today.md` and `yc/yc-w27-reference.md`; if it is not there, add it with its proof or drop it.
-- Form answers in plain English, short, numbers over adjectives. Team notes in Spanish.
+- Form answers in plain English, short, numbers over adjectives. Team notes in English too.
 - `TODO(name)` items are facts only that person knows: ask, never invent them.
 - YC research (every startup of the 2026 batches, public applications, robotics deep dive): `yc/research/startups/`. Refresh with `python3 yc/research/startups/update.py`.
 

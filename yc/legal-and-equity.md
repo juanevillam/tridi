@@ -1,48 +1,48 @@
-# Empresa, equity y propiedad
+# Company, equity and ownership
 
-Nada de esto es asesoría legal: es la lista de lo que hay que decidir y a quién preguntar.
+None of this is legal advice: it is the list of what needs to be decided and whom to ask.
 
-## Para aplicar no hace falta empresa
+## You do not need a company to apply
 
-YC acepta aplicaciones sin entidad legal, y fundadores de fuera de EE. UU. Si nos aceptan, YC normalmente pide una **C-corp de Delaware** (o una estructura que pueda invertir en ella) y ayuda a hacerla. No incorporar nada antes de saber si entramos, salvo que un abogado diga otra cosa.
+YC accepts applications without a legal entity, and founders from outside the US. If we are accepted, YC usually asks for a **Delaware C-corp** (or a structure that can invest in one) and helps set it up. Do not incorporate anything before knowing whether we get in, unless a lawyer says otherwise.
 
-`TODO`: confirmar en [YC FAQ](https://www.ycombinator.com/faq) las condiciones actuales para fundadores no estadounidenses.
+`TODO`: confirm in the [YC FAQ](https://www.ycombinator.com/faq) the current conditions for non-US founders.
 
-## Reparto entre fundadores (decidir antes de enviar)
+## Split between founders (decide before sending)
 
-El formulario pregunta cómo se reparte la empresa. Lo que YC recomienda en general: repartos parejos o casi, entre quienes van a trabajar full-time, con **vesting** (4 años, 1 de cliff) para todos. Un reparto muy desigual o sin vesting levanta preguntas.
+The form asks how the company is split. What YC generally recommends: equal or nearly equal splits among those who will work full-time, with **vesting** (4 years, 1-year cliff) for everyone. A very uneven split or no vesting raises questions.
 
-| Decisión | Estado |
+| Decision | Status |
 | --- | --- |
-| Quiénes son fundadores | `TODO(equipo)` |
-| Porcentaje de cada uno | `TODO(equipo)` |
-| Vesting | Recomendado: 4 años con 1 de cliff |
-| Quién es CEO | `TODO(equipo)` |
+| Who the founders are | `TODO(team)` |
+| Each person's percentage | `TODO(team)` |
+| Vesting | Recommended: 4 years with a 1-year cliff |
+| Who is CEO | `TODO(team)` |
 
-Hablarlo una vez, en persona, y escribirlo aquí. Es la conversación que más startups rompe si se deja para después.
+Talk about it once, in person, and write it down here. It is the conversation that breaks the most startups if it is left for later.
 
-## Propiedad del código
+## Code ownership
 
-El código nació en Platanus Hack 26, en un repo **público** de la organización `platanus-hack`. Preguntas abiertas:
+The code was born at Platanus Hack 26, in a **public** repo of the `platanus-hack` organization. Open questions:
 
-1. `TODO`: ¿las bases de Platanus Hack 26 dicen algo sobre la propiedad intelectual de lo construido? Leerlas.
-2. ¿Qué licencia tiene el repo público? Hoy no tiene archivo `LICENSE`: por defecto, los derechos son de los autores (nosotros). Si queremos que el código siga abierto o no, decidirlo.
-3. Todos los fundadores tienen que ceder su parte del código a la empresa cuando exista (es estándar en la incorporación).
-4. Rafael Fernández (@rafafdz) aparece con 4 commits: son la plantilla de los organizadores, no código del producto.
+1. `TODO`: do the Platanus Hack 26 rules say anything about the intellectual property of what was built? Read them.
+2. What license does the public repo have? Today it has no `LICENSE` file: by default, the rights belong to the authors (us). Decide whether we want the code to stay open or not.
+3. All the founders have to assign their part of the code to the company once it exists (this is standard at incorporation).
+4. Rafael Fernández (@rafafdz) appears with 4 commits: they are the organizers' template, not product code.
 
 ## Deploy
 
-El demo vivo sale del espejo público `Torpass/tridi` (cuenta de Pastor), que copia el repo del hackathon. Opciones:
+The live demo comes from the public mirror `Torpass/tridi` (Pastor's account), which copies the hackathon repo. Options:
 
-- **Dejarlo así** mientras dure la aplicación: el demo sigue funcionando y no tocamos nada.
-- **Mover el deploy a este repo privado** cuando el producto siga aquí: un proyecto de Vercel conectado a `juanevillam/tridi` (o a una organización de GitHub de Tridi), con dominio propio.
+- **Leave it as it is** while the application lasts: the demo keeps working and we touch nothing.
+- **Move the deploy to this private repo** once the product continues here: a Vercel project connected to `juanevillam/tridi` (or to a Tridi GitHub organization), with its own domain.
 
-Este repo no tiene espejo (se borró `scripts/mirror.sh`), así que nada privado llega al espejo público.
+This repo has no mirror (`scripts/mirror.sh` was deleted), so nothing private reaches the public mirror.
 
-## Dónde vive el repo
+## Where the repo lives
 
-Hoy en la cuenta personal de Juan (`juanevillam/tridi`, privado). Cuando haya fundadores definidos, conviene crear una **organización de GitHub `tridi`** (si está libre) y transferirlo: `gh repo transfer` mantiene historia, issues y redirecciones.
+Today in Juan's personal account (`juanevillam/tridi`, private). Once the founders are defined, it is worth creating a **`tridi` GitHub organization** (if the name is free) and transferring it: `gh repo transfer` keeps history, issues and redirects.
 
-## Visa (si entramos)
+## Visa (if we get in)
 
-El batch es presencial en San Francisco. Fundadores venezolanos necesitan visa para entrar a EE. UU. `TODO`: revisar qué pasaporte tiene cada uno, tiempos de cita de visa, y lo que dice YC para fundadores internacionales. Es lo que más tiempo toma: empezar apenas haya entrevista.
+The batch is in person in San Francisco. Venezuelan founders need a visa to enter the US. `TODO`: check which passport each person has, visa appointment wait times, and what YC says for international founders. This is what takes the longest: start as soon as there is an interview.

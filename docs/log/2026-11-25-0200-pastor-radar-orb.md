@@ -1,38 +1,38 @@
 ---
-persona: Pastor
-rama: pastor/hardware-catalog-and-lab4
-sesion: manual
-inicio: 2026-11-25 02:00
-estado: cerrada
+person: Pastor
+branch: pastor/hardware-catalog-and-lab4
+session: manual
+started: 2026-11-25 02:00
+status: closed
 ---
 
-# Radar técnico: evaluación y fork de orbefab/orbe
+# Technical radar: evaluation and fork of orbefab/orbe
 
-## Objetivo
+## Goal
 
-Evaluar si el simulador open-source de circuitos y microcontroladores `orbefab/orbe` compite o complementa a Tridi, documentarlo en el radar técnico del repo y guardar un fork en la cuenta personal de GitHub (`Torpass`).
+Evaluate whether the open-source circuit and microcontroller simulator `orbefab/orbe` competes with or complements Tridi, document it in the repo's technical radar and keep a fork on the personal GitHub account (`Torpass`).
 
-## Qué se hizo
+## What was done
 
-- Se auditó el repositorio `orbefab/orbe` (`v0.3.0`, Rust puro, `MIT OR Apache-2.0`, emulación instrucción por instrucción de `ATmega328P` y `ESP32-S3`, solver eléctrico DC/transitorio, compilación a WASM y catálogo de ~96 piezas) y se contrastó contra `physics/src/assembler.js` y `physics/components/catalog.json`.
-- Se creó el fork en la cuenta personal de Pastor: `https://github.com/Torpass/orbe`.
-- Se creó [`docs/radar-herramientas.md`](../radar-herramientas.md) con el análisis técnico, diferencias frente a Vertical 2 de Tridi, limitaciones actuales (`L298N`, `HC-SR04`, motores TT aún ausentes en `v0.3.0`) y ruta de adopción progresiva.
-- Se registró el nuevo documento activo en [`docs/README.md`](../README.md).
+- Audited the `orbefab/orbe` repository (`v0.3.0`, pure Rust, `MIT OR Apache-2.0`, instruction-by-instruction emulation of `ATmega328P` and `ESP32-S3`, DC/transient electrical solver, WASM build and a catalog of ~96 parts) and compared it against `physics/src/assembler.js` and `physics/components/catalog.json`.
+- Created the fork on Pastor's personal account: `https://github.com/Torpass/orbe`.
+- Created [`docs/radar-herramientas.md`](../radar-herramientas.md) with the technical analysis, differences from Tridi's Vertical 2, current limitations (`L298N`, `HC-SR04`, TT motors still missing in `v0.3.0`) and a path for gradual adoption.
+- Registered the new active document in [`docs/README.md`](../README.md).
 
-## Qué funcionó
+## What worked
 
-- Fork creado y verificado vía `gh repo fork orbefab/orbe --clone=false` bajo la cuenta activa `Torpass`.
-- Documentación integrada respetando el estándar de 2 capas en `docs/`.
+- Fork created and verified via `gh repo fork orbefab/orbe --clone=false` under the active `Torpass` account.
+- Documentation integrated following the 2-layer standard in `docs/`.
 
-## Qué no funcionó
+## What did not work
 
-- Sin incidencias.
+- No issues.
 
-## Decisiones
+## Decisions
 
-- **Clasificación:** `orbefab/orbe` es complemento directo de Vertical 2 (electrónica + ejecución de `.hex`), no competencia de MuJoCo/RL, Humanoides ni Plantas P&ID/PLC.
-- **Prioridad:** Mantenerlo en radar sin desviar el foco actual de `P-1` (reconocimiento de imágenes P&ID / VLM) ni la validación con ZAKA (`A-1`). A corto plazo solo considerar pruebas de humo CLI sobre los `.ino` de `training/export_mcu.py` y posible contacto de comunidad (`J-1`).
+- **Classification:** `orbefab/orbe` is a direct complement to Vertical 2 (electronics + `.hex` execution), not a competitor to MuJoCo/RL, Humanoids or P&ID/PLC Plants.
+- **Priority:** Keep it on the radar without pulling focus from the current `P-1` (P&ID image recognition / VLM) or the validation with ZAKA (`A-1`). In the short term, only consider CLI smoke tests on the `.ino` files from `training/export_mcu.py` and a possible community contact (`J-1`).
 
-## Sigue
+## Next
 
-- Confirmar si se hace `scripts/ship.sh` de la rama o si se acumula junto al siguiente bloque de `P-1`.
+- Confirm whether to run `scripts/ship.sh` for the branch or batch it with the next `P-1` block.

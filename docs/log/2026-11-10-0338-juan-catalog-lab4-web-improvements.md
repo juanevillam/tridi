@@ -1,33 +1,33 @@
-# 2026-11-10 03:38 — Juan — Mejoras aditivas sobre `P-1..P-4` (14 componentes 3D, `factory-cell.onnx` y conexión en `web/`)
+# 2026-11-10 03:38 — Juan — Additive improvements on `P-1..P-4` (14 3D components, `factory-cell.onnx` and connection in `web/`)
 
-- **Persona:** Juan (@juanevillam)
-- **Rama:** `juan/experimental`
-- **Tareas:** Mejoras aditivas sobre `P-1`, `P-2`, `P-3`, `P-4` y conexión en `web/` (`J-1`)
+- **Person:** Juan (@juanevillam)
+- **Branch:** `juan/experimental`
+- **Tasks:** Additive improvements on `P-1`, `P-2`, `P-3`, `P-4` and connection in `web/` (`J-1`)
 
-## Qué se hizo
+## What was done
 
-1. **14 Modelos 3D Aislados en MuJoCo para todo el Catálogo (`P-1` — `physics/models/components/*.xml` y `physics/scripts/sync-hardware-catalog.py`):**
-   - Sobre la base del catálogo de Pastor (`physics/components/catalog.json`), completamos las 6 escenas 3D dedicadas que faltaban (`esp32_devkit_v1.xml`, `plc_s7_1200.xml`, `tb6612fng.xml`, `apds9960_optical.xml`, `cny70_ir_reflective.xml`, `caster_front_patin.xml`) para que los **14 componentes** tengan su propio modelo 3D aislado (`nq = 1, nu = 1`) con geometría PCB/industrial realista y eje articulado interactivo.
-   - Se añadió el preset `factory_cell` en `physics/components/catalog.json` para que el catálogo cubra tanto los robots móviles (`luigi_lab3`, `luigi_lab4`) como la línea industrial.
+1. **14 Isolated 3D Models in MuJoCo for the whole Catalog (`P-1` — `physics/models/components/*.xml` and `physics/scripts/sync-hardware-catalog.py`):**
+   - Building on Pastor's catalog (`physics/components/catalog.json`), we completed the 6 missing dedicated 3D scenes (`esp32_devkit_v1.xml`, `plc_s7_1200.xml`, `tb6612fng.xml`, `apds9960_optical.xml`, `cny70_ir_reflective.xml`, `caster_front_patin.xml`) so that all **14 components** have their own isolated 3D model (`nq = 1, nu = 1`) with realistic PCB/industrial geometry and an interactive articulated axis.
+   - Added the `factory_cell` preset in `physics/components/catalog.json` so the catalog covers both the mobile robots (`luigi_lab3`, `luigi_lab4`) and the industrial line.
 
-2. **Ampliación del Parser y Clasificador del `Assembler` (`P-3` — `physics/src/assembler.js`):**
-   - `parseArduinoSketch` ahora detecta automáticamente el tipo de controlador (`esp32_devkit_v1`, `plc_s7_1200`, `arduino_uno`), el driver (`tb6612fng` vs `l298n`), motores paso a paso (`nema17_stepper`) y sensores reflectivos (`cny70_ir_reflective`).
-   - `classifyStlMeshes` clasifica también piezas de celdas industriales (`linear_pusher`, `sealer_press`, `conveyor_carrier`).
+2. **Extended `Assembler` Parser and Classifier (`P-3` — `physics/src/assembler.js`):**
+   - `parseArduinoSketch` now automatically detects the controller type (`esp32_devkit_v1`, `plc_s7_1200`, `arduino_uno`), the driver (`tb6612fng` vs `l298n`), stepper motors (`nema17_stepper`) and reflective sensors (`cny70_ir_reflective`).
+   - `classifyStlMeshes` also classifies industrial cell parts (`linear_pusher`, `sealer_press`, `conveyor_carrier`).
 
-3. **Política en Lazo Cerrado `factory-cell.onnx` y Simulador de Falla de PLC (`P-4` — `training/policies/factory-cell.*` y `physics/src/policy.js`):**
-   - Exportamos `training/policies/factory-cell.onnx` + `factory-cell.json` (`obs_dim = 18, nu = 3, robot = "factory_cell"`).
-   - En `physics/src/policy.js` (`isIndustrial`), instrumentamos los 3 sensores ópticos en vivo (`sensorEntry`, `sensorSealer`, `sensorExit` según el avance de la caja en la cinta `qpos[7]`), exponemos `sim.factoryReadout` y añadimos el modo comparativo `sim._factoryFixedTimerMode`: permite contrastar en vivo un PLC clásico por timer fijo (que baja la prensa a destiempo y aplasta cajas cuando patina la cinta) contra la política Tridi sincronizada por sensores ópticos (`0 %` de merma).
+3. **Closed-Loop Policy `factory-cell.onnx` and PLC Fault Simulator (`P-4` — `training/policies/factory-cell.*` and `physics/src/policy.js`):**
+   - We exported `training/policies/factory-cell.onnx` + `factory-cell.json` (`obs_dim = 18, nu = 3, robot = "factory_cell"`).
+   - In `physics/src/policy.js` (`isIndustrial`), we instrumented the 3 live optical sensors (`sensorEntry`, `sensorSealer`, `sensorExit` based on the box's progress along the belt `qpos[7]`), exposed `sim.factoryReadout` and added the comparison mode `sim._factoryFixedTimerMode`: it lets you compare live a classic fixed-timer PLC (which lowers the press at the wrong time and crushes boxes when the belt slips) against the Tridi policy synchronized by optical sensors (`0 %` waste).
 
-4. **Conexión de Políticas ONNX Reales en el Hardware Studio (`physics/src/main.js`) y en la Web (`web/`):**
-   - En `physics/src/main.js` (pestaña 3 de Pastor), reemplazamos el oscilador senoidal de demostración por la carga real de `luigi-lab4.onnx`, `luigi-lab3.onnx`, `factory-cell.onnx` y `g1-stand.onnx` vía `view.loadPolicy()`, mostrando la distancia real por raycasting de MuJoCo y el botón de falla de PLC.
-   - En `web/src/policies.js`, `web/src/strings-names.js`, `web/src/screens/simulations.js`, `web/src/stage.js` y `web/src/screens/milestones.js`, integramos `luigi_lab4` y `factory_cell` con rutas directas (`#/simulations/luigi_lab4`, `#/simulations/factory_cell`), telemetría dedicada en vivo y traducciones completas ES/EN.
+4. **Connecting Real ONNX Policies in the Hardware Studio (`physics/src/main.js`) and on the Web (`web/`):**
+   - In `physics/src/main.js` (Pastor's tab 3), we replaced the demo sine oscillator with real loading of `luigi-lab4.onnx`, `luigi-lab3.onnx`, `factory-cell.onnx` and `g1-stand.onnx` through `view.loadPolicy()`, showing the real distance from MuJoCo raycasting and the PLC fault button.
+   - In `web/src/policies.js`, `web/src/strings-names.js`, `web/src/screens/simulations.js`, `web/src/stage.js` and `web/src/screens/milestones.js`, we integrated `luigi_lab4` and `factory_cell` with direct routes (`#/simulations/luigi_lab4`, `#/simulations/factory_cell`), dedicated live telemetry and complete ES/EN translations.
 
-## Verificación
+## Verification
 
-- `npm --prefix physics run check` → **100 % verde** (incluyendo la verificación en `check-assembler.mjs` de las 14 escenas 3D de componentes y de `factory-cell.onnx`).
-- `npm --prefix web run check && npm --prefix web run build` → **100 % verde** (`585 keys` ES/EN verificadas, build de producción en `587 ms`).
-- **Fix de navegación entre links `#/simulations/<robot>` y deploy en vivo a `trytridi.com`:** corregida la condición de carrera en `stage.js`/`robot-host.js` al cambiar entre `#/simulations/luigi_lab3`, `#/simulations/luigi_lab4` y `#/simulations/factory_cell`, excluida la calle hueca del G1 (`looks/index.js`) en los 3 modelos, agregados botones de cambio rápido en `#luigi-sim-panel` y desplegado directamente a producción en Cloudflare Pages (`https://trytridi.com`).
+- `npm --prefix physics run check` → **100 % green** (including the check in `check-assembler.mjs` of the 14 component 3D scenes and of `factory-cell.onnx`).
+- `npm --prefix web run check && npm --prefix web run build` → **100 % green** (`585 keys` ES/EN verified, production build in `587 ms`).
+- **Fix for navigation between `#/simulations/<robot>` links and live deploy to `trytridi.com`:** fixed the race condition in `stage.js`/`robot-host.js` when switching between `#/simulations/luigi_lab3`, `#/simulations/luigi_lab4` and `#/simulations/factory_cell`, excluded the G1's hollow street (`looks/index.js`) from the 3 models, added quick-switch buttons in `#luigi-sim-panel` and deployed directly to production on Cloudflare Pages (`https://trytridi.com`).
 
-## Qué sigue
+## Next
 
-- Cuando Juan tenga tiempo para la sesión visual dedicada, haremos el pase de UI/diseño sobre la landing y el resto de pantallas (`J-1`).
+- When Juan has time for the dedicated visual session, we will do the UI/design pass on the landing and the rest of the screens (`J-1`).

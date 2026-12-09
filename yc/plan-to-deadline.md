@@ -1,37 +1,37 @@
-# Plan hasta el deadline (27 oct → 2 nov 2026)
+# Plan to the deadline (Oct 27 → Nov 2, 2026)
 
-Deadline: **lunes 2 de noviembre, 8:00 pm PT = 11:00 pm Caracas.** Meta: enviar el **domingo 1**, con un día de margen. Una aplicación enviada a tiempo con huecos honestos vale más que una perfecta tarde.
+Deadline: **Monday, November 2, 8:00 pm PT = 11:00 pm Caracas.** Goal: send on **Sunday the 1st**, with one day of margin. An application sent on time with honest gaps is worth more than a perfect late one.
 
-## Lo que más mueve la aguja esta semana
+## What moves the needle most this week
 
-1. **Hablar con clientes.** Hoy la respuesta a "¿quién necesita esto?" es la más débil. 5-10 conversaciones reales con gente que entrena humanoides (laboratorios con un G1, empresas de humanoides, equipos de datos) cambian la aplicación entera. Cómo: LinkedIn, X, Discord de Unitree y de LeRobot, autores de papers (HumanPlus, VideoMimic, G1 Moves), correos fríos de 4 líneas con el enlace al demo. Pregunta clave: *"How do you get new motions onto your robot today, and what does it cost you?"*
-2. **Decidir fundadores, CEO y reparto.** Sin eso no se puede llenar el formulario.
-3. **Mejorar la caminata.** "De 3,5 s a X s en una semana" es la mejor prueba de velocidad.
+1. **Talk to customers.** Today the answer to "who needs this?" is the weakest. 5-10 real conversations with people who train humanoids (labs with a G1, humanoid companies, data teams) change the whole application. How: LinkedIn, X, the Unitree and LeRobot Discords, paper authors (HumanPlus, VideoMimic, G1 Moves), 4-line cold emails with the link to the demo. Key question: *"How do you get new motions onto your robot today, and what does it cost you?"*
+2. **Decide founders, CEO and split.** Without that the form cannot be filled in.
+3. **Improve walking.** "From 3.5 s to X s in one week" is the best proof of speed.
 
-## Día por día
+## Day by day
 
-| Día | Qué | Quién |
+| Day | What | Who |
 | --- | --- | --- |
-| **Mar 27** | Leer todo `yc/`. Reunión: fundadores, CEO, dedicación, reparto. Crear cuentas en apply.ycombinator.com. Arrancar mensajes a posibles clientes | Todos |
-| **Mié 28** | Llenar los `TODO` de [`founders.md`](founders.md) y [`other-ideas.md`](other-ideas.md). Seguir con clientes. Entrenamiento largo de la caminata | Cada uno; Ale clientes; Juan/Pastor caminata |
-| **Jue 29** | Reescribir las respuestas débiles con lo aprendido de clientes (por qué esta idea, competidores, cómo ganamos plata). Cuenta de mercado de abajo hacia arriba | CEO + Ale |
-| **Vie 30** | Grabar el demo ([`demo.md`](demo.md)). Ensayar el video de fundadores | Juan graba; todos ensayan |
-| **Sáb 31** | Grabar el video de fundadores ([`founder-video.md`](founder-video.md)). Pasar todo al formulario real y comparar preguntas | Todos |
-| **Dom 1** | Revisión final: alguien de afuera la lee en 5 minutos y dice qué entendió. **Enviar.** Copiar lo enviado a `applications/w27/` | CEO envía |
-| **Lun 2** | Margen. Si no se envió, enviar antes de las 11:00 pm Caracas | — |
+| **Tue 27** | Read all of `yc/`. Meeting: founders, CEO, commitment, split. Create accounts on apply.ycombinator.com. Start messaging possible customers | Everyone |
+| **Wed 28** | Fill in the `TODO`s in [`founders.md`](founders.md) and [`other-ideas.md`](other-ideas.md). Keep going with customers. Long walking training run | Each person; Ale customers; Juan/Pastor walking |
+| **Thu 29** | Rewrite the weak answers with what we learned from customers (why this idea, competitors, how we make money). Bottom-up market calculation | CEO + Ale |
+| **Fri 30** | Record the demo ([`demo.md`](demo.md)). Rehearse the founder video | Juan records; everyone rehearses |
+| **Sat 31** | Record the founder video ([`founder-video.md`](founder-video.md)). Move everything into the real form and compare questions | Everyone |
+| **Sun 1** | Final review: someone from outside reads it in 5 minutes and says what they understood. **Send.** Copy what was sent to `applications/w27/` | CEO sends |
+| **Mon 2** | Margin. If it was not sent, send before 11:00 pm Caracas | — |
 
-## Después de enviar
+## After sending
 
-- Si piden entrevista: practicar [`interview.md`](interview.md) todos los días hasta la fecha. Empezar trámite de visa.
-- Seguir construyendo y hablando con clientes igual: YC puede preguntar qué cambió desde que aplicamos, y en 2027 aplicamos otra vez.
-- Si no entramos: anotar en `applications/w27/README.md` qué creemos que faltó, y aplicar a Spring 2027 con progreso nuevo. YC valora ver avance entre aplicaciones.
+- If they ask for an interview: practice [`interview.md`](interview.md) every day until the date. Start the visa process.
+- Keep building and talking to customers anyway: YC may ask what changed since we applied, and in 2027 we apply again.
+- If we do not get in: write down in `applications/w27/README.md` what we think was missing, and apply to Spring 2027 with new progress. YC values seeing progress between applications.
 
-## 2027: aplicar a todos los batches
+## 2027: apply to every batch
 
-YC tiene cuatro batches al año (Winter, Spring, Summer, Fall). Por cada uno:
+YC has four batches a year (Winter, Spring, Summer, Fall). For each one:
 
-1. Crear `applications/<batch>/` partiendo de la anterior.
-2. Actualizar [`truth-today.md`](truth-today.md) con los números nuevos.
-3. Responder explícitamente "qué cambió desde la última vez".
+1. Create `applications/<batch>/` starting from the previous one.
+2. Update [`truth-today.md`](truth-today.md) with the new numbers.
+3. Explicitly answer "what changed since last time".
 
-`TODO`: anotar aquí los deadlines de cada batch de 2027 cuando YC los publique.
+`TODO`: write down here the deadlines of each 2027 batch when YC publishes them.

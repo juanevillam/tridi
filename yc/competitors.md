@@ -1,95 +1,95 @@
-# Competidores: accesos directos
+# Competitors: quick links
 
-Las startups de YC que hacen lo mismo que Tridi o algo parecido, con enlaces directos. El detalle de cada una (fundadores, financiamiento, cómo se presentaron) está en [`research/startups/robotics-and-physical-ai.md`](research/startups/robotics-and-physical-ai.md). Actualizado el 27 de octubre de 2026.
+The YC startups that do the same as Tridi or something similar, with direct links. The detail on each one (founders, funding, how they presented themselves) is in [`research/startups/robotics-and-physical-ai.md`](research/startups/robotics-and-physical-ai.md). Updated on October 27, 2026.
 
-Batches: **W** = Winter, **X** = Spring, **S** = Summer, **F** = Fall; el número es el año (W26 = Winter 2026).
+Batches: **W** = Winter, **X** = Spring, **S** = Summer, **F** = Fall; the number is the year (W26 = Winter 2026).
 
-## Qué hace Tridi, en simple
+## What Tridi does, in simple terms
 
 ```
-Video de una persona  →  su movimiento 3D  →  ese movimiento en el cuerpo del robot
-(celular, cualquier       (esqueleto,           (Unitree G1: 29 motores)
- video que ya exista)      33 puntos)                       │
+Video of a person     →  their 3D motion    →  that motion on the robot's body
+(phone, any video         (skeleton,            (Unitree G1: 29 motors)
+ that already exists)      33 points)                       │
                                                             ▼
-                         Lo que entregamos  ←  El robot practica en física real
-                         · la política (red de 265 KB         hasta hacerlo sin caerse
-                           que mueve los motores)             (millones de intentos, con
-                         · el movimiento corregido            empujones, piedras, viento)
-                           que el robot sí puede hacer
+                         What we deliver    ←  The robot practices in real physics
+                         · the policy (a 265 KB network      until it does it without falling
+                           that moves the motors)            (millions of tries, with
+                         · the corrected motion              pushes, rocks, wind)
+                           the robot can actually do
 ```
 
-**La diferencia en una línea:** los demás **capturan** datos de personas (con cámaras en la cabeza, guantes, sensores). Nosotros **convertimos** cualquier video en movimiento que un robot puede ejecutar de verdad, y entregamos además el cerebro que lo ejecuta.
+**The difference in one line:** the others **capture** data from people (with head cameras, gloves, sensors). We **convert** any video into motion a robot can really execute, and we also deliver the brain that executes it.
 
-**Qué es nuestro y qué no** (para decirlo bien en la aplicación y en la entrevista):
+**What is ours and what is not** (to say it correctly in the application and the interview):
 
-- **Nuestro:** encontrar y seguir a una persona en el video, pasar su movimiento al robot (retargeting), los mundos de prueba, el entrenamiento por refuerzo, la imitación, el render 3D en el navegador con three.js, y que todo corra en el navegador igual que en Python.
-- **No es nuestro:** el motor de física es **MuJoCo**, el estándar en robótica (abierto, de Google DeepMind). Lo compilamos para que corra en el navegador, pero no lo escribimos. Decirlo así: "usamos MuJoCo; lo nuestro es todo lo que va encima".
+- **Ours:** finding and following one person in the video, moving their motion onto the robot (retargeting), the test worlds, reinforcement learning, imitation, the 3D render in the browser with three.js, and making everything run in the browser the same as in Python.
+- **Not ours:** the physics engine is **MuJoCo**, the standard in robotics (open, from Google DeepMind). We compiled it to run in the browser, but we did not write it. Say it like this: "we use MuJoCo; ours is everything on top of it".
 
-## Hacen lo mismo o casi
+## They do the same, or almost
 
-| Startup | Batch | Qué hace | Qué tan parecido | Enlaces |
+| Startup | Batch | What it does | How similar | Links |
 | --- | --- | --- | --- | --- |
-| **Asimov** | W26 | "Real-world human movement data for humanoid robots": gente graba video en primera persona; entregan video + pose 3D del cuerpo | **El más cercano.** Mismo cliente y misma promesa. Diferencia: ellos capturan video nuevo y no lo pasan por física ni entregan política. Puede ser cliente nuestro. Revisado el 2026-11-11: sin noticias desde octubre. Su home sigue mostrando "Asimov Cleaning", donde los limpiadores graban más de 100 apartamentos por fin de semana, y dicen entregar "thousands of hours a day" a los labs | [YC](https://www.ycombinator.com/companies/asimov) · [Launch](https://www.ycombinator.com/launches/PeH-asimov-on-demand-human-intelligence-for-robots) · [sitio](https://tryasimov.ai/) |
-| **Intelligence Factory** | X26 | Guantes que capturan manos → **retargeting al robot** → venden el modelo que lo hace | **El mismo concepto** (persona → robot → política), pero con manos y guantes, no cuerpo entero desde video | [YC](https://www.ycombinator.com/companies/intelligence-factory) |
-| **Human Archive** | W26 | "Physical AI data lab": datasets de video, sensores y pose humana (foco en manos); USD 8,2 M levantados | Mismo comprador y entrega pose humana. Escala muy superior; sin física ni política | [YC](https://www.ycombinator.com/companies/human-archive) · [TechCrunch](https://techcrunch.com/2026/05/26/human-archive-taps-into-indias-services-startups-to-collect-data-for-physical-ai/) |
+| **Asimov** | W26 | "Real-world human movement data for humanoid robots": people record first-person video; they deliver video + 3D body pose | **The closest.** Same customer and same promise. Difference: they capture new video and do not run it through physics or deliver a policy. It could be our customer. Checked on 2026-11-11: no news since October. Their home page still shows "Asimov Cleaning", where cleaners record more than 100 apartments per weekend, and they say they deliver "thousands of hours a day" to the labs | [YC](https://www.ycombinator.com/companies/asimov) · [Launch](https://www.ycombinator.com/launches/PeH-asimov-on-demand-human-intelligence-for-robots) · [site](https://tryasimov.ai/) |
+| **Intelligence Factory** | X26 | Gloves that capture hands → **retargeting to the robot** → they sell the model that does it | **The same concept** (person → robot → policy), but with hands and gloves, not the whole body from video | [YC](https://www.ycombinator.com/companies/intelligence-factory) |
+| **Human Archive** | W26 | "Physical AI data lab": datasets of video, sensors and human pose (focus on hands); USD 8.2 M raised | Same buyer and delivers human pose. Much larger scale; no physics or policy | [YC](https://www.ycombinator.com/companies/human-archive) · [TechCrunch](https://techcrunch.com/2026/05/26/human-archive-taps-into-indias-services-startups-to-collect-data-for-physical-ai/) |
 
-## Parecidos: venden datos de personas para entrenar robots
+## Similar: they sell data from people to train robots
 
-Compiten por el mismo presupuesto, pero venden captura cruda. Todos son **clientes posibles** de Tridi: tienen montañas de video que nosotros podemos convertir.
+They compete for the same budget, but they sell raw capture. All of them are **possible customers** of Tridi: they have mountains of video that we can convert.
 
-| Startup | Batch | Qué hace | Enlaces |
+| Startup | Batch | What it does | Links |
 | --- | --- | --- | --- |
-| Cortex AI | F25 | Video en primera persona con pose de manos y cuerpo + trayectorias de robots en lugares de trabajo reales | [YC](https://www.ycombinator.com/companies/cortex-ai) · [sitio](https://cortexrobot.ai/) |
-| Sensei | S24 | Hardware barato para grabar demostraciones humanas + red de operadores ("Scale AI para datos de robots") | [YC](https://www.ycombinator.com/companies/sensei) · [sitio](https://senseirobotics.com) |
-| Hub | X26 | Red global que graba datos a pedido; dicen tener contratos de siete cifras | [YC](https://www.ycombinator.com/companies/hub) · [Launch](https://www.ycombinator.com/launches/Qoe-hub-real-world-training-data-for-frontier-ai-labs-and-robotics) |
-| Datoric | S26 | Encuentra en qué falla el modelo del cliente y recolecta los datos que faltan | [YC](https://www.ycombinator.com/companies/datoric) · [sitio](https://www.datoric.com) |
-| Praxis Robotics | S26 | Convierte negocios reales en proveedores de datos para robots | [YC](https://www.ycombinator.com/companies/praxis-robotics) |
-| DeepReach | S26 | Les da equipos de captura a socios locales para que monten su negocio de datos | [YC](https://www.ycombinator.com/companies/deepreach-inc) · [sitio](https://deepreach.ai) |
-| Aktoria Robotics | S26 | Teleoperación: personas (en India, México y EE. UU.) manejan robots a distancia | [YC](https://www.ycombinator.com/companies/aktoria-robotics) |
-| **Labelbox (Terra)** | No es YC (verificado: no tiene ficha en YC; Serie D de USD 110 M con SoftBank en 2022 y una Serie E de "USD 100 M+" en 2026) | Labelbox es una plataforma de etiquetado. Su producto **Terra** graba demostraciones egocéntricas y de teleoperación con 7 rigs propios, usando la red de expertos Alignerr y su laboratorio en SF ("1PB+" para enero de 2026), y tiene un "diversity engine" que decide qué falta grabar. **No hace retargeting, física ni políticas** ("embodiment-agnostic"). Patrocinó el podcast de Dwarkesh con Elon (feb 2026). Es el jugador grande de "captura": canal o partner posible, porque nuestra capa robot-ready iría encima de su corpus | [Terra](https://labelbox.com/products/terra/) · [Alignerr](https://alignerr.com) |
+| Cortex AI | F25 | First-person video with hand and body pose + robot trajectories in real workplaces | [YC](https://www.ycombinator.com/companies/cortex-ai) · [site](https://cortexrobot.ai/) |
+| Sensei | S24 | Cheap hardware to record human demonstrations + a network of operators ("Scale AI for robot data") | [YC](https://www.ycombinator.com/companies/sensei) · [site](https://senseirobotics.com) |
+| Hub | X26 | Global network that records data on demand; they say they have seven-figure contracts | [YC](https://www.ycombinator.com/companies/hub) · [Launch](https://www.ycombinator.com/launches/Qoe-hub-real-world-training-data-for-frontier-ai-labs-and-robotics) |
+| Datoric | S26 | Finds where the customer's model fails and collects the missing data | [YC](https://www.ycombinator.com/companies/datoric) · [site](https://www.datoric.com) |
+| Praxis Robotics | S26 | Turns real businesses into data providers for robots | [YC](https://www.ycombinator.com/companies/praxis-robotics) |
+| DeepReach | S26 | Gives capture kits to local partners so they can set up their own data business | [YC](https://www.ycombinator.com/companies/deepreach-inc) · [site](https://deepreach.ai) |
+| Aktoria Robotics | S26 | Teleoperation: people (in India, Mexico and the US) drive robots remotely | [YC](https://www.ycombinator.com/companies/aktoria-robotics) |
+| **Labelbox (Terra)** | Not YC (verified: no YC profile; USD 110 M Series D with SoftBank in 2022 and a "USD 100 M+" Series E in 2026) | Labelbox is a labeling platform. Its product **Terra** records egocentric and teleoperation demonstrations with 7 in-house rigs, using the Alignerr expert network and its lab in SF ("1PB+" by January 2026), and has a "diversity engine" that decides what is still missing to record. **It does no retargeting, physics or policies** ("embodiment-agnostic"). It sponsored Dwarkesh's podcast with Elon (Feb 2026). It is the big "capture" player: a possible channel or partner, because our robot-ready layer would sit on top of its corpus | [Terra](https://labelbox.com/products/terra/) · [Alignerr](https://alignerr.com) |
 
-## Atacan nuestro punto débil
+## They attack our weak point
 
-| Startup | Batch | Qué dice | Enlaces |
+| Startup | Batch | What it says | Links |
 | --- | --- | --- | --- |
-| Hemlock | F26 | "El video solo no basta: le falta la fuerza". Pulsera que la mide | [YC](https://www.ycombinator.com/companies/hemlock) · [sitio](https://hemlock.inc) |
-| Axonnic | F26 | Sensor que captura la fuerza e intención de las manos | [YC](https://www.ycombinator.com/companies/axonnic) |
+| Hemlock | F26 | "Video alone is not enough: it is missing the force". A wristband that measures it | [YC](https://www.ycombinator.com/companies/hemlock) · [site](https://hemlock.inc) |
+| Axonnic | F26 | Sensor that captures the force and intent of the hands | [YC](https://www.ycombinator.com/companies/axonnic) |
 
-Respuesta preparada: [`interview.md`](interview.md).
+Prepared answer: [`interview.md`](interview.md).
 
-## Hacen otra parte de la cadena (posibles partners)
+## They do another part of the chain (possible partners)
 
-| Startup | Batch | Qué hace | Enlaces |
+| Startup | Batch | What it does | Links |
 | --- | --- | --- | --- |
-| Fern | W26 | Dice "entornos de entrenamiento por refuerzo para empresas de robótica" (información confusa) | [YC](https://www.ycombinator.com/companies/fern-bot) |
-| One Robot | W26 | Simula el mundo para evaluar y entrenar robots | [YC](https://www.ycombinator.com/companies/one-robot) |
-| Enact | S26 | Entrenamiento por refuerzo en el mundo real: corre, detecta fallas, corrige | [YC](https://www.ycombinator.com/companies/enact) |
-| Runtime.si | F26 | Evalúa robots en miles de mundos simulados | [YC](https://www.ycombinator.com/companies/runtimesi) |
-| Robocurve | S26 | Evaluaciones para robots, abiertas | [YC](https://www.ycombinator.com/companies/robocurve) |
-| General Instinct | X26 | Hace que los modelos corran en el chip del robot | [YC](https://www.ycombinator.com/companies/general-instinct) |
-| Shotwell AI | X26 | Control de calidad y etiquetas para datos de robots | [YC](https://www.ycombinator.com/companies/shotwellai) |
+| Fern | W26 | Says "reinforcement learning training environments for robotics companies" (unclear information) | [YC](https://www.ycombinator.com/companies/fern-bot) |
+| One Robot | W26 | Simulates the world to evaluate and train robots | [YC](https://www.ycombinator.com/companies/one-robot) |
+| Enact | S26 | Reinforcement learning in the real world: runs, detects failures, corrects | [YC](https://www.ycombinator.com/companies/enact) |
+| Runtime.si | F26 | Evaluates robots in thousands of simulated worlds | [YC](https://www.ycombinator.com/companies/runtimesi) |
+| Robocurve | S26 | Open evaluations for robots | [YC](https://www.ycombinator.com/companies/robocurve) |
+| General Instinct | X26 | Makes models run on the robot's chip | [YC](https://www.ycombinator.com/companies/general-instinct) |
+| Shotwell AI | X26 | Quality control and labels for robot data | [YC](https://www.ycombinator.com/companies/shotwellai) |
 
-## Fabricantes de humanoides (clientes posibles)
+## Humanoid makers (possible customers)
 
-| Startup | Batch | Qué hace | Enlaces |
+| Startup | Batch | What it does | Links |
 | --- | --- | --- | --- |
-| K-Scale Labs | W24 | Humanoides abiertos. **Figura como inactiva** | [YC](https://www.ycombinator.com/companies/k-scale-labs) · [sitio](https://kscale.dev/) |
-| Proception | W25 | Manos de humanoide muy precisas | [YC](https://www.ycombinator.com/companies/proception-inc) · [sitio](https://proception.ai/) |
-| Piggy Robotics | F25 | Humanoide doméstico al precio de un iPhone | [YC](https://www.ycombinator.com/companies/piggy-robotics) · [sitio](https://piggyrobotics.com) |
-| OS3 | S26 | Humanoide sobre ruedas a menos de USD 10k | [YC](https://www.ycombinator.com/companies/os3) |
-| Nori | S26 | "Humanoide" de USD 1.688 (brazos sobre base móvil) | [YC](https://www.ycombinator.com/companies/noril1) |
+| K-Scale Labs | W24 | Open humanoids. **Listed as inactive** | [YC](https://www.ycombinator.com/companies/k-scale-labs) · [site](https://kscale.dev/) |
+| Proception | W25 | Very precise humanoid hands | [YC](https://www.ycombinator.com/companies/proception-inc) · [site](https://proception.ai/) |
+| Piggy Robotics | F25 | Home humanoid for the price of an iPhone | [YC](https://www.ycombinator.com/companies/piggy-robotics) · [site](https://piggyrobotics.com) |
+| OS3 | S26 | Humanoid on wheels for under USD 10k | [YC](https://www.ycombinator.com/companies/os3) |
+| Nori | S26 | USD 1,688 "humanoid" (arms on a mobile base) | [YC](https://www.ycombinator.com/companies/noril1) |
 
-## Fuera de YC, gratis y abiertos
+## Outside YC, free and open
 
-Lo que un partner va a nombrar con "¿por qué no usar esto?":
+What a partner will name with "why not use this?":
 
-| Proyecto | Qué hace | Enlace |
+| Project | What it does | Link |
 | --- | --- | --- |
-| GMR (+ GVHMR) | Video → movimiento del G1 en un comando, sin física | [GitHub](https://github.com/apx103/gmr) |
-| NVIDIA GEM-X | Pose de una cámara → G1, licencia comercial | [GitHub](https://github.com/thinhlpg/GEM-X) |
-| G1 Moves | 60 movimientos para el G1 con políticas entrenadas incluidas | [sitio](https://exptech-g1-moves.static.hf.space/index.html) |
-| VideoMimic | Paper: video → humanoide real | — |
+| GMR (+ GVHMR) | Video → G1 motion in one command, no physics | [GitHub](https://github.com/apx103/gmr) |
+| NVIDIA GEM-X | Pose from one camera → G1, commercial license | [GitHub](https://github.com/thinhlpg/GEM-X) |
+| G1 Moves | 60 motions for the G1 with trained policies included | [site](https://exptech-g1-moves.static.hf.space/index.html) |
+| VideoMimic | Paper: video → real humanoid | — |
 
-## Para mantenerlo al día
+## Keeping it up to date
 
-Con cada batch nuevo: `python3 yc/research/startups/update.py 2027`, revisar el batch en busca de "humanoid", "motion", "robot data", "retarget", y sumar las nuevas aquí.
+With every new batch: `python3 yc/research/startups/update.py 2027`, search the batch for "humanoid", "motion", "robot data", "retarget", and add the new ones here.

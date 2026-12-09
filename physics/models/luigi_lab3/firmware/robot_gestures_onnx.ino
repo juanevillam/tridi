@@ -1,7 +1,7 @@
 // ============================================================================
 // TRIDI MCU COMPILER (export_mcu.py) — Luigi Lab 3 (3-Wheel Differential Drive + HC-SR04 Gesture Reactive)
-// Origen ONNX: luigi-lab3.onnx (paridad numérica vs onnxruntime: max_diff = 1.91e-06)
-// Guardrails de Hardware Verificados:
+// ONNX source: luigi-lab3.onnx (numeric parity vs onnxruntime: max_diff = 1.91e-06)
+// Verified Hardware Guardrails:
 //   - Ultrasonic ISR Guardrail PASS: ECHO on A1 uses Pin Change Interrupt `ISR(PCINT1_vect)` (Port C bit 1), replacing blocking `pulseIn()`.
 //   - Actuator Deadzone Compensation PASS: [0.5..20.94 rad/s] mapped linearly to [115..200 PWM] (overcomes L298N 1.4V drop + gearbox breakaway friction).
 // ============================================================================
@@ -9,7 +9,7 @@
 #include <Arduino.h>
 #include <math.h>
 
-// --- Pines del puente H L298N ---
+// --- L298N H-bridge pins ---
 const int ENA = 10;
 const int IN1 = 9;
 const int IN2 = 8;
@@ -17,21 +17,21 @@ const int ENB = 5;
 const int IN3 = 7;
 const int IN4 = 6;
 
-// --- Pines del sensor ultrasónico HC-SR04 ---
+// --- HC-SR04 ultrasonic sensor pins ---
 const int PIN_TRIG = A0;
 const int PIN_ECHO = A1;
 
 
-// --- Calibración Física Sim-to-Real (MuJoCo -> L298N + Motores TT) ---
+// --- Sim-to-Real physical calibration (MuJoCo -> L298N + TT motors) ---
 const float MAX_RADS = 20.94f;
 const int DEADZONE_PWM = 115;
 const int MAX_PWM = 200;
 const float RIGHT_MOTOR_TRIM = 1.00f;
-const unsigned long CONTROL_MS = 20;  // 50 Hz (0.020 s por paso)
+const unsigned long CONTROL_MS = 20;  // 50 Hz (0.020 s per step)
 const float STOP_DIST_CM = 22.0f;
 const float CLEAR_DIST_CM = 27.0f;
 
-// --- Pesos y constantes extraídos automáticamente del grafo ONNX ---
+// --- Weights and constants extracted automatically from the ONNX graph ---
 #define TRIDI_OBS_DIM 15
 #define TRIDI_ACT_DIM 2
 static const float w_low[2] = { -20.9400005f, -20.9400005f };
@@ -47,7 +47,7 @@ static const float w_onnx__MatMul_33[2] = { -7.5000000f, 7.5000000f };
 static const float w_onnx__MatMul_34[2] = { -1.0000000f, 1.0000000f };
 static const float w_onnx__MatMul_35[2] = { -18.0000000f, -6.0000000f };
 
-// Forward pass compilado directamente desde el grafo ONNX (0 asignaciones dinámicas, O(1) SRAM)
+// Forward pass compiled directly from the ONNX graph (0 dynamic allocations, O(1) SRAM)
 static inline void tridi_policy_forward(const float* obs, float* ctrl) {
   float t_1_l_th_Gemm_output_0[1];
   for (int i = 0; i < 1; ++i) {
@@ -124,7 +124,7 @@ static inline void tridi_policy_forward(const float* obs, float* ctrl) {
   for (int i = 0; i < 2; ++i) { ctrl[i] = ((t_15_Max_output_0[i] < w_high[i]) ? t_15_Max_output_0[i] : w_high[i]); }
 }
 
-// Medición ultrasónica NO BLOQUEANTE por Pin Change Interrupt (Puerto C, A1 = PCINT9)
+// NON-BLOCKING ultrasonic measurement through Pin Change Interrupt (Port C, A1 = PCINT9)
 volatile unsigned long echoStartUs = 0;
 volatile unsigned int lastEchoDurationUs = 0;
 volatile bool echoNewSample = false;
@@ -147,7 +147,7 @@ ISR(PCINT1_vect) {
   }
 }
 
-// Dispara un pulso ultrasónico de 10 us sin bloquear el lazo de 50 Hz
+// Fires a 10 us ultrasonic pulse without blocking the 50 Hz loop
 static inline void triggerUltrasonic() {
   digitalWrite(PIN_TRIG, LOW);
   delayMicroseconds(2);
@@ -156,17 +156,17 @@ static inline void triggerUltrasonic() {
   digitalWrite(PIN_TRIG, LOW);
 }
 
-// Convierte velocidad angular física (rad/s de la política ONNX) a PWM compensando zona muerta
+// Converts physical angular velocity (rad/s from the ONNX policy) to PWM, compensating the deadzone
 static inline int radsToPwm(float rads, float trim) {
   float mag = fabsf(rads) * trim;
-  if (mag < 0.5f) return 0;  // Zona de parada limpia
+  if (mag < 0.5f) return 0;  // Clean stop zone
   float norm = mag / MAX_RADS;
   if (norm > 1.0f) norm = 1.0f;
   int pwm = DEADZONE_PWM + (int)(norm * (float)(MAX_PWM - DEADZONE_PWM));
   return constrain(pwm, 0, 255);
 }
 
-// Aplica velocidades en rad/s [rueda_izq, rueda_der] al puente H L298N
+// Applies velocities in rad/s [left_wheel, right_wheel] to the L298N H-bridge
 void setMotorsRadS(float leftRadS, float rightRadS) {
   int pwmL = radsToPwm(leftRadS, 1.0f);
   int pwmR = radsToPwm(rightRadS, RIGHT_MOTOR_TRIM);
@@ -197,7 +197,7 @@ void setMotorsRadS(float leftRadS, float rightRadS) {
   analogWrite(ENB, pwmR);
 }
 
-// Estado interno del estimador cinemático y de la política neuronal
+// Internal state of the kinematic estimator and the neural policy
 float filteredDistCm = 60.0f;
 float estYawRad = 0.0f;
 float estYawRateRadS = 0.0f;
@@ -228,7 +228,7 @@ void setup() {
 void loop() {
   unsigned long nowMs = millis();
 
-  // 1. Disparo ultrasónico cada 40 ms (25 Hz) sin bloquear
+  // 1. Ultrasonic trigger every 40 ms (25 Hz) without blocking
   if (nowMs - lastSonarMs >= 40) {
     lastSonarMs = nowMs;
     if (echoNewSample) {
@@ -244,15 +244,15 @@ void loop() {
     triggerUltrasonic();
   }
 
-  // 3. Lazo de control neuronal a 50 Hz (20 ms)
+  // 3. Neural control loop at 50 Hz (20 ms)
   if (nowMs - lastControlMs >= CONTROL_MS) {
     lastControlMs = nowMs;
 
-    // Construir vector de observación de 15 dimensiones idéntico a MuJoCo / Web
+    // Build the 15-dimension observation vector, identical to MuJoCo / Web
     float obs[TRIDI_OBS_DIM];
     for (int i = 0; i < TRIDI_OBS_DIM; ++i) obs[i] = 0.0f;
 
-    // Si el camino está despejado, la fase estYawRad avanza suave para patrullar o girar hacia el lado más libre
+    // If the path is clear, the estYawRad phase advances smoothly to patrol or turn toward the freer side
     float steerBias = 0.0f;
     if (filteredDistCm < STOP_DIST_CM) {
       steerBias = 1.15f;
@@ -274,20 +274,20 @@ void loop() {
     float ctrl[TRIDI_ACT_DIM];
     tridi_policy_forward(obs, ctrl);
 
-    // Modulación reactiva de seguridad ante obstáculos cercanos
+    // Reactive safety modulation for nearby obstacles
     if (filteredDistCm < STOP_DIST_CM) {
       float turnDir = (steerBias >= 0.0f) ? 1.0f : -1.0f;
       ctrl[0] = -11.5f * turnDir;
       ctrl[1] = 11.5f * turnDir;
     } else if (filteredDistCm >= CLEAR_DIST_CM) {
-      // Avance crucero asistido por la política neuronal
+      // Cruise forward assisted by the neural policy
       ctrl[0] = 0.65f * MAX_RADS + 0.35f * ctrl[0];
       ctrl[1] = 0.65f * MAX_RADS + 0.35f * ctrl[1];
     }
 
     setMotorsRadS(ctrl[0], ctrl[1]);
 
-    // Actualizar odometría interna para el siguiente paso de 20 ms
+    // Update internal odometry for the next 20 ms step
     prevCtrl[0] = ctrl[0];
     prevCtrl[1] = ctrl[1];
     estVxMS = 0.033f * 0.5f * (ctrl[0] + ctrl[1]);

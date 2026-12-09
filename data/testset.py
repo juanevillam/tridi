@@ -97,8 +97,8 @@ def main() -> None:
         source = "local" if Path(args.source).expanduser().exists() else next(
             (s for s in ("tiktok", "youtube", "youtu.be", "instagram", "pexels", "mixkit", "pixabay") if s in args.source), "web")
         license_ = args.licencia or ("propio" if source == "local" else
-                                     "Pexels (uso libre, también comercial)" if source == "pexels" else
-                                     "solo pruebas internas (de quien lo publicó)")
+                                     "Pexels (free use, commercial too)" if source == "pexels" else
+                                     "internal tests only (rights belong to the publisher)")
         all_rows = [r for r in rows() if r["id"] != args.id]
         all_rows.append({"id": args.id, "categoria": args.categoria, "fuente": source.replace("youtu.be", "youtube"),
                          "url": args.source, "licencia": license_, "estado": "candidato", "notas": args.notas})

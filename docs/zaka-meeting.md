@@ -1,252 +1,252 @@
-# Reunión Industrial — Ing. José González (ZAKA, C.A.): Preparación, Resultados y Plan de Acción
+# Industrial Meeting — Ing. José González (ZAKA, C.A.): Preparation, Results and Action Plan
 
-> **Fecha:** 12 de noviembre de 2026 · Barquisimeto (2 horas de sesión grabada y transcrita)  
-> **Con quién:** **Ing. José González** (Fundador y Director de **ZAKA, C.A.**, [`zakasys.com`](https://zakasys.com), Ingeniero en Computación UFT con casi 30 años automatizando plantas en Venezuela, representante/integrador de **Rockwell Automation**, papá de José Miguel).  
-> **Fuentes Raw en el Repo:** 🎙️ **Audio íntegro (`.m4a`, 42 MB):** [`docs/meetings/2026-11-12-zaka-meeting-audio.m4a`](meetings/2026-11-12-zaka-meeting-audio.m4a) · 📄 **Transcripción íntegra raw (`.txt`, Whisper):** [`docs/meetings/2026-11-12-zaka-meeting-raw-transcript.txt`](meetings/2026-11-12-zaka-meeting-raw-transcript.txt)  
-> **Estado:** ✅ **Reunión realizada con éxito y prototipo `P&ID (.dxf) → Docs ISA-5.1 + Simulación 3D + PLC` construido en `#/assembler`.**
-
----
-
-## 0. Resultados Reales de la Reunión (12 de noviembre de 2026) y Plan de Producto Industrial
-
-### A. Cómo nos fue y qué validamos en las 2 horas de sesión
-1. **Receptividad total y validación del motor visual/físico:**  
-   El Ing. José González nos dio una clase magistral desde cero sobre cómo funciona la automatización industrial real en Venezuela y el mundo (procesos continuos vs. discontinuos/por lotes, pirámide ISA niveles 0–4: Campo → PLC → SCADA → MES → ERP + capa consumidor/Industria 4.0, y convergencia OT/IT). Cuando le mostramos lo que construimos en Tridi —el caso físico de Luigi y la simulación de la celda industrial (`factory_cell`)—, **le gustó mucho, lo entendió de inmediato y vio totalmente factible aplicar redes neuronales y simulación física en su flujo de trabajo**.
-2. **El verdadero cuello de botella de un integrador industrial hoy (meses antes de tirar código):**  
-   Nos mostró un proyecto real que está trabajando ahora mismo (línea de silos de Harina PAN con **22 silos**, tamizadores, tornillos sin fin y **6 máquinas empaquetadoras** aguas abajo). Nos explicó que **llevan semanas/meses en ingeniería conceptual y básica armando la documentación y el diseño antes de escribir la primera línea de código del PLC**.
-3. **Su herramienta interna ("Zakasita") y cómo programa un experto:**  
-   Nos reveló que él usa una estructura propia de bloques modulares tipo "Lego" (librerías pre-armadas para cada motor, cilindro o válvula: bloque de arranque, parada, estatus encendido/apagado, alarma de falla y horómetro de mantenimiento) y que en **Rockwell (`Studio 5000`)** él **exporta e importa los programas como archivos de texto plano** que se pueden editar en frío y volver a cargar al controlador (`ControlLogix`).
-4. **Venezuela como mercado de validación industrial:**  
-   Confirmó un dato clave: a diferencia de otros países de LatAm (donde una planta deja un PLC de los años 80 por 40 años mientras prenda), **las plantas grandes en Venezuela (Polar, Nestlé, PepsiCo, Farmatodo, alimentos, petróleo y gas) sí invierten activamente contra la obsolescencia tecnológica** para evitar paradas de planta catastróficas, y Barquisimeto históricamente funciona como ciudad piloto de pruebas en el país.
+> **Date:** November 12, 2026 · Barquisimeto (2-hour session, recorded and transcribed)  
+> **With:** **Ing. José González** (Founder and Director of **ZAKA, C.A.**, [`zakasys.com`](https://zakasys.com), Computer Engineer from UFT with almost 30 years automating plants in Venezuela, **Rockwell Automation** representative/integrator, José Miguel's father).  
+> **Raw Sources in the Repo:** 🎙️ **Full audio (`.m4a`, 42 MB):** [`docs/meetings/2026-11-12-zaka-meeting-audio.m4a`](meetings/2026-11-12-zaka-meeting-audio.m4a) · 📄 **Full raw transcript (`.txt`, Whisper):** [`docs/meetings/2026-11-12-zaka-meeting-raw-transcript.txt`](meetings/2026-11-12-zaka-meeting-raw-transcript.txt)  
+> **Status:** ✅ **Meeting held successfully and `P&ID (.dxf) → ISA-5.1 Docs + 3D Simulation + PLC` prototype built in `#/assembler`.**
 
 ---
 
-### B. El Producto Exacto que le Sirve al Ing. José González (En Orden Estricto de Prioridad)
+## 0. Real Results of the Meeting (November 12, 2026) and Industrial Product Plan
 
-El Ing. José definió con precisión quirúrgica qué herramienta en la nube usaría él —y miles de integradores en Venezuela, Colombia, Chile y el mundo— a partir de un único input estándar: el archivo **P&ID (*Piping & Instrumentation Diagram* / Diagrama de Tuberías e Instrumentación)** exportado de AutoCAD (`.dxf` / `.dwg`) más una descripción breve del objetivo del proceso:
+### A. How it went and what we validated in the 2-hour session
+1. **Full receptiveness and validation of the visual/physics engine:**  
+   Ing. José González gave us a master class from scratch on how real industrial automation works in Venezuela and the world (continuous vs. discontinuous/batch processes, the ISA pyramid levels 0–4: Field → PLC → SCADA → MES → ERP + consumer/Industry 4.0 layer, and OT/IT convergence). When we showed him what we built in Tridi —the Luigi physical case and the industrial cell simulation (`factory_cell`)—, **he liked it a lot, understood it right away and saw it as fully feasible to apply neural networks and physics simulation in his workflow**.
+2. **The real bottleneck of an industrial integrator today (months before writing code):**  
+   He showed us a real project he is working on right now (a Harina PAN silo line with **22 silos**, sifters, screw conveyors and **6 packaging machines** downstream). He explained that **they spend weeks/months in conceptual and basic engineering putting together the documentation and the design before writing the first line of PLC code**.
+3. **His internal tool ("Zakasita") and how an expert programs:**  
+   He told us he uses his own structure of modular "Lego"-style blocks (pre-built libraries for each motor, cylinder or valve: start block, stop block, on/off status, fault alarm and maintenance hour meter) and that in **Rockwell (`Studio 5000`)** he **exports and imports programs as plain text files** that can be edited offline and loaded back into the controller (`ControlLogix`).
+4. **Venezuela as an industrial validation market:**  
+   He confirmed a key fact: unlike other LatAm countries (where a plant keeps a PLC from the 80s for 40 years as long as it turns on), **large plants in Venezuela (Polar, Nestlé, PepsiCo, Farmatodo, food, oil and gas) do actively invest against technological obsolescence** to avoid catastrophic plant shutdowns, and Barquisimeto has historically worked as the country's pilot test city.
+
+---
+
+### B. The Exact Product That Works for Ing. José González (In Strict Order of Priority)
+
+Ing. José defined with surgical precision which cloud tool he would use —and thousands of integrators in Venezuela, Colombia, Chile and the world— starting from a single standard input: the **P&ID (*Piping & Instrumentation Diagram*)** file exported from AutoCAD (`.dxf` / `.dwg`) plus a short description of the goal of the process:
 
 ```mermaid
 flowchart LR
-    subgraph INPUT["Input del Integrador"]
-        PID["Plano P&ID en AutoCAD (.dxf / .dwg)<br/>+ Descripción corta del proceso"]
+    subgraph INPUT["Integrator Input"]
+        PID["P&ID drawing in AutoCAD (.dxf / .dwg)<br/>+ Short description of the process"]
     end
 
-    subgraph TRIDI_IND["Motor Tridi Industrial (Cloud Pay-per-Compute)"]
-        P1["1. PRIORIDAD 1: Documentación de Ingeniería<br/>Memoria descriptiva, filosofía de operación,<br/>listado de tags ISA-5.1 y matriz de control"]
-        P2["2. PRIORIDAD 2: Simulación 3D Custom (Estilo Factory I/O)<br/>Escena 3D física auto-ensamblada desde el P&ID<br/>para ver el proceso, probar fallas y entrenar"]
-        P3["3. PRIORIDAD 3 (Plus): Código / Archivo Plano de PLC<br/>Bloques tipo Lego exportados para Rockwell Studio 5000,<br/>Siemens TIA Portal (.scl) o Schneider EcoStruxure"]
+    subgraph TRIDI_IND["Tridi Industrial Engine (Cloud Pay-per-Compute)"]
+        P1["1. PRIORITY 1: Engineering Documentation<br/>Descriptive report, operating philosophy,<br/>ISA-5.1 tag list and control matrix"]
+        P2["2. PRIORITY 2: Custom 3D Simulation (Factory I/O Style)<br/>Physics 3D scene auto-assembled from the P&ID<br/>to see the process, test faults and train"]
+        P3["3. PRIORITY 3 (Plus): PLC Code / Plain File<br/>Lego-style blocks exported for Rockwell Studio 5000,<br/>Siemens TIA Portal (.scl) or Schneider EcoStruxure"]
         P1 --> P2 --> P3
     end
 
     INPUT --> TRIDI_IND
 ```
 
-1. **Prioridad 1 — De archivo P&ID (`.dxf` / `.dwg`) a Documentación Completa de Implementación (`ISA-5.1` / `ISA-88`):**
-   - Todo proyecto industrial arranca por un plano **P&ID** normado por la **ISA (*International Society of Automation*, [`isa.org`](https://www.isa.org))**. Un tornillo sin fin, una válvula, un tanque o un switch de nivel (`LSH`) se dibujan y codifican igual en Barquisimeto que en Pekín.
-   - El archivo `.dxf` de AutoCAD es texto estructurado muy fácil de parsear.
-   - **Qué debe entregar Tridi primero:** Leer el P&ID y generar automáticamente el documento formal de ingeniería de automatización (descripción paso a paso del proceso en lenguaje técnico humano, filosofía de operación, inventario de sensores/actuadores y qué representa cada línea de control). Cada corporación (Polar, Nestlé, PDVSA) tiene su plantilla con copyright, pero todas parten de la base **ISA (`ISA-5.1` / `ISA-88`)**. **No dependemos de que nadie nos pase plantillas:** armamos nuestra propia plantilla maestra estandarizada basada directamente en las normas públicas de `isa.org` para llegar a mostrarle el resultado ya listo.
-2. **Prioridad 2 — Simulación Visual y Física 3D Auto-Generada (Tipo *Factory I/O*, pero Custom desde el P&ID):**
-   - Él usa *Factory I/O* para simular entradas/salidas de Nivel 0 conectadas al controlador antes de ir a producción, pero hoy hay que armar la escena a mano y escribir el código uno mismo.
-   - **Qué debe hacer Tridi:** Al subir el P&ID, levantar automáticamente el mundo 3D interactivo del proceso (tanques, silos, válvulas, bombas, bandas, sensores) en el navegador, tanto para que el ingeniero **vea visualmente su planta funcionando y pruebe fallos** (ej. válvula trancada, motor vencido, combinaciones de $22 \times 22$ silos) como para que la red neuronal optimice la secuencia en nanosegundos.
-3. **Prioridad 3 (El Plus Hiper Genial) — Entrega del Archivo Final Instalable en el PLC:**
-   - Una vez validada la documentación y la simulación 3D, exportar el archivo plano o código estructurado listo para abrir y cargar en el PLC según la marca que elija el integrador:
-     - **Rockwell Automation:** Archivo plano de `Studio 5000` (`.L5K` / `.L5X` / texto estructurado para `ControlLogix` / `CompactLogix`).
-     - **Siemens:** Bloques `.scl` / `TIA Portal` o `Logo!Soft Comfort` para relés programables en procesos simples.
+1. **Priority 1 — From a P&ID file (`.dxf` / `.dwg`) to Full Implementation Documentation (`ISA-5.1` / `ISA-88`):**
+   - Every industrial project starts from a **P&ID** drawing governed by the **ISA (*International Society of Automation*, [`isa.org`](https://www.isa.org))**. A screw conveyor, a valve, a tank or a level switch (`LSH`) are drawn and coded the same way in Barquisimeto as in Beijing.
+   - The AutoCAD `.dxf` file is structured text that is very easy to parse.
+   - **What Tridi must deliver first:** Read the P&ID and automatically generate the formal automation engineering document (a step-by-step description of the process in human technical language, the operating philosophy, the inventory of sensors/actuators and what each control line represents). Each corporation (Polar, Nestlé, PDVSA) has its own copyrighted template, but all of them start from the **ISA (`ISA-5.1` / `ISA-88`)** base. **We do not depend on anyone giving us templates:** we build our own standardized master template based directly on the public `isa.org` standards so we can show him the result already done.
+2. **Priority 2 — Auto-Generated Visual and Physics 3D Simulation (*Factory I/O* Style, but Custom from the P&ID):**
+   - He uses *Factory I/O* to simulate Level 0 inputs/outputs connected to the controller before going to production, but today you have to build the scene by hand and write the code yourself.
+   - **What Tridi must do:** When the P&ID is uploaded, automatically build the interactive 3D world of the process (tanks, silos, valves, pumps, belts, sensors) in the browser, both so the engineer can **see their plant running and test faults** (e.g. a stuck valve, a worn-out motor, combinations of $22 \times 22$ silos) and so the neural network can optimize the sequence in nanoseconds.
+3. **Priority 3 (The Super Great Plus) — Delivery of the Final File, Ready to Install on the PLC:**
+   - Once the documentation and the 3D simulation are validated, export the plain file or structured code ready to open and load into the PLC for the brand the integrator chooses:
+     - **Rockwell Automation:** `Studio 5000` plain file (`.L5K` / `.L5X` / structured text for `ControlLogix` / `CompactLogix`).
+     - **Siemens:** `.scl` / `TIA Portal` blocks or `Logo!Soft Comfort` for programmable relays in simple processes.
      - **Schneider Electric:** `EcoStruxure`.
-   - Además, mencionó una vertical de altísimo valor que él mismo acaba de probar en pozos petroleros del Lago de Maracaibo (bombas electrosumergibles donde una parada no detectada hace perder el pozo): **extracción de telemetría del PLC vía `MQTT` hacia un broker en la nube y mantenimiento predictivo** (como el unicornio brasileño **Tractian**, que detecta fallas en motores por vibración/sonido y dispara la orden de compra al ERP 12 semanas antes de que se dañe el repuesto).
+   - He also mentioned a very high-value vertical that he just tested himself in oil wells in Lake Maracaibo (electric submersible pumps, where an undetected stop makes you lose the well): **extracting PLC telemetry via `MQTT` to a cloud broker and predictive maintenance** (like the Brazilian unicorn **Tractian**, which detects motor faults by vibration/sound and triggers the purchase order in the ERP 12 weeks before the spare part fails).
 
 ---
 
-### C. Reglas de Oro y Consejos Directos del Ing. José González para el Equipo
+### C. Golden Rules and Direct Advice from Ing. José González for the Team
 
-- **100 % en Inglés Técnico:** Nos recalcó estudiar, buscar papers, bajar normas de `isa.org` y entrenar los modelos **exclusivamente en inglés técnico industrial** (en español la terminología varía por país y confunde tanto a los ingenieros como a los LLMs).
-- **Fuente madre:** **`www.isa.org`** (*International Society of Automation*) y canales/foros técnicos de P&ID y automatización en YouTube (preferir expositores que usen terminología estándar ISA).
-- **Ir de menos a más (Cero *slop*):** No intentar simular una refinería el día 1. Empezar bajando planos P&ID libres en `.dxf` de procesos sencillos (ej. un tanque mezclador tipo Toddy con 3 válvulas de entrada, balanza de peso, motor agitador y válvula de descarga), lograr que el desglose del `.dxf` → Documentación ISA → Simulación 3D funcione sin fisuras, y mostrárselo funcionando de verdad.
-- **Cliente objetivo y modelo de cobro:**
-  - **Primer cliente meta:** **Integradores de automatización** y **empresas normalizadas** que trabajen bajo estándares ISA (descartar talleres informales que dibujan sin norma porque no son clientes ni pagan software).
-  - **Modelo de negocio recomendado por él:** **SaaS en la nube *Pay-per-Compute* (pago por uso / cómputo por proyecto subido)** en lugar de licencias tradicionales caras de escritorio. Que cualquier integrador en Venezuela, Colombia o Chile entre a un link, suba su `.dxf`, pague por el cómputo (tarjeta / PayPal / Cashea localmente) y reciba su ingeniería, simulación y código.
-
----
-
-### D. Cruce Tecnológico con `mus3o` (Ganador Platanus Hack 26) y Estrategia Tridi (YC W27 + Casa 212)
-
-1. **Qué aprendemos del repo de `mus3o` (`~/Code/platanus-hack-26-ve-team-5`) para construir el generador 3D de plantas:**
-   - Pastor propuso analizar cómo `mus3o` genera mundos 3D interactivos desde archivos subidos. Revisando su arquitectura (`docs/arquitectura.md` y `docs/diorama.md`), su secreto es el principio **"La IA razona y el código ensambla"**:
-     - **Nunca pedirle a la IA que genere geometría 3D ni JSONs gigantes:** En `mus3o`, el LLM emite un **Micro-DSL de bajo consumo de tokens (~1.800 tokens, ahorro del 84 %)** eligiendo únicamente piezas de un **catálogo cerrado de assets 3D** y armando un grafo dirigido (DAG), validado con esquemas estrictos (`Zod` con `.catch()` para que un dato inválido jamás tumbe la escena 3D).
-     - **Trazabilidad mecánica contra el documento fuente (`verifySources`):** Cada objeto 3D en `mus3o` cita la línea exacta del documento original del usuario, verificada por código.
-   - **Cómo lo aplicamos en `Tridi Industrial` (`P&ID .dxf → Docs + 3D Sim + PLC`):**
-     - **Paso 1 (Parser `.dxf` determinista):** Leemos las entidades `INSERT` (bloques de símbolos ISA), `LWPOLYLINE` (tuberías/líneas de señal) y `TEXT/MTEXT` (tags `FV-101`, `LT-102`, `M-101`) directo del archivo `.dxf`.
-     - **Paso 2 (Industrial Low-Token DSL + Verificación ISA-5.1):** El modelo traduce el grafo del P&ID a un DSL industrial compacto (`UNIT`, `VESSEL`, `VALVE`, `ACTUATOR`, `SENSOR`, `PIPE_EDGE`, `STEP_SEQ`) donde cada ítem está anclado al tag exacto del plano `.dxf` (cero alucinaciones).
-     - **Paso 3 (Ensamblaje determinista triple):** A partir de ese mismo DSL validado, el código de Tridi genera: (1) el documento de ingeniería ISA en Markdown/PDF, (2) la escena 3D interactiva en MuJoCo + Three.js instanciando nuestro catálogo cerrado de componentes industriales (`physics/components/`), y (3) el bloque de código PLC (`.scl` / `.L5X`).
-2. **Estrategia de Compañía (Dualidad Humanoides + Plantas Industriales, YC y Casa 212):**
-   - **No matamos Humanoides:** Tridi mantiene su visión grande para **Y Combinator** (respuesta del batch W27 antes del **11 de diciembre de 2026**, más los **4 batches trimestrales de 2027**, y aplicación a **Casa 212 de Vicente Zavarce en diciembre de 2026**).
-   - **Posicionamiento Corporativo Dual en `trytridi.com`:**
-     - **Tridi for Humanoid Robots:** Entrenamiento de humanoides (`Unitree G1 / H1`) a partir de video humano y simulación física masiva.
-     - **Tridi for Industrial Plants:** De planos P&ID y CAD a documentación ISA, simulación física 3D tipo *Factory I/O* y código de PLC/MCU para monetizar de inmediato en la industria real de Venezuela y Latinoamérica.
+- **100 % in Technical English:** He stressed that we should study, look for papers, download standards from `isa.org` and train the models **only in industrial technical English** (in Spanish the terminology changes by country and confuses both engineers and LLMs).
+- **Main source:** **`www.isa.org`** (*International Society of Automation*) and technical P&ID and automation channels/forums on YouTube (prefer presenters who use standard ISA terminology).
+- **Go from less to more (Zero *slop*):** Do not try to simulate a refinery on day 1. Start by downloading free P&ID drawings in `.dxf` of simple processes (e.g. a Toddy-style mixing tank with 3 inlet valves, a weighing scale, an agitator motor and a discharge valve), get the `.dxf` breakdown → ISA Documentation → 3D Simulation working without gaps, and show it to him really working.
+- **Target customer and pricing model:**
+  - **First target customer:** **Automation integrators** and **standards-based companies** that work under ISA standards (rule out informal workshops that draw without standards, because they are not customers and do not pay for software).
+  - **Business model he recommends:** **Cloud SaaS *Pay-per-Compute* (pay per use / compute per uploaded project)** instead of expensive traditional desktop licenses. Any integrator in Venezuela, Colombia or Chile goes to a link, uploads their `.dxf`, pays for the compute (card / PayPal / Cashea locally) and receives their engineering, simulation and code.
 
 ---
 
-## 1. Quién es ZAKA, C.A. y en qué mundo se mueven (Preparación Pre-Reunión)
+### D. Technology Crossover with `mus3o` (Platanus Hack 26 Winner) and Tridi Strategy (YC W27 + Casa 212)
 
-- **22 años en piso de planta (desde 2004):** Empezaron en Calabozo (Guárico) y operan desde **Calabozo y Barquisimeto**. Su filosofía escrita en su web es: *"La Industria 4.0 no empieza en la nube. Empieza en el piso de planta. No se puede optimizar lo que no se mide, ni medir lo que no está conectado."*
-- **Su promesa principal como empresa:** **"Modernizar líneas sin detener la planta, trabajando en ventanas de parada reales."**
-- **Las tecnologías que usan todos los días:**
-  - **Rockwell Automation (Allen-Bradley):** Son *Bronze System Integrator* oficial (`Studio 5000`, `ControlLogix`, `CompactLogix`, `FactoryTalk View`, variadores `PowerFlex 525/700`, servos `Kinetix`).
-  - **Siemens:** Integran `TIA Portal`, `S7-1200 / S7-1500`, `WinCC` y variadores `Sinamics`.
-  - **AVEVA (Wonderware):** Son *Registered System Integrator* (`InTouch`, `System Platform`, `Historian`).
-  - **Instrumentación y campo:** Sensores Endress+Hauser, visión artificial **Cognex**, neumática **Festo** y pesaje Rice Lake.
-- **Sus 2 verticales fuertes en Venezuela:**
-  1. **Alimentos, Bebidas y Empaque:** Dosificación por lotes (**ISA-88**) y líneas de envasado, empaquetadoras y fin de línea bajo el estándar industrial **PackML** (`ISA-TR88.00.02`), con cambios de formato parametrizados desde el HMI.
-  2. **Petróleo, Gas, Plásticos y Cemento:** Retrofits de maquinaria pesada (ej. extrusoras con controladores obsoletos sin planos originales), migración de PLCs viejos y tableros de control de motores (CCM).
+1. **What we learn from the `mus3o` repo (`~/Code/platanus-hack-26-ve-team-5`) to build the 3D plant generator:**
+   - Pastor proposed analyzing how `mus3o` generates interactive 3D worlds from uploaded files. Reviewing its architecture (`docs/arquitectura.md` and `docs/diorama.md`), its secret is the principle **"AI reasons and code assembles"**:
+     - **Never ask the AI to generate 3D geometry or giant JSONs:** In `mus3o`, the LLM emits a **low-token Micro-DSL (~1,800 tokens, 84 % savings)**, only choosing pieces from a **closed catalog of 3D assets** and building a directed graph (DAG), validated with strict schemas (`Zod` with `.catch()` so an invalid value never brings down the 3D scene).
+     - **Mechanical traceability against the source document (`verifySources`):** Each 3D object in `mus3o` cites the exact line of the user's original document, verified by code.
+   - **How we apply it in `Tridi Industrial` (`P&ID .dxf → Docs + 3D Sim + PLC`):**
+     - **Step 1 (Deterministic `.dxf` parser):** We read the `INSERT` entities (ISA symbol blocks), `LWPOLYLINE` (pipes/signal lines) and `TEXT/MTEXT` (tags `FV-101`, `LT-102`, `M-101`) directly from the `.dxf` file.
+     - **Step 2 (Industrial Low-Token DSL + ISA-5.1 Verification):** The model translates the P&ID graph into a compact industrial DSL (`UNIT`, `VESSEL`, `VALVE`, `ACTUATOR`, `SENSOR`, `PIPE_EDGE`, `STEP_SEQ`) where each item is anchored to the exact tag of the `.dxf` drawing (zero hallucinations).
+     - **Step 3 (Triple deterministic assembly):** From that same validated DSL, Tridi's code generates: (1) the ISA engineering document in Markdown/PDF, (2) the interactive 3D scene in MuJoCo + Three.js instantiating our closed catalog of industrial components (`physics/components/`), and (3) the PLC code block (`.scl` / `.L5X`).
+2. **Company Strategy (Humanoids + Industrial Plants Duality, YC and Casa 212):**
+   - **We do not kill Humanoids:** Tridi keeps its big vision for **Y Combinator** (answer for the W27 batch before **December 11, 2026**, plus the **4 quarterly batches of 2027**, and the application to **Vicente Zavarce's Casa 212 in December 2026**).
+   - **Dual Corporate Positioning on `trytridi.com`:**
+     - **Tridi for Humanoid Robots:** Training humanoids (`Unitree G1 / H1`) from human video and massive physics simulation.
+     - **Tridi for Industrial Plants:** From P&ID and CAD drawings to ISA documentation, *Factory I/O*-style 3D physics simulation and PLC/MCU code, to monetize right away in the real industry of Venezuela and Latin America.
 
 ---
 
-## 1.5 Diccionario Rápido de Planta para Todo el Equipo (Traducido a lo que ya construimos en Tridi) + Videos
+## 1. Who ZAKA, C.A. Is and What World They Work In (Pre-Meeting Preparation)
 
-Para que todo el equipo (**Ale, Pastor, Juan y César**) vaya con la película clara hoy: **el 90 % de los conceptos de automatización industrial son equivalentes directos de lo que ya programamos en Tridi**, solo que en planta tienen otros nombres.
+- **22 years on the plant floor (since 2004):** They started in Calabozo (Guárico) and operate from **Calabozo and Barquisimeto**. Their philosophy, written on their website, is: *"Industry 4.0 does not start in the cloud. It starts on the plant floor. You cannot optimize what you do not measure, nor measure what is not connected."*
+- **Their main promise as a company:** **"Modernize lines without stopping the plant, working in real shutdown windows."**
+- **The technologies they use every day:**
+  - **Rockwell Automation (Allen-Bradley):** They are an official *Bronze System Integrator* (`Studio 5000`, `ControlLogix`, `CompactLogix`, `FactoryTalk View`, `PowerFlex 525/700` drives, `Kinetix` servos).
+  - **Siemens:** They integrate `TIA Portal`, `S7-1200 / S7-1500`, `WinCC` and `Sinamics` drives.
+  - **AVEVA (Wonderware):** They are a *Registered System Integrator* (`InTouch`, `System Platform`, `Historian`).
+  - **Instrumentation and field:** Endress+Hauser sensors, **Cognex** machine vision, **Festo** pneumatics and Rice Lake weighing.
+- **Their 2 strong verticals in Venezuela:**
+  1. **Food, Beverage and Packaging:** Batch dosing (**ISA-88**) and filling lines, packaging machines and end-of-line under the **PackML** industrial standard (`ISA-TR88.00.02`), with format changes parameterized from the HMI.
+  2. **Oil, Gas, Plastics and Cement:** Retrofits of heavy machinery (e.g. extruders with obsolete controllers and no original drawings), migration of old PLCs and motor control centers (MCC).
 
-### A. Traducción directa: de nuestro código al lenguaje del Sr. José
+---
 
-| Concepto en Planta (ZAKA) | Qué es en sencillo (Nuestro mundo en Tridi) | Cómo lo resuelve lo que ya construimos |
+## 1.5 Quick Plant Dictionary for the Whole Team (Translated to What We Already Built in Tridi) + Videos
+
+So the whole team (**Ale, Pastor, Juan and César**) gets the full picture today: **90 % of industrial automation concepts are direct equivalents of what we already programmed in Tridi**, they just have other names in the plant.
+
+### A. Direct translation: from our code to Mr. José's language
+
+| Plant Concept (ZAKA) | What it is, simply (Our world in Tridi) | How what we already built solves it |
 | --- | --- | --- |
-| **PLC (`Siemens S7-1200/1500`, `Rockwell CompactLogix`)** | Es literalmente un **microcontrolador industrial blindado a 24 V** montado en un gabinete que corre un ciclo fijo (`scan time` de `5–20 ms`) leyendo sensores (`true/false`) y activando motores o válvulas neumáticas. | Nuestro compilador [`training/export_mcu.py`](../training/export_mcu.py) ya genera lazos de control deterministas de `20 ms` (`50 Hz`) sin bloqueos ni memoria dinámica. |
-| **Texto Estructurado (`SCL` / `ST` — `IEC 61131-3`) y Bloques `AOI` / `FB`** | Es el lenguaje moderno de programación de PLCs. En vez de diagramas eléctricos viejos (*Ladder*), es código idéntico a TypeScript/C (`IF sensor THEN motor := 50.0; END_IF;`) empaquetado como una función reutilizable (`FB` en Siemens / `AOI` en Rockwell). | En vez de exportar solo `.h` de C para Arduino, el compilador de Tridi exporta un bloque `.scl` auditable que los ingenieros de ZAKA pegan en `TIA Portal` o `Studio 5000`. |
-| **Variador de Frecuencia (`VFD` — `PowerFlex` / `Sinamics`) y Rampas** | En el robot de Luigi usamos un puente H (`L298N`) con `PWM` (`0..255`) para regular motores DC. En fábrica los motores son trifásicos AC grandes, y el **VFD** regula su velocidad subiendo o bajando la frecuencia eléctrica (`0 Hz` a `60 Hz`). La **rampa (`Accel / Decel Time`)** son los segundos que tarda en subir de `0` a `50 Hz` para no partir ejes viejos ni patinar la banda por un tirón brusco. | En MuJoCo modelamos la masa real, fricción y juego mecánico de la máquina, probamos distintas rampas (`0,24 s`, `0,35 s`, `0,52 s`) y entregamos el número exacto antes de energizar el motor en planta. |
-| **HMI (`FactoryTalk View` / `WinCC` / `InTouch`) y "Recetas de Formato" (`ISA-88` / `PackML`)** | El **HMI** es la pantalla táctil pegada al tablero de la máquina donde el operador elige qué producto va a correr hoy (`Formato 250 g`, `500 g` o `1 kg`). La **receta** es la tabla de números (`Hz` de cinta, `mm` de pistón, `ms` de prensa) que se le envía al PLC al cambiar de envase. | Igual que en [`trytridi.com/#/delivery`](https://trytridi.com/#/delivery) probamos 32 episodios variando masa y fricción, en [`trytridi.com/#/simulations/factory_cell`](https://trytridi.com/#/simulations/factory_cell) simulamos cada formato de envase y exportamos la tabla de recetas pre-calibrada sin gastar horas ni aplastar cajas a ojo en la planta. |
-| ***Virtual Commissioning* (Puesta en marcha virtual)** | Es probar el programa del PLC contra el modelo 3D de la máquina en la computadora **antes** del domingo de parada de planta. | En lugar de usar software corporativo de USD 30.000+ que requiere estaciones pesadas, Tridi levanta el gemelo físico en MuJoCo directo en el navegador a partir de los `.STL` y prueba casos extremos (patinaje de banda, fricción, sensores con retardo). |
+| **PLC (`Siemens S7-1200/1500`, `Rockwell CompactLogix`)** | It is literally an **armored 24 V industrial microcontroller** mounted in a cabinet that runs a fixed cycle (`scan time` of `5–20 ms`) reading sensors (`true/false`) and driving motors or pneumatic valves. | Our compiler [`training/export_mcu.py`](../training/export_mcu.py) already generates deterministic `20 ms` (`50 Hz`) control loops with no blocking and no dynamic memory. |
+| **Structured Text (`SCL` / `ST` — `IEC 61131-3`) and `AOI` / `FB` Blocks** | It is the modern programming language for PLCs. Instead of old electrical diagrams (*Ladder*), it is code just like TypeScript/C (`IF sensor THEN motor := 50.0; END_IF;`) packaged as a reusable function (`FB` in Siemens / `AOI` in Rockwell). | Instead of exporting only C `.h` files for Arduino, the Tridi compiler exports an auditable `.scl` block that ZAKA's engineers paste into `TIA Portal` or `Studio 5000`. |
+| **Variable Frequency Drive (`VFD` — `PowerFlex` / `Sinamics`) and Ramps** | In Luigi's robot we use an H-bridge (`L298N`) with `PWM` (`0..255`) to control DC motors. In a factory the motors are large three-phase AC motors, and the **VFD** controls their speed by raising or lowering the electrical frequency (`0 Hz` to `60 Hz`). The **ramp (`Accel / Decel Time`)** is the number of seconds it takes to go from `0` to `50 Hz` so old shafts do not break and the belt does not slip from a sudden jerk. | In MuJoCo we model the machine's real mass, friction and mechanical play, test different ramps (`0.24 s`, `0.35 s`, `0.52 s`) and deliver the exact number before the motor is powered in the plant. |
+| **HMI (`FactoryTalk View` / `WinCC` / `InTouch`) and "Format Recipes" (`ISA-88` / `PackML`)** | The **HMI** is the touch screen attached to the machine's panel where the operator chooses which product will run today (`250 g Format`, `500 g` or `1 kg`). The **recipe** is the table of numbers (belt `Hz`, piston `mm`, press `ms`) sent to the PLC when the container changes. | Just like in [`trytridi.com/#/delivery`](https://trytridi.com/#/delivery) we tested 32 episodes varying mass and friction, in [`trytridi.com/#/simulations/factory_cell`](https://trytridi.com/#/simulations/factory_cell) we simulate each container format and export the pre-calibrated recipe table without spending hours or crushing boxes by eye in the plant. |
+| ***Virtual Commissioning*** | It means testing the PLC program against the 3D model of the machine on the computer **before** the Sunday plant shutdown. | Instead of using USD 30,000+ corporate software that needs heavy workstations, Tridi builds the physical twin in MuJoCo directly in the browser from the `.STL` files and tests edge cases (belt slip, friction, delayed sensors). |
 
-### B. 5 Videos Cortos en YouTube (para ver a `1.5×` antes de la reunión)
+### B. 5 Short YouTube Videos (to watch at `1.5×` before the meeting)
 
-1. **Cómo se ve un simulador 3D conectado a un PLC real (Factory I/O + Siemens TIA Portal):**
-   - 🎥 [Simulación 3D con Factory I/O y TIA Portal (español)](https://www.youtube.com/watch?v=fOZVj-tRITw)
-   - 🎥 [Ejemplo práctico de banda transportadora 3D + sensores + PLC](https://www.youtube.com/watch?v=NO9WiTH9PLk)
-   - *Por qué verlo:* Muestra exactamente una cinta con fotoceldas y pistones como nuestro `factory_cell`. La diferencia clave es que los simuladores clásicos de PLC son casi "cinemáticos" (cajas ideales), mientras que **MuJoCo en Tridi simula física de contacto real, patinaje, fricción variable e inercia en la web**.
-2. **Qué es un Variador de Frecuencia (VFD) y por qué importan las rampas de aceleración:**
-   - 🎥 [Variadores de Frecuencia explicados fácilmente](https://www.youtube.com/watch?v=Ry10hneiET4)
-   - 🎥 [Rampas de aceleración y desaceleración en un variador](https://www.youtube.com/watch?v=Ul_O3oaz3cw)
-   - *Por qué verlo:* En los primeros 3 minutos queda clarísimo qué son los `Hz` y los segundos de rampa (`0,24 s`, `0,35 s`, `0,52 s`) que calculamos en `factory_cell`.
-3. **Qué es *Virtual Commissioning* con CAD mecánico real (Siemens NX MCD + PLC):**
+1. **What a 3D simulator connected to a real PLC looks like (Factory I/O + Siemens TIA Portal):**
+   - 🎥 [3D simulation with Factory I/O and TIA Portal (Spanish)](https://www.youtube.com/watch?v=fOZVj-tRITw)
+   - 🎥 [Practical example of a 3D conveyor belt + sensors + PLC](https://www.youtube.com/watch?v=NO9WiTH9PLk)
+   - *Why watch it:* It shows exactly a belt with photocells and pistons like our `factory_cell`. The key difference is that classic PLC simulators are almost "kinematic" (ideal boxes), while **MuJoCo in Tridi simulates real contact physics, slip, variable friction and inertia on the web**.
+2. **What a Variable Frequency Drive (VFD) is and why acceleration ramps matter:**
+   - 🎥 [Variable Frequency Drives explained simply](https://www.youtube.com/watch?v=Ry10hneiET4)
+   - 🎥 [Acceleration and deceleration ramps in a drive](https://www.youtube.com/watch?v=Ul_O3oaz3cw)
+   - *Why watch it:* In the first 3 minutes it becomes very clear what the `Hz` and the ramp seconds (`0.24 s`, `0.35 s`, `0.52 s`) we compute in `factory_cell` are.
+3. **What *Virtual Commissioning* with real mechanical CAD is (Siemens NX MCD + PLC):**
    - 🎥 [Virtual Commissioning: CAD 3D + PLC Simulation](https://www.youtube.com/watch?v=ZvrE2IfrfgI)
-   - *Por qué verlo:* Muestra cómo la gran industria conecta el CAD 3D con el PLC para validar una máquina antes de fabricarla o modernizarla.
+   - *Why watch it:* It shows how big industry connects 3D CAD with the PLC to validate a machine before building or modernizing it.
 
-> **Actitud clave para todo el equipo:** Ninguno de nosotros tiene que fingir que lleva 20 años programando PLCs Siemens — ese es el orgullo y el terreno del Sr. José. Nuestra fortaleza frente a él es: *"Sr. José, nosotros dominamos el motor de física 3D (`MuJoCo`), visión e IA; queremos que usted nos diga cómo le entregamos esos parámetros, tablas de recetas o bloques de código para que a los ingenieros de ZAKA les ahorre horas reales en planta."*
+> **Key attitude for the whole team:** None of us has to pretend we have been programming Siemens PLCs for 20 years — that is Mr. José's pride and his ground. Our strength in front of him is: *"Mr. José, we master the 3D physics engine (`MuJoCo`), vision and AI; we want you to tell us how we should deliver those parameters, recipe tables or code blocks so they save ZAKA's engineers real hours in the plant."*
 
 ---
 
-## 2. Nuestra Postura: Aliados y Generación de Relevo (Cero Competencia)
+## 2. Our Stance: Allies and the Next Generation (Zero Competition)
 
 > [!IMPORTANT]
-> **Regla de oro del equipo (Ale + Pastor + Juan + César):**  
-> El Sr. José recibe a Ale con muchísimo cariño personal, pero nunca han hablado de trabajo. El peor error sería sonar a que "4 chamos con IA vienen a reemplazar los PLCs o a quitarle chamba a ZAKA".  
-> **La postura exacta:**
-> - **Quien diseña, vende y monta la automatización en la planta es ZAKA.** Ellos tienen 22 años de reputación, certificaciones y acceso a las plantas.
-> - **Qué es Tridi para ZAKA:** Nosotros no montamos tableros ni vendemos servicios de planta. Somos un equipo joven dedicado a **simulación física 3D (`MuJoCo`) e IA aplicada a control**, que busca ser el **aliado de software de ZAKA** (su banco de pruebas virtual / gemelo digital antes de ir a la parada de planta).
+> **Team golden rule (Ale + Pastor + Juan + César):**  
+> Mr. José welcomes Ale with a lot of personal warmth, but they have never talked about work. The worst mistake would be to sound like "4 kids with AI are coming to replace PLCs or to take work away from ZAKA".  
+> **The exact stance:**
+> - **ZAKA is the one who designs, sells and installs the automation in the plant.** They have 22 years of reputation, certifications and access to the plants.
+> - **What Tridi is for ZAKA:** We do not build panels or sell plant services. We are a young team dedicated to **3D physics simulation (`MuJoCo`) and AI applied to control**, which wants to be **ZAKA's software ally** (their virtual test bench / digital twin before going to the plant shutdown).
 
-### Qué NO hacer en la reunión
-1. **Jamás decir que Tridi "automatiza las maniobras manuales del operador" por su cuenta.** Ese es el negocio de ZAKA. Si una planta necesita automatizar una línea, la automatiza ZAKA; Tridi es el simulador 3D para los ingenieros de ZAKA.
-2. **Jamás decir que "la IA reemplaza al PLC"** ni presentar el botón de falla de la celda industrial como "miren cómo fallan los PLCs". En una planta real, el PLC (`Rockwell` / `Siemens`) y las seguridades eléctricas son sagrados.
-3. **No hablar en jerga académica de IA (`PPO`, `domain randomization`, `reward`).** Hablar en idioma de planta: **gemelo físico, simulación de fricción y patinaje, pruebas antes de la ventana de parada (*virtual commissioning*), recetas de formato y cero merma**.
+### What NOT to do in the meeting
+1. **Never say that Tridi "automates the operator's manual tasks" on its own.** That is ZAKA's business. If a plant needs to automate a line, ZAKA automates it; Tridi is the 3D simulator for ZAKA's engineers.
+2. **Never say that "AI replaces the PLC"**, and do not present the fault button of the industrial cell as "look how PLCs fail". In a real plant, the PLC (`Rockwell` / `Siemens`) and the electrical safety systems are sacred.
+3. **Do not talk in academic AI jargon (`PPO`, `domain randomization`, `reward`).** Talk in plant language: **physical twin, friction and slip simulation, tests before the shutdown window (*virtual commissioning*), format recipes and zero waste**.
 
-### Cómo entra aquí la tesis de Elon Musk (Optimus y fábricas, feb 2026)
-En la entrevista que transcribimos ([`yc/research/voices/2026-02-elon-musk-optimus.md`](../yc/research/voices/2026-02-elon-musk-optimus.md)), Elon resume el problema real de la robótica física hoy en dos puntos que conectan directo con el Sr. José:
-- **El cuello de botella ya no es el hardware, es el *Sim-to-Real*:** Una cosa es el código en vacío y otra muy distinta cuando el motor enfrenta fricción real, desgaste mecánico, cajas que resbalan o sensores con retardo. Para resolverlo sin romper equipos en vivo hace falta un **simulador físicamente exacto**.
-- **Dónde da retorno primero:** En **operaciones continuas 24/7 dentro de fábricas**, donde cada minuto de parada o cada caja aplastada cuesta plata real.
-
----
-
-## 3. Cómo Abrir la Conversación y Qué Mostrar en Pantalla (3 minutos)
-
-### Paso 1 — El Pitch corto de Tridi y la historia de Luigi (1 min)
-- **Cómo contarlo:**
-  > *"Sr. José, Tridi nació hace tres semanas en la Platanus Hack en Caracas y con esto aplicamos a Y Combinator. Empezamos convirtiendo videos en movimientos físicos para robots humanoides en MuJoCo. Pero al volver a Barquisimeto quisimos probar el mismo motor de física con hardware real que tuviéramos en la mano, y nos sentamos con Luigi D'Aquaro y su robot explorador."*
-- **Mostrar en pantalla [`trytridi.com/#/milestones`](https://trytridi.com/#/milestones) y [`#/simulations/luigi_lab4`](https://trytridi.com/#/simulations/luigi_lab4):**
-  - Mostrar cómo agarramos las piezas CAD (`.stl`) y el código Arduino de su robot, armamos su gemelo físico en MuJoCo y destapamos los 3 problemas reales por los que chocaba en el piso:
-    1. **Fricción real:** Las llantas de TPU tenían zona muerta y no se movían con `PWM < 115`.
-    2. **Bloqueo de código:** `pulseIn()` en el sensor ultrasónico congelaba el procesador por **`47,1 ms`** cuando no había eco.
-    3. **Sensor apagado en silencio:** El sensor óptico era un lote alternativo (`Chip ID 0x9E`) y la librería oficial lo rechazaba.
-  - Con el simulador y nuestro compilador a C (`50 Hz`, sin bloqueos), el robot físico salió andando y esquivando todo en la sala a la primera.
-
-### Paso 2 — La Línea Industrial de 4 Estaciones en MuJoCo (2 min)
-- **Mostrar en pantalla [`trytridi.com/#/simulations/factory_cell`](https://trytridi.com/#/simulations/factory_cell):**
-  - Construimos una línea **PackML / ISA-88 de 4 estaciones** inspirada directamente en el catálogo de integraciones de ZAKA:
-    1. **Estación 1 — Dosificación y Pesaje Dinámico (`PE-01` en `x = -0,38 m`):** Tolva de entrada inoxidable, plataforma de celda de carga tipo *Rice Lake* y primera barrera fotocelda emisora/receptora.
-    2. **Estación 2 — Alineación Neumática y Visión (`x = -0,08 m`):** Cilindro neumático lateral tipo *Festo* con manifold y cámara cenital tipo *Cognex In-Sight* con anillo de iluminación.
-    3. **Estación 3 — Prensa Termoselladora / Tapadora + Torre Andon (`PE-02` en `x = +0,10 m`):** Pórtico industrial con actuador vertical, semáforo de estado `PackML` (`Verde / Ámbar / Rojo`) y barrera óptica de confirmación de posición antes del descenso.
-    4. **Estación 4 — Rampa de Descarga, Paletizado y Gabinete NEMA 12 (`PE-03` en `x = +0,52..1,18 m`):** Rampa de salida hacia Euro-Palet con lotes apilados y tablero de control lateral (`PLC Rockwell / Siemens` + variador `VFD` + pantalla `HMI` + paro de emergencia).
-  - **Qué demostrar en vivo con los botones del panel derecho:**
-    - **Cambio de Formato HMI (`250 g` / `500 g` / `1 kg`):** Al cambiar el formato en pantalla, cambia la geometría e inercia de la caja en 3D y el simulador escupe al instante la **receta pre-calibrada para el PLC** (`VFD Hz`, `Rampa de aceleración en s`, `Carrera de pistón en mm`, `Profundidad de prensa en mm` y `Tiempo de sellado Dwell en ms`).
-    - **Stress-Test de Patinaje de Banda (`28 %` de desgaste mecánico):** Mostrar cómo un programa de PLC por timer fijo aplasta el envase cuando la banda patina, mientras que el lazo cerrado validado en MuJoCo compensa el retardo esperando la confirmación física de `PE-02` (`0 %` de merma).
-  - **Hacerle la pregunta abierta de frente:**
-    > *"Usted que monta líneas PackML de verdad desde hace 22 años: ¿cómo ve esto? ¿Dónde sí tiene sentido algo así en las plantas de acá y dónde estamos pelando bola?"*
+### How Elon Musk's thesis fits here (Optimus and factories, Feb 2026)
+In the interview we transcribed ([`yc/research/voices/2026-02-elon-musk-optimus.md`](../yc/research/voices/2026-02-elon-musk-optimus.md)), Elon sums up the real problem of physical robotics today in two points that connect directly with Mr. José:
+- **The bottleneck is no longer the hardware, it is *Sim-to-Real*:** Code running in a vacuum is one thing, and it is very different when the motor faces real friction, mechanical wear, slipping boxes or delayed sensors. To solve it without breaking equipment live you need a **physically accurate simulator**.
+- **Where it pays back first:** In **continuous 24/7 operations inside factories**, where every minute of downtime or every crushed box costs real money.
 
 ---
 
-## 4. Qué Validar con el Sr. José (Las 3 Hipótesis de Planta + Los 4 Cruces Técnicos a Fondo)
+## 3. How to Open the Conversation and What to Show on Screen (3 minutes)
 
-### A. Las 3 Hipótesis de Dolor en Planta (Pastor)
+### Step 1 — Tridi's short pitch and Luigi's story (1 min)
+- **How to tell it:**
+  > *"Mr. José, Tridi was born three weeks ago at the Platanus Hack in Caracas, and with this we applied to Y Combinator. We started by turning videos into physical motions for humanoid robots in MuJoCo. But when we came back to Barquisimeto we wanted to test the same physics engine with real hardware we had in our hands, and we sat down with Luigi D'Aquaro and his explorer robot."*
+- **Show on screen [`trytridi.com/#/milestones`](https://trytridi.com/#/milestones) and [`#/simulations/luigi_lab4`](https://trytridi.com/#/simulations/luigi_lab4):**
+  - Show how we took the CAD parts (`.stl`) and the Arduino code of his robot, built its physical twin in MuJoCo and uncovered the 3 real problems that made it crash on the floor:
+    1. **Real friction:** The TPU wheels had a dead zone and did not move with `PWM < 115`.
+    2. **Blocking code:** `pulseIn()` in the ultrasonic sensor froze the processor for **`47.1 ms`** when there was no echo.
+    3. **Sensor silently off:** The optical sensor was from an alternative batch (`Chip ID 0x9E`) and the official library rejected it.
+  - With the simulator and our C compiler (`50 Hz`, no blocking), the physical robot drove off dodging everything in the room on the first try.
 
-1. **Hipótesis 1 — Puesta en marcha y ventanas de parada (*Virtual Commissioning*):**  
-   Cuando ellos modernizan una línea de empaque o montan un PLC nuevo trabajando contra reloj en una ventana de parada, ¿cuánto tiempo y plata se pierde hoy probando y ajustando tiempos, variadores, sensores y pistones directamente sobre la máquina el día de la parada de planta? ¿Un gemelo físico donde puedan simular el CAD de la línea antes de tocar la planta les ahorraría horas reales, o ya usan algo para eso?
-2. **Hipótesis 2 — Merma y desincronización en líneas de empaque (`PackML`):**  
-   En las empaquetadoras y envasadoras reales que ellos atienden en Venezuela, ¿qué es lo que más se traba o genera merma en el día a día? ¿Es un tema de tiempos fijos en el PLC cuando resbala la cinta o cambia el envase (como lo que armamos en `factory_cell`), o el dolor de ellos pasa por otro lado (sensores dañados, falta de repuestos, cuellos de botella mecánicos)?
-3. **Hipótesis 3 — IA vs. PLC en industria real:**  
-   En una planta de alimentos de verdad que usa Rockwell o Siemens, ¿hasta dónde dejarían entrar algo como Tridi? ¿Como simulador previo para calcular y entregar parámetros deterministas al PLC, o en qué tipo de máquinas sí verían viable meter control adaptativo o visión?
+### Step 2 — The 4-Station Industrial Line in MuJoCo (2 min)
+- **Show on screen [`trytridi.com/#/simulations/factory_cell`](https://trytridi.com/#/simulations/factory_cell):**
+  - We built a **4-station PackML / ISA-88 line** directly inspired by ZAKA's catalog of integrations:
+    1. **Station 1 — Dosing and Dynamic Weighing (`PE-01` at `x = -0.38 m`):** Stainless steel inlet hopper, *Rice Lake*-style load cell platform and the first emitter/receiver photocell barrier.
+    2. **Station 2 — Pneumatic Alignment and Vision (`x = -0.08 m`):** *Festo*-style side pneumatic cylinder with manifold and a *Cognex In-Sight*-style overhead camera with a ring light.
+    3. **Station 3 — Heat-Sealing / Capping Press + Andon Tower (`PE-02` at `x = +0.10 m`):** Industrial gantry with a vertical actuator, a `PackML` status light (`Green / Amber / Red`) and an optical barrier that confirms position before the descent.
+    4. **Station 4 — Discharge Ramp, Palletizing and NEMA 12 Cabinet (`PE-03` at `x = +0.52..1.18 m`):** Exit ramp to a Euro pallet with stacked batches and a side control panel (`PLC Rockwell / Siemens` + `VFD` drive + `HMI` screen + emergency stop).
+  - **What to show live with the buttons on the right panel:**
+    - **HMI Format Change (`250 g` / `500 g` / `1 kg`):** When the format changes on screen, the geometry and inertia of the box change in 3D and the simulator instantly spits out the **pre-calibrated recipe for the PLC** (`VFD Hz`, `Acceleration ramp in s`, `Piston stroke in mm`, `Press depth in mm` and `Dwell sealing time in ms`).
+    - **Belt Slip Stress-Test (`28 %` mechanical wear):** Show how a fixed-timer PLC program crushes the container when the belt slips, while the closed loop validated in MuJoCo compensates for the delay by waiting for the physical confirmation from `PE-02` (`0 %` waste).
+  - **Ask him the open question directly:**
+    > *"You have been building real PackML lines for 22 years: how do you see this? Where does something like this make sense in the plants here, and where are we completely missing the mark?"*
 
 ---
 
-### B. Cruce Técnico a Fondo entre lo que Vende ZAKA (`/servicios` y `/clientes`) y Nuestro Repo (Juan)
+## 4. What to Validate with Mr. José (The 3 Plant Hypotheses + The 4 In-Depth Technical Crossovers)
 
-#### 1. Servicio 06 de ZAKA (Retrofit de máquinas viejas) × `Tridi Assembler` (Modelado de Juego Mecánico y Rampas VFD)
-- **El problema físico real en planta:** ZAKA hace retrofit de extrusoras de plástico, mezcladoras y empaquetadoras de los años 80/90 cuyos controladores murieron, donde ya no existen planos originales y los reductores/correas tienen desgaste (*backlash*, holgura mecánica y fricción asimétrica). Cuando se instala un variador moderno (`Allen-Bradley PowerFlex 525/753` o `Siemens Sinamics G120`), una rampa de aceleración/desaceleración muy agresiva genera picos de torque mecánico, golpe de ariete o resonancia que parte ejes o quema fusibles el día del arranque.
-- **Cómo lo resuelve Tridi técnicamente:**
-  - En MuJoCo modelamos la inercia rotacional reflejada al eje del motor ($J_{\text{eq}} = J_m + J_{\text{carga}} / i^2$), el coeficiente de fricción estática/viscosa (`damping`, `frictionloss`, `armature`) y el patinaje de banda.
-  - Antes de energizar el tablero en planta, corremos un barrido de estrés en el gemelo físico y entregamos los parámetros exactos del variador:
-    - **Tiempo de Rampa de Aceleración (`P041 Accel Time 1` en PowerFlex / `p1120` en Sinamics)** y **Curva S (`S-Curve %`)** que garantizan que el torque pico nunca supere el límite mecánico del eje viejo.
-- **👉 Qué preguntarle al Sr. José:**
-  > *"Cuando le cambian el PLC o meten variadores nuevos (`PowerFlex` / `Sinamics`) a una máquina vieja sin planos, ¿cómo calculan hoy las rampas y tiempos sin arriesgarse a golpear la transmisión en el arranque?"*
+### A. The 3 Plant Pain Hypotheses (Pastor)
 
-#### 2. "Cambios de formato parametrizados desde HMI" (`ISA-88` / `PackML`) × Nuestra Matriz de Escenarios (`#/delivery` + `factory_cell`)
-- **El problema físico real en planta:** En su vertical de Alimentos y Bebidas, ZAKA implementa cambios de formato desde el HMI (`FactoryTalk View` / `WinCC` / `InTouch`) para que el operador cambie de `250 g` a `500 g` o `1 kg` sin reprogramar el PLC. Sin embargo, cada formato nuevo cambia el centro de masa, la fricción con las barandas y la inercia de frenado: afinar a ojo cada receta nueva en piso de planta consume horas de paro y cientos de envases perdidos en pruebas.
-- **Cómo lo resuelve Tridi técnicamente:**
-  - Exactamente igual que en [`trytridi.com/#/delivery`](https://trytridi.com/#/delivery) corremos una matriz de 32 episodios variando masa (`×0,80..×1,25`), fricción (`0,25..1,00`) y perturbaciones, Tridi simula los distintos formatos de envase en `factory_cell` y exporta la **Tabla de Recetas Deterministas (`UDT_Recipe_Format`)** lista para importar en `.CSV` o `OPC-UA` al HMI:
+1. **Hypothesis 1 — Commissioning and shutdown windows (*Virtual Commissioning*):**  
+   When they modernize a packaging line or install a new PLC working against the clock in a shutdown window, how much time and money is lost today testing and tuning timings, drives, sensors and pistons directly on the machine on the day of the plant shutdown? Would a physical twin where they can simulate the line's CAD before touching the plant save them real hours, or do they already use something for that?
+2. **Hypothesis 2 — Waste and desynchronization in packaging lines (`PackML`):**  
+   In the real packaging and filling machines they service in Venezuela, what jams the most or causes the most waste day to day? Is it a matter of fixed timings in the PLC when the belt slips or the container changes (like what we built in `factory_cell`), or is their pain somewhere else (broken sensors, lack of spare parts, mechanical bottlenecks)?
+3. **Hypothesis 3 — AI vs. PLC in real industry:**  
+   In a real food plant that uses Rockwell or Siemens, how far would they let something like Tridi in? As a prior simulator to compute and deliver deterministic parameters to the PLC, or in which kinds of machines would they see it as viable to add adaptive control or vision?
 
-| Parámetro de Receta PLC / HMI (`UDT_FormatRecipe`) | Formato `250 g` (Alta vel.) | Formato `500 g` (Estándar) | Formato `1 kg` (Alta inercia) | Registro destino típico (`Rockwell` / `Siemens`) |
+---
+
+### B. In-Depth Technical Crossover between What ZAKA Sells (`/servicios` and `/clientes`) and Our Repo (Juan)
+
+#### 1. ZAKA's Service 06 (Retrofit of old machines) × `Tridi Assembler` (Modeling Mechanical Play and VFD Ramps)
+- **The real physical problem in the plant:** ZAKA retrofits plastic extruders, mixers and packaging machines from the 80s/90s whose controllers died, where the original drawings no longer exist and the gearboxes/belts are worn (*backlash*, mechanical play and asymmetric friction). When a modern drive is installed (`Allen-Bradley PowerFlex 525/753` or `Siemens Sinamics G120`), an acceleration/deceleration ramp that is too aggressive creates mechanical torque peaks, water hammer or resonance that breaks shafts or blows fuses on start-up day.
+- **How Tridi solves it technically:**
+  - In MuJoCo we model the rotational inertia reflected to the motor shaft ($J_{\text{eq}} = J_m + J_{\text{load}} / i^2$), the static/viscous friction coefficient (`damping`, `frictionloss`, `armature`) and belt slip.
+  - Before the panel is powered in the plant, we run a stress sweep on the physical twin and deliver the exact drive parameters:
+    - **Acceleration Ramp Time (`P041 Accel Time 1` on PowerFlex / `p1120` on Sinamics)** and **S-Curve (`S-Curve %`)** that guarantee the peak torque never goes over the mechanical limit of the old shaft.
+- **👉 What to ask Mr. José:**
+  > *"When you replace the PLC or add new drives (`PowerFlex` / `Sinamics`) to an old machine without drawings, how do you compute the ramps and timings today without risking hitting the transmission at start-up?"*
+
+#### 2. "Format changes parameterized from the HMI" (`ISA-88` / `PackML`) × Our Scenario Matrix (`#/delivery` + `factory_cell`)
+- **The real physical problem in the plant:** In their Food and Beverage vertical, ZAKA implements format changes from the HMI (`FactoryTalk View` / `WinCC` / `InTouch`) so the operator can switch from `250 g` to `500 g` or `1 kg` without reprogramming the PLC. However, each new format changes the center of mass, the friction against the guide rails and the braking inertia: tuning each new recipe by eye on the plant floor takes hours of downtime and hundreds of containers lost in tests.
+- **How Tridi solves it technically:**
+  - Exactly as in [`trytridi.com/#/delivery`](https://trytridi.com/#/delivery), where we run a matrix of 32 episodes varying mass (`×0.80..×1.25`), friction (`0.25..1.00`) and disturbances, Tridi simulates the different container formats in `factory_cell` and exports the **Deterministic Recipe Table (`UDT_Recipe_Format`)**, ready to import into the HMI as `.CSV` or via `OPC-UA`:
+
+| PLC / HMI Recipe Parameter (`UDT_FormatRecipe`) | `250 g` Format (High speed) | `500 g` Format (Standard) | `1 kg` Format (High inertia) | Typical target register (`Rockwell` / `Siemens`) |
 | --- | --- | --- | --- | --- |
-| **Frecuencia Variador Cinta (`VFD_Freq_Hz`)** | `58,5 Hz` | `50,0 Hz` | `41,5 Hz` | `PowerFlex CmdFreq` / `Sinamics p1082` |
-| **Rampa Aceleración / Frenado (`VFD_Ramp_s`)** | `0,24 s` | `0,35 s` | `0,52 s` | `P041/P042` / `p1120/p1121` |
-| **Carrera Cilindro Alineador (`Pusher_Stroke_mm`)** | `155 mm` | `145 mm` | `132 mm` | `Festo Servo/Prop Valve Setpoint` |
-| **Cota Prensa Selladora (`Sealer_Depth_mm`)** | `115 mm` | `138 mm` | `152 mm` | `Kinetix Axis Position` / `TO_PositioningAxis` |
-| **Tiempo de Presión / Sellado (`Sealer_Dwell_ms`)** | `420 ms` | `550 ms` | `680 ms` | `TON_SealerDwell.PT` |
-| **Ventana de Validación Óptica (`PE02_Debounce_ms`)** | `18 ms` | `25 ms` | `35 ms` | `TON_PE02_Confirm.PT` |
+| **Belt Drive Frequency (`VFD_Freq_Hz`)** | `58.5 Hz` | `50.0 Hz` | `41.5 Hz` | `PowerFlex CmdFreq` / `Sinamics p1082` |
+| **Acceleration / Braking Ramp (`VFD_Ramp_s`)** | `0.24 s` | `0.35 s` | `0.52 s` | `P041/P042` / `p1120/p1121` |
+| **Aligner Cylinder Stroke (`Pusher_Stroke_mm`)** | `155 mm` | `145 mm` | `132 mm` | `Festo Servo/Prop Valve Setpoint` |
+| **Sealing Press Height (`Sealer_Depth_mm`)** | `115 mm` | `138 mm` | `152 mm` | `Kinetix Axis Position` / `TO_PositioningAxis` |
+| **Pressure / Sealing Time (`Sealer_Dwell_ms`)** | `420 ms` | `550 ms` | `680 ms` | `TON_SealerDwell.PT` |
+| **Optical Validation Window (`PE02_Debounce_ms`)** | `18 ms` | `25 ms` | `35 ms` | `TON_PE02_Confirm.PT` |
 
-- **👉 Qué preguntarle al Sr. José:**
-  > *"Cuando una planta mete un envase nuevo o cambia el gramaje, ¿cuánto tiempo y cuánta merma les toma hoy afinar en vivo la tabla de recetas del HMI para que no se caigan ni se aplasten los envases?"*
+- **👉 What to ask Mr. José:**
+  > *"When a plant brings in a new container or changes the weight, how much time and how much waste does it take today to tune the HMI recipe table live so the containers do not fall or get crushed?"*
 
-#### 3. El Puente Real entre Simulación y PLC × Evolución de Nuestro Compilador `J-3` (`training/export_mcu.py` → `IEC 61131-3 ST / SCL`)
-- **El problema de ingeniería:** Ningún gerente de planta ni integrador serio va a meter una red neuronal `.onnx` como caja negra ni un script de Python con recolección de basura a comandar una prensa industrial de 80 N o un motor de 50 HP. El PLC requiere **tiempo de ciclo determinista (`scan time` de `2 ms` a `20 ms`), sin memoria dinámica, auditable línea por línea y con enclaves (*interlocks*) de seguridad cableados**.
-- **Cómo lo resuelve Tridi técnicamente:**
-  - En el Caso Luigi ([`docs/luigi-sim2real-case.md`](luigi-sim2real-case.md)) ya construimos [`training/export_mcu.py`](../training/export_mcu.py), que toma una política validada en MuJoCo y la transpila a **C99 estático (`461 bytes` de RAM, `< 0,4 ms` de ejecución, cero `malloc`)**.
-  - Para integradores industriales como ZAKA, ese mismo compilador puede escupir un **Bloque de Función determinista en Texto Estructurado (`IEC 61131-3 Structured Text` — `SCL` en Siemens `TIA Portal` o `AOI` en Rockwell `Studio 5000`)**, donde la lógica validada en MuJoCo corre rodeada por un **Enclave de Seguridad Determinista (*Safety Wrapper*)**:
+#### 3. The Real Bridge between Simulation and PLC × Evolution of Our `J-3` Compiler (`training/export_mcu.py` → `IEC 61131-3 ST / SCL`)
+- **The engineering problem:** No plant manager or serious integrator is going to let an `.onnx` neural network as a black box, or a Python script with garbage collection, command an 80 N industrial press or a 50 HP motor. The PLC requires a **deterministic cycle time (`scan time` of `2 ms` to `20 ms`), no dynamic memory, line-by-line auditability and hardwired safety *interlocks***.
+- **How Tridi solves it technically:**
+  - In the Luigi Case ([`docs/luigi-sim2real-case.md`](luigi-sim2real-case.md)) we already built [`training/export_mcu.py`](../training/export_mcu.py), which takes a policy validated in MuJoCo and transpiles it to **static C99 (`461 bytes` of RAM, `< 0.4 ms` of execution, zero `malloc`)**.
+  - For industrial integrators like ZAKA, that same compiler can output a **deterministic Function Block in Structured Text (`IEC 61131-3 Structured Text` — `SCL` in Siemens `TIA Portal` or `AOI` in Rockwell `Studio 5000`)**, where the logic validated in MuJoCo runs wrapped in a **Deterministic Safety Interlock (*Safety Wrapper*)**:
 
 ```iecst
-(* Bloque generado por Tridi Compiler para Siemens TIA Portal (SCL) / Rockwell Studio 5000 (ST) *)
+(* Block generated by Tridi Compiler for Siemens TIA Portal (SCL) / Rockwell Studio 5000 (ST) *)
 FUNCTION_BLOCK "FB_TridiPackML_Sealer"
 VAR_INPUT
-    xEStop_OK        : BOOL;   (* Enclave físico de parada de emergencia (Canal doble) *)
-    xPE01_Entry      : BOOL;   (* Fotocelda entrada / pesaje (x = -380 mm) *)
-    xPE02_SealerZone : BOOL;   (* Fotocelda confirmación zona prensa (x = +100 mm) *)
-    xPE03_Exit       : BOOL;   (* Fotocelda salida a palet (x = +520 mm) *)
-    rBeltPos_mm      : REAL;   (* Posición estimada por encoder / integrador VFD *)
-    stRecipe         : "UDT_FormatRecipe"; (* Receta activa desde HMI: 250g / 500g / 1kg *)
+    xEStop_OK        : BOOL;   (* Physical emergency stop interlock (dual channel) *)
+    xPE01_Entry      : BOOL;   (* Inlet / weighing photocell (x = -380 mm) *)
+    xPE02_SealerZone : BOOL;   (* Press zone confirmation photocell (x = +100 mm) *)
+    xPE03_Exit       : BOOL;   (* Exit-to-pallet photocell (x = +520 mm) *)
+    rBeltPos_mm      : REAL;   (* Position estimated by encoder / VFD integrator *)
+    stRecipe         : "UDT_FormatRecipe"; (* Active recipe from HMI: 250g / 500g / 1kg *)
 END_VAR
 VAR_OUTPUT
-    rVFD_SpeedRef_Hz : REAL;   (* Consigna hacia PowerFlex 525 / Sinamics G120 *)
-    rPusher_Ref_mm   : REAL;   (* Consigna cilindro alineador Festo *)
-    rSealer_Ref_mm   : REAL;   (* Consigna prensa vertical *)
+    rVFD_SpeedRef_Hz : REAL;   (* Setpoint to PowerFlex 525 / Sinamics G120 *)
+    rPusher_Ref_mm   : REAL;   (* Festo aligner cylinder setpoint *)
+    rSealer_Ref_mm   : REAL;   (* Vertical press setpoint *)
     ePackML_State    : INT;    (* 10=EXECUTE, 20=HOLDING, 30=HELD/FAULT *)
 END_VAR
 BEGIN
-    (* 1. HARD SAFETY INTERLOCK: El PLC manda siempre sobre cualquier consigna *)
+    (* 1. HARD SAFETY INTERLOCK: The PLC always overrides any setpoint *)
     IF NOT #xEStop_OK THEN
         #rVFD_SpeedRef_Hz := 0.0;
         #rPusher_Ref_mm   := 0.0;
@@ -255,14 +255,14 @@ BEGIN
         RETURN;
     END_IF;
 
-    (* 2. LAZO CERRADO VALIDADO EN MUJOCO: Compensa patinaje de banda esperando PE-02 *)
+    (* 2. CLOSED LOOP VALIDATED IN MUJOCO: Compensates belt slip by waiting for PE-02 *)
     IF #xPE02_SealerZone THEN
         #rVFD_SpeedRef_Hz := #stRecipe.VFD_Freq_Hz;
         #rPusher_Ref_mm   := #stRecipe.Pusher_Stroke_mm;
         #rSealer_Ref_mm   := #stRecipe.Sealer_Depth_mm;
         #ePackML_State    := 10; (* PACKML_EXECUTE_SEAL *)
     ELSE
-        (* Si la banda patina, pre-alinea guías a 40 mm y retiene la prensa arriba (0 mm) *)
+        (* If the belt slips, pre-align the guides at 40 mm and hold the press up (0 mm) *)
         #rVFD_SpeedRef_Hz := #stRecipe.VFD_Freq_Hz;
         #rPusher_Ref_mm   := 40.0;
         #rSealer_Ref_mm   := 0.0;
@@ -271,42 +271,42 @@ BEGIN
 END_FUNCTION_BLOCK
 ```
 
-- **Arquitectura de Despliegue en 3 Niveles (Sin tocar la seguridad de la planta):**
+- **3-Level Deployment Architecture (Without touching the plant's safety):**
 
 ```mermaid
 flowchart LR
-    subgraph PISO["1. Piso de Planta (Intocable · ZAKA)"]
-        PLC["PLC Rockwell CompactLogix / Siemens S7-1500<br/>(Scan determinista 5-20 ms + Safety Interlocks)"]
-        VFD["Variadores PowerFlex / Sinamics + Neumática Festo"]
-        SENS["Fotoceldas PE1..PE3 + Celda Rice Lake + Cognex"]
+    subgraph PISO["1. Plant Floor (Untouchable · ZAKA)"]
+        PLC["Rockwell CompactLogix / Siemens S7-1500 PLC<br/>(Deterministic 5-20 ms scan + Safety Interlocks)"]
+        VFD["PowerFlex / Sinamics Drives + Festo Pneumatics"]
+        SENS["PE1..PE3 Photocells + Rice Lake Load Cell + Cognex"]
         SENS --> PLC --> VFD
     end
 
-    subgraph PUENTE["2. Puente Industrial Estándar"]
-        OPC["OPC-UA / Modbus TCP / EtherNet/IP<br/>(Lectura de telemetría o carga de Recetas CSV)"]
+    subgraph PUENTE["2. Standard Industrial Bridge"]
+        OPC["OPC-UA / Modbus TCP / EtherNet/IP<br/>(Telemetry reading or CSV Recipe loading)"]
     end
 
-    subgraph TRIDI["3. Gemelo Físico Tridi (MuJoCo 50 Hz)"]
-        SIM["Simulador Físico 3D de la Línea (CAD STL + Fricción/Inercia)"]
-        OUT1["Modo A (Offline): Tabla de Recetas HMI + Rampas VFD"]
-        OUT2["Modo B (Código): Bloque ST/SCL (AOI / FB) auditable"]
-        OUT3["Modo C (Shadow Mode): Gemelo leyendo PLC en vivo sin escribir"]
+    subgraph TRIDI["3. Tridi Physical Twin (MuJoCo 50 Hz)"]
+        SIM["3D Physics Simulator of the Line (CAD STL + Friction/Inertia)"]
+        OUT1["Mode A (Offline): HMI Recipe Table + VFD Ramps"]
+        OUT2["Mode B (Code): Auditable ST/SCL Block (AOI / FB)"]
+        OUT3["Mode C (Shadow Mode): Twin reading the PLC live without writing"]
         SIM --> OUT1 & OUT2 & OUT3
     end
 
     PLC <--> OPC <--> TRIDI
 ```
 
-- **👉 Qué preguntarle al Sr. José:**
-  > *"Si el simulador de Tridi le entrega a los ingenieros de ZAKA la tabla de recetas pre-calibrada o un bloque `AOI` / `SCL` estándar que ellos mismos revisan y cargan en `Studio 5000` o `TIA Portal` — o corre en 'modo sombra' leyendo por `Modbus TCP` / `OPC-UA` sin tocar el control —, ¿eso calza limpio con las normas de las plantas acá?"*
+- **👉 What to ask Mr. José:**
+  > *"If the Tridi simulator gives ZAKA's engineers the pre-calibrated recipe table or a standard `AOI` / `SCL` block that they review and load themselves into `Studio 5000` or `TIA Portal` — or it runs in 'shadow mode' reading over `Modbus TCP` / `OPC-UA` without touching the control —, does that fit cleanly with the standards of the plants here?"*
 
-#### 4. Fin de Línea Manual e Inspección Visual (Servicio 01 de ZAKA) × `Tridi Capture` (100 % como herramienta comercial y técnica para ZAKA)
-- **El contexto:** En alimentos y empaque en Venezuela, el final de línea (encajonado manual, paletizado mixto, control de calidad visual con cámaras **Cognex**) suele ser donde más cuellos de botella y lesiones ergonómicas ocurren.
-- **👉 Qué validar con él (posicionándolo siempre para que ZAKA venda más proyectos):**
-  > *"Cuando ustedes visitan una planta para levantar un proyecto nuevo de fin de línea o inspección con cámaras Cognex, ¿les serviría grabar un video rápido de la operación actual y poder mostrarle al dueño de la planta una simulación física 3D de cómo va a quedar la celda automatizada por ZAKA antes de que les aprueben el presupuesto?"*
+#### 4. Manual End-of-Line and Visual Inspection (ZAKA's Service 01) × `Tridi Capture` (100 % as a commercial and technical tool for ZAKA)
+- **The context:** In food and packaging in Venezuela, the end of the line (manual case packing, mixed palletizing, visual quality control with **Cognex** cameras) is usually where the most bottlenecks and ergonomic injuries happen.
+- **👉 What to validate with him (always positioning it so ZAKA sells more projects):**
+  > *"When you visit a plant to scope a new end-of-line or Cognex camera inspection project, would it help you to record a quick video of the current operation and be able to show the plant owner a 3D physics simulation of how the cell automated by ZAKA will look before they approve the budget?"*
 
 ---
 
-## 5. El Cierre Perfecto para Hoy (Sin venderle nada)
+## 5. The Perfect Close for Today (Without selling him anything)
 
-Preguntarle si en la oficina de ZAKA acá en Barquisimeto tienen algún **banco de pruebas / maqueta con PLC (`Allen-Bradley` o `Siemens`)**, o algún equipo real donde nos dejen ir una tarde con ellos a tomar medidas, conectarnos en modo lectura (`Modbus TCP` / `OPC-UA` / `Serial`) y armar juntos nuestro **primer caso de estudio industrial en [`trytridi.com/#/milestones`](https://trytridi.com/#/milestones)** — cero costo para ellos, dándole todo el crédito de ingeniería industrial a ZAKA y dejándoles el gemelo 3D listo para mostrar a sus clientes.
+Ask him whether ZAKA's office here in Barquisimeto has any **test bench / mock-up with a PLC (`Allen-Bradley` or `Siemens`)**, or any real equipment where they would let us spend an afternoon with them to take measurements, connect in read-only mode (`Modbus TCP` / `OPC-UA` / `Serial`) and build together our **first industrial case study on [`trytridi.com/#/milestones`](https://trytridi.com/#/milestones)** — zero cost for them, giving ZAKA all the credit for the industrial engineering and leaving them the 3D twin ready to show their customers.

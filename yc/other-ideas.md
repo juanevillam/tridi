@@ -1,34 +1,34 @@
-# Sálvalo, Tripealo y las otras ideas
+# Sálvalo, Tripealo and the other ideas
 
-YC pregunta por otras ideas y, en el perfil, por empresas actuales. Tener otras empresas no es malo; lo malo es que parezca que Tridi es una más. La respuesta tiene que dejar claro **qué pasa con las otras si entramos**.
+YC asks about other ideas and, in the profile, about current companies. Having other companies is not bad; what is bad is if Tridi looks like just one more. The answer has to make clear **what happens to the others if we get in**.
 
 ## Sálvalo
 
-- Qué es: packs de comida de comercios a menor precio, para que no se pierda; el cliente reserva en la app y le paga al comercio. Piloto en Barquisimeto y Cabudare, app en App Store y Play Store, 0 % de comisión durante el piloto.
-- Quién: Juan y Abrahan `TODO: confirmar`.
-- `TODO(juan)`: números del piloto (comercios activos, packs rescatados, usuarios), y qué pasa con Sálvalo si Tridi entra a YC (¿la lleva Abrahan? ¿se pausa?).
+- What it is: food packs from shops at a lower price, so the food is not wasted; the customer reserves in the app and pays the shop. Pilot in Barquisimeto and Cabudare, app on the App Store and Play Store, 0 % commission during the pilot.
+- Who: Juan and Abrahan `TODO: confirm`.
+- `TODO(juan)`: pilot numbers (active shops, packs rescued, users), and what happens to Sálvalo if Tridi gets into YC (does Abrahan run it? is it paused?).
 
 ## Tripealo
 
-- `TODO(juan)`: qué es, quién está, en qué estado, y qué pasa si Tridi entra.
+- `TODO(juan)`: what it is, who is in it, what state it is in, and what happens if Tridi gets in.
 
-## Por qué Tridi y no Sálvalo o Tripealo para YC
+## Why Tridi and not Sálvalo or Tripealo for YC
 
-`TODO(equipo)`: escribir la razón de verdad, en una o dos frases. Borrador:
+`TODO(team)`: write the real reason, in one or two sentences. Draft:
 
 > We chose Tridi because the market is moving fastest (humanoids are shipping and every team needs data), we can build it with a small technical team, and the customers are global from day one. Sálvalo is a local marketplace in a pilot city.
 
-## Ideas del hackathon (de `platanus-ideas`)
+## Hackathon ideas (from `platanus-ideas`)
 
-Sirven para la pregunta "other ideas you considered":
+Useful for the "other ideas you considered" question:
 
-| Idea | En una frase |
+| Idea | In one sentence |
 | --- | --- |
-| Freno | Firewall entre el modelo que decide y los motores del robot: reglas fijas, simulación previa, parada cerca de una mano |
-| Relevo | Cuando un robot duda, un operador en Latinoamérica lo maneja desde el celular; cada rescate es dato de entrenamiento |
-| Guardia | Revisa cada comando de un agente de IA antes de que se ejecute |
-| Campo | Imágenes de Sentinel-2 convertidas en avisos por WhatsApp para productores |
-| Tormenta | Clima espacial de NOAA traducido a qué hacer por sector en Latinoamérica |
-| Mesa | La cámara del restaurante sabe qué mesas están libres |
+| Freno | Firewall between the model that decides and the robot's motors: fixed rules, simulation beforehand, stopping near a hand |
+| Relevo | When a robot hesitates, an operator in Latin America drives it from their phone; every rescue is training data |
+| Guardia | Checks every command from an AI agent before it runs |
+| Campo | Sentinel-2 images turned into WhatsApp alerts for farmers |
+| Tormenta | NOAA space weather translated into what to do, per sector, in Latin America |
+| Mesa | The restaurant's camera knows which tables are free |
 
-Relevo y Freno son vecinas de Tridi (datos y seguridad para robots): si un partner pregunta "¿y después?", son el camino natural.
+Relevo and Freno are Tridi's neighbors (data and safety for robots): if a partner asks "and after that?", they are the natural path.

@@ -1,150 +1,150 @@
 ---
-persona: Juan
-rama: juan/studio-overhaul
-sesion: 0708e4e8-bd13-4906-a26f-4d0ebcfe3bd8
-inicio: 2026-11-26 00:08
-estado: abierta
+person: Juan
+branch: juan/studio-overhaul
+session: 0708e4e8-bd13-4906-a26f-4d0ebcfe3bd8
+started: 2026-11-26 00:08
+status: open
 ---
 
-# Rediseño completo de `#/milestones` (Bento futurista, Custom Player y Visor unificado)
+# Full redesign of `#/milestones` (futuristic Bento, Custom Player and unified Viewer)
 
-## Qué se hizo
+## What was done
 
-- **`web/src/screens/strings/milestones.js`:** Eliminadas claves viejas de `.ms-rail` y `.ms-facts`; agregadas etiquetas bilingües ES/EN para tabs horizontales (`tab.*`), reproductor custom (`vp.*`) y visor unificado (`lb.*`), manteniendo links reales a `Startup Venezuela Summit` y `Platanus Hack 26`.
+- **`web/src/screens/strings/milestones.js`:** Removed old `.ms-rail` and `.ms-facts` keys; added bilingual ES/EN labels for horizontal tabs (`tab.*`), the custom player (`vp.*`) and the unified viewer (`lb.*`), keeping the real links to `Startup Venezuela Summit` and `Platanus Hack 26`.
 - **`web/src/screens/milestones.js`:**
-  - Selector horizontal superior `.ms-bar` con `mountScrollFade` (`data-scroll-fade`) y navegación por teclado (`ArrowLeft`/`ArrowRight`/`Home`/`End`), sin sidebar ni contador.
-  - Header editorial limpio `.ms-hero` (kicker con dot `--signal`, 1 CTA verde + 1 CTA dark-glass, título display `Inter Tight` uppercase, intro directa sin ficha derecha `.ms-facts`).
-  - Bento Grid de 12 columnas unificado para `Sim-to-Real` (Luigi) y `Platanus Hack 26` (`platanus-pitch.mp4` primero en tamaño contenido `span 7`).
-  - Reproductor custom de video estilo Tridi (play/pause, scrubber interactivo con `--signal`, tiempo `tabular-nums`, mute/unmute, botón abrir en visor; cero `<video controls>` y cero fullscreen nativo).
-  - Visor unificado `.ms-viewer` (fotos + videos en un solo marco fijo `3:2` en desktop / full-room en móvil, borde `var(--line-strong)`, esquinas `.ms-corner`, grading BG oscuro Tridi, cross-fade de 2 capas, controles custom para video, scroll lock, botones `close`/`prev`/`next` con hover neutro sobrio sin `scale(1.06)` ni glow verde, y footer mínimo `Evento · 1 / N`).
-- **`web/src/style.css`:** Reemplazado todo el bloque de `#/milestones` y `.photo-viewer` por estilos alineados a `landing.css` y `docs/design-system.md` (`hover: hover` gated, cero `translateY` en hover, cero `backdrop-filter` doble, responsive `<= 1000px` / `<= 860px` / `<= 768px` / `<= 640px`).
+  - Top horizontal selector `.ms-bar` with `mountScrollFade` (`data-scroll-fade`) and keyboard navigation (`ArrowLeft`/`ArrowRight`/`Home`/`End`), with no sidebar and no counter.
+  - Clean editorial header `.ms-hero` (kicker with a `--signal` dot, 1 green CTA + 1 dark-glass CTA, display title in `Inter Tight` uppercase, direct intro with no `.ms-facts` card on the right).
+  - Unified 12-column Bento Grid for `Sim-to-Real` (Luigi) and `Platanus Hack 26` (`platanus-pitch.mp4` first, at a contained `span 7` size).
+  - Tridi-style custom video player (play/pause, interactive scrubber with `--signal`, `tabular-nums` time, mute/unmute, open-in-viewer button; zero `<video controls>` and zero native fullscreen).
+  - Unified viewer `.ms-viewer` (photos + videos in a single fixed `3:2` frame on desktop / full-room on mobile, `var(--line-strong)` border, `.ms-corner` corners, dark Tridi BG grading, 2-layer cross-fade, custom video controls, scroll lock, `close`/`prev`/`next` buttons with a sober neutral hover without `scale(1.06)` or green glow, and a minimal footer `Event · 1 / N`).
+- **`web/src/style.css`:** Replaced the whole `#/milestones` and `.photo-viewer` block with styles aligned to `landing.css` and `docs/design-system.md` (`hover: hover` gated, zero `translateY` on hover, zero double `backdrop-filter`, responsive `<= 1000px` / `<= 860px` / `<= 768px` / `<= 640px`).
 
-## Qué funcionó
+## What worked
 
-- `npm --prefix physics run check`: 16/16 suites en verde.
-- `npm --prefix web run check && npm --prefix web run build`: i18n, skeleton, overlay y build limpio (`659 ms`).
-- Verificación visual y DOM en headless Chrome (`1440×900` y `390×844`, `EN`/`ES`): `0` videos con `controls`, `0` overflow horizontal, marco fijo `1158×772` (`3:2`) idéntico entre video y foto, scroll lock verificado al abrir/cerrar visor.
-- Ajuste tras inspección visual móvil: `white-space: nowrap` en `.ms-cta` (evitó salto de línea en `Abrir Simulaciones →`) y ajuste fino de brillo en `.ms-v-fill`.
+- `npm --prefix physics run check`: 16/16 suites green.
+- `npm --prefix web run check && npm --prefix web run build`: i18n, skeleton, overlay and clean build (`659 ms`).
+- Visual and DOM check in headless Chrome (`1440×900` and `390×844`, `EN`/`ES`): `0` videos with `controls`, `0` horizontal overflow, fixed `1158×772` (`3:2`) frame identical for video and photo, scroll lock verified when opening/closing the viewer.
+- Adjustment after mobile visual inspection: `white-space: nowrap` on `.ms-cta` (avoided a line break in `Abrir Simulaciones →`) and fine-tuned brightness in `.ms-v-fill`.
 
-## Sigue
+## Next
 
-- Revisión visual manual de Juan en preview local sobre `juan/studio-overhaul`.
+- Juan's manual visual review in local preview on `juan/studio-overhaul`.
 
-## Ajuste v2 tras revisión visual de Juan
+## Adjustment v2 after Juan's visual review
 
-- **Orden cronológico inicial:** `Platanus Hack 26 Caracas` (`Oct 2026`) primero y activo por defecto; `Primer Sim-to-Real físico` (`Nov 2026`) segundo.
-- **Full-width real:** removidos `max-width` de `.ms-title` y `.ms-intro` (`1334px` = 100% del contenedor).
-- **Galería pura sin ruido:** eliminados `.ms-corner` (esquinas blancas), `.ms-tile-chip`, `.ms-tile-cap`, `.ms-tile-expand` y barras de video inline en el grid. Row 1 balanceada `50/50` (`ms-span-6` + `ms-span-6`, `661×441` exactos) y Rows 2–3 en `3` columnas uniformes `3:2`.
-- **Ambient blurred BG en fotos y videos:** `.ms-bg-fill` en cards no-`3:2` del grid y `.ms-v-fill` / `.ms-v-fill-vid` sincronizado en el visor unificado (`blur(32px) saturate(1.25) brightness(0.56)`).
-- **Controles Tridi propios y hovers visibles:** botones geométricos (`border-radius: 10px`), barra de video del visor en 1 línea delgada `.ms-v-hud` (`height: 38px`) solo dentro del visor, y hovers sobrios de mayor contraste (`rgb(241 243 238 / 0.16)` + borde `0.52`).
-- Verificado `npm --prefix web run check` (`712` claves, `477` lookups), `npm --prefix web run build` (`854 ms`) y capturas Chrome desktop (`1440×900`) + móvil (`390×844`).
+- **Initial chronological order:** `Platanus Hack 26 Caracas` (`Oct 2026`) first and active by default; `Primer Sim-to-Real físico` (`Nov 2026`) second.
+- **Real full-width:** removed `max-width` from `.ms-title` and `.ms-intro` (`1334px` = 100% of the container).
+- **Pure gallery without noise:** removed `.ms-corner` (white corners), `.ms-tile-chip`, `.ms-tile-cap`, `.ms-tile-expand` and inline video bars in the grid. Row 1 balanced `50/50` (`ms-span-6` + `ms-span-6`, exactly `661×441`) and Rows 2–3 in `3` uniform `3:2` columns.
+- **Ambient blurred BG on photos and videos:** `.ms-bg-fill` on non-`3:2` grid cards and `.ms-v-fill` / `.ms-v-fill-vid` synced in the unified viewer (`blur(32px) saturate(1.25) brightness(0.56)`).
+- **Tridi's own controls and visible hovers:** geometric buttons (`border-radius: 10px`), the viewer's video bar as 1 thin line `.ms-v-hud` (`height: 38px`) only inside the viewer, and sober higher-contrast hovers (`rgb(241 243 238 / 0.16)` + `0.52` border).
+- Verified `npm --prefix web run check` (`712` keys, `477` lookups), `npm --prefix web run build` (`854 ms`) and Chrome screenshots desktop (`1440×900`) + mobile (`390×844`).
 
-## Ajuste v3 — Simetría, círculos Tridi y mosaico editorial asimétrico
+## Adjustment v3 — Symmetry, Tridi circles and asymmetric editorial mosaic
 
-- **Espaciado simétrico 1:1:1:** `--ms-pad: 24px` (`16px` móvil) iguala exactamente el padding superior del panel, el espacio entre fila de botones y título (`24px`), y el espacio hacia la galería (`24px`).
-- **Estándar Tridi de formas (`docs/design-system.md`):** restaurados círculos (`border-radius: 50%`) en `.ms-v-btn` (`close`, `prev`, `next`), `.ms-vid-badge` y `.ms-hud-btn`, y barra de reproducción tipo pill (`border-radius: 999px`) en `.ms-v-hud`.
-- **Mosaico editorial variado (`.ms-bento` con `grid-auto-rows: 176px`):**
-  - *Platanus Hack 26:* Row 1 `6+6` balanceado; Row 2–3 `3` (vertical `9:16` 3:12 AM) + `5` (foto focal mesa) + `4` (2 clips `16:9` apilados); Row 4 `8` (ensayo wide) + `4` (retrato equipo).
-  - *Luigi Sim-to-Real:* Row 1 `6+6` videos con ambient fill; Row 2–3 `8` (CAD panorámico `3:1`) + `4` vertical (sensores reales) + `4+4` planos CAD; Row 4 `6+6` electrónica/tren motriz.
-- Verificado `npm --prefix web run check && npm --prefix web run build` (`556 ms`) + capturas Chrome (`v3-platanus-mosaic`, `v3-luigi-mosaic`, `v3-viewer`).
+- **Symmetric 1:1:1 spacing:** `--ms-pad: 24px` (`16px` mobile) exactly matches the panel's top padding, the space between the button row and the title (`24px`), and the space to the gallery (`24px`).
+- **Tridi shape standard (`docs/design-system.md`):** restored circles (`border-radius: 50%`) on `.ms-v-btn` (`close`, `prev`, `next`), `.ms-vid-badge` and `.ms-hud-btn`, and a pill-type playback bar (`border-radius: 999px`) on `.ms-v-hud`.
+- **Varied editorial mosaic (`.ms-bento` with `grid-auto-rows: 176px`):**
+  - *Platanus Hack 26:* Row 1 `6+6` balanced; Row 2–3 `3` (vertical `9:16` 3:12 AM) + `5` (focal table photo) + `4` (2 stacked `16:9` clips); Row 4 `8` (wide rehearsal) + `4` (team portrait).
+  - *Luigi Sim-to-Real:* Row 1 `6+6` videos with ambient fill; Row 2–3 `8` (panoramic CAD `3:1`) + `4` vertical (real sensors) + `4+4` CAD drawings; Row 4 `6+6` electronics/drivetrain.
+- Verified `npm --prefix web run check && npm --prefix web run build` (`556 ms`) + Chrome screenshots (`v3-platanus-mosaic`, `v3-luigi-mosaic`, `v3-viewer`).
 
-- **Video demo actualizado:** reemplazado `web/public/media/platanus-pitch.mp4` por `~/Downloads/demo.mp4` transcodificado a `1280×720` H.264 + AAC `+faststart` (`18,8 MB`, `2:53`, bajo el límite de `25 MiB` de Cloudflare Pages) y llenado edge-to-edge en `hero-a`.
+- **Updated demo video:** replaced `web/public/media/platanus-pitch.mp4` with `~/Downloads/demo.mp4` transcoded to `1280×720` H.264 + AAC `+faststart` (`18,8 MB`, `2:53`, under the Cloudflare Pages `25 MiB` limit) and filled edge-to-edge in `hero-a`.
 
-## Ajuste v4 — Opción A (Video Stage + Strip de 4 fotos) y Visor HUD Tridi Glass
+## Adjustment v4 — Option A (Video Stage + 4-photo Strip) and Tridi Glass HUD Viewer
 
-- **Arquitectura separada Videos / Fotos (`web/src/screens/milestones.js`, `strings/milestones.js`, `style.css`):**
-  - **Bloque 1 (`.ms-reel`):** un único **Video Stage** protagonista (`clamp(320px, 38vw, 480px)`) con selector pill compacto debajo (`01 Demo en vivo · 02:53` / `02 3:12 AM · 00:10` en Platanus; `01 Prueba en piso · 02:19` / `02 Hardware · 01:29` en Luigi) y ambient blurred fill automático para clips verticales.
-  - **Bloque 2 (`.ms-photo-row`):** strip curado de 4 fotos limpias (`repeat(4, 1fr)` en desktop, `2×2` en móvil/tablet), sin videos mezclados ni texto/chips.
-- **Visor Fullscreen 100% Tridi (`.ms-viewer`):**
-  - Backdrop **glass pizarra ahumado** (`rgb(22 30 42 / 0.72)` → `rgb(11 15 22 / 0.78)` + `backdrop-filter: blur(18px) saturate(1.3)`), luminoso y con profundidad.
-  - Shell HUD integrado alineado al marco `3:2`: arriba pill de evento (izq) + pill `ESC ×` (der); abajo dock pill unificado `[ ← · 01 / 06 · → ]` (sin botones flotando sueltos en los bordes como `juanevillam.com`).
-- Verificado `npm --prefix web run check && npm --prefix web run build` y capturas desktop + móvil.
+- **Separate Videos / Photos architecture (`web/src/screens/milestones.js`, `strings/milestones.js`, `style.css`):**
+  - **Block 1 (`.ms-reel`):** a single leading **Video Stage** (`clamp(320px, 38vw, 480px)`) with a compact pill selector below it (`01 Demo en vivo · 02:53` / `02 3:12 AM · 00:10` in Platanus; `01 Prueba en piso · 02:19` / `02 Hardware · 01:29` in Luigi) and automatic ambient blurred fill for vertical clips.
+  - **Block 2 (`.ms-photo-row`):** curated strip of 4 clean photos (`repeat(4, 1fr)` on desktop, `2×2` on mobile/tablet), with no mixed-in videos and no text/chips.
+- **100% Tridi Fullscreen Viewer (`.ms-viewer`):**
+  - **Smoked slate glass** backdrop (`rgb(22 30 42 / 0.72)` → `rgb(11 15 22 / 0.78)` + `backdrop-filter: blur(18px) saturate(1.3)`), bright and with depth.
+  - Integrated HUD shell aligned to the `3:2` frame: on top an event pill (left) + an `ESC ×` pill (right); at the bottom a unified dock pill `[ ← · 01 / 06 · → ]` (no loose buttons floating on the edges like `juanevillam.com`).
+- Verified `npm --prefix web run check && npm --prefix web run build` and desktop + mobile screenshots.
 
-- **Platanus Hack 26 en pasado puro:** eliminado bloque `"What changed from that weekend to today"` (`m1.evolTitle`, `m1.e1..e3`) para que el hito quede atemporal sin requerir mantenimiento futuro.
+- **Platanus Hack 26 in pure past tense:** removed the `"What changed from that weekend to today"` block (`m1.evolTitle`, `m1.e1..e3`) so the milestone stays timeless without needing future maintenance.
 
-## Ajuste v5 — Grid 3×2 de máxima calidad y backdrop punto medio
+## Adjustment v5 — Highest-quality 3×2 grid and midpoint backdrop
 
-- **Platanus Hack 26 (`3×2` HD):** Fila 1 = 3 videos `16:9` HD (`platanus-pitch.mp4`, `platanus-huddle.mp4`, `platanus-floor.mp4`); Fila 2 = 3 fotos `3:2` HD (`platanus-stage.jpg`, `platanus-desk.jpg`, `platanus-rehearsal.jpg`). Eliminados clip vertical `3am-sim` y selfie `team.jpg`.
-- **Luigi Sim-to-Real (`3×2`):** mismos 6 mejores elementos (2 videos + 4 fotos CAD/hardware) en el mismo grid limpio `3×2`.
-- **Backdrop fullscreen punto medio:** `rgb(16 22 32 / 0.85)` → `rgb(9 12 18 / 0.90)` + `blur(20px) saturate(1.25)` + pill en `.ms-v-title` para lectura perfecta.
+- **Platanus Hack 26 (`3×2` HD):** Row 1 = 3 HD `16:9` videos (`platanus-pitch.mp4`, `platanus-huddle.mp4`, `platanus-floor.mp4`); Row 2 = 3 HD `3:2` photos (`platanus-stage.jpg`, `platanus-desk.jpg`, `platanus-rehearsal.jpg`). Removed the vertical clip `3am-sim` and the selfie `team.jpg`.
+- **Luigi Sim-to-Real (`3×2`):** the same 6 best items (2 videos + 4 CAD/hardware photos) in the same clean `3×2` grid.
+- **Midpoint fullscreen backdrop:** `rgb(16 22 32 / 0.85)` → `rgb(9 12 18 / 0.90)` + `blur(20px) saturate(1.25)` + a pill on `.ms-v-title` for perfect readability.
 
-## Ajuste v6 — Dual Sliders (Videos | Fotos), navbar más oscuro, backdrop y HUD más grande
+## Adjustment v6 — Dual Sliders (Videos | Photos), darker navbar, bigger backdrop and HUD
 
-- **Dual Sliders lado a lado (`.ms-decks`):** Videos a la izquierda (`01/03` Platanus, `01/02` Luigi) y Fotos a la derecha (`01/03` Platanus, `01/04` Luigi), con dock pill `[ ← · 01 / 03 · → ]`, swipe táctil y apertura directa al visor unificado.
-- **Copy auténtico de Platanus Hack 26:** actualizado en ES/EN reflejando las 36 horas duras/divertidas, el aprendizaje, no ganar pero salir con la base sólida de Tridi.
-- **Accesibilidad y contraste:** `.app-topbar::before` subido a `rgb(10 12 16 / 0.92)` para evitar lectura de texto debajo al scrollear; botón de play `.ms-vid-badge` opaco de alto contraste en reposo y hover (`rgb(18 22 28 / 0.96)` + borde blanco); backdrop fullscreen subido un nivel (`0.90` → `0.93` + `blur(22px)`); controles de video fullscreen `.ms-v-hud` ampliados (`52px` alto, botones `38×38px`, íconos `18×18px`, scrubber `5px`).
+- **Side-by-side Dual Sliders (`.ms-decks`):** Videos on the left (`01/03` Platanus, `01/02` Luigi) and Photos on the right (`01/03` Platanus, `01/04` Luigi), with a dock pill `[ ← · 01 / 03 · → ]`, touch swipe and direct opening into the unified viewer.
+- **Authentic Platanus Hack 26 copy:** updated in ES/EN to reflect the 36 hard/fun hours, the learning, and not winning but leaving with Tridi's solid base.
+- **Accessibility and contrast:** `.app-topbar::before` raised to `rgb(10 12 16 / 0.92)` to avoid reading text underneath while scrolling; `.ms-vid-badge` play button opaque and high-contrast at rest and on hover (`rgb(18 22 28 / 0.96)` + white border); fullscreen backdrop raised one level (`0.90` → `0.93` + `blur(22px)`); fullscreen video controls `.ms-v-hud` enlarged (`52px` tall, `38×38px` buttons, `18×18px` icons, `5px` scrubber).
 
-## Ajuste v7 — Split editorial 2 columnas, Autoplay Deck con Mute inline y flechas laterales en Fullscreen
+## Adjustment v7 — 2-column editorial split, Autoplay Deck with inline Mute and side arrows in Fullscreen
 
-- **Layout Split 2 columnas (`.ms-split`):** texto, CTAs y notas técnicas a la izquierda (`.ms-col-text`); Media Deck(s) fijos (`position: sticky`) a la derecha (`.ms-col-media`).
-  - *Platanus Hack 26:* 1 solo Live Media Deck (`6` ítems alternando video/foto).
-  - *First physical Sim-to-Real:* 2 Decks separados por scope (`Hardware real`: 2 videos + 2 fotos; `Planos CAD`: 3 planos CAD) para nunca mezclar demo físico con CAD.
-- **Autoplay + Mute inline + controles discretos en hover:**
-  - Videos del Deck corren en `autoplay muted playsinline` con avance automático suave (pausado al hacer hover, al desmutear, al abrir visor o con `prefers-reduced-motion`).
-  - Botón circular `.ms-deck-mute` en esquina inferior derecha cuando el slide activo es video (desmutea en sitio y pausa auto-avance; al abrir fullscreen transfiere `currentTime`).
-  - Flechas `←`/`→` y contador `01 / 06` tenues en reposo (`opacity: 0.36` / `0.65`) y nítidos en hover.
-- **Visor Fullscreen Tridi refinado:** backdrop azul-pizarra un paso más oscuro (`rgb(15 21 32 / 0.94)` → `rgb(7 10 15 / 0.96)` + `blur(24px)`), barra superior 3-slot (`• Evento` | `01 / 06` | `ESC ×`) y flechas `←`/`→` a los lados del marco en desktop (abajo en móvil), sin chocar con la barra de video `52px`.
+- **2-column Split layout (`.ms-split`):** text, CTAs and technical notes on the left (`.ms-col-text`); fixed (`position: sticky`) Media Deck(s) on the right (`.ms-col-media`).
+  - *Platanus Hack 26:* 1 single Live Media Deck (`6` items alternating video/photo).
+  - *First physical Sim-to-Real:* 2 Decks separated by scope (`Hardware real`: 2 videos + 2 photos; `Planos CAD`: 3 CAD drawings) so the physical demo is never mixed with CAD.
+- **Autoplay + inline Mute + discreet controls on hover:**
+  - Deck videos run with `autoplay muted playsinline` and smooth automatic advance (paused on hover, on unmute, when opening the viewer or with `prefers-reduced-motion`).
+  - Circular `.ms-deck-mute` button in the bottom-right corner when the active slide is a video (unmutes in place and pauses auto-advance; opening fullscreen transfers `currentTime`).
+  - `←`/`→` arrows and the `01 / 06` counter dim at rest (`opacity: 0.36` / `0.65`) and sharp on hover.
+- **Refined Tridi Fullscreen Viewer:** blue-slate backdrop one step darker (`rgb(15 21 32 / 0.94)` → `rgb(7 10 15 / 0.96)` + `blur(24px)`), 3-slot top bar (`• Event` | `01 / 06` | `ESC ×`) and `←`/`→` arrows at the sides of the frame on desktop (below on mobile), without clashing with the `52px` video bar.
 
-## Ajuste v8 — Viewport zero-scroll, Glass Scope Switcher, fix mute/focus y subtítulos EN unificados
+## Adjustment v8 — Zero-scroll viewport, Glass Scope Switcher, mute/focus fix and unified EN subtitles
 
-- **Layout zero-scroll en desktop (`> 1000px`):** `.ms-panel` ocupa la altura exacta del viewport (`clamp(500px, calc(100svh - var(--topbar-h) - 102px), 780px)`), columna izquierda `.ms-col-text` con `scroll-fade` interno si hay notas largas (Luigi), y columna derecha `.ms-col-media` con un solo Media Deck full-height preservando relación de aspecto real (`object-fit: contain`) sobre ambient blurred BG.
-- **Glass Scope Switcher (`.ms-scope-bar`):** pill flotante estilo `#/live` en esquina superior derecha del stage de Luigi (`Physical hardware` | `CAD blueprints`) sin segundo deck apilado ni scroll.
-- **Sincronización de Mute y fix de estados focus/hover:**
-  - Abrir fullscreen preserva el estado `muted` actual del video en el deck (si estaba muteado, abre muteado; si tenía sonido, abre con sonido) y oculta el control de audio en `luigi-hardware.mp4` (silencioso).
-  - Reemplazado `:focus-within` por `:focus-visible` / `:has(:focus-visible)` + `if (e.detail) btn.blur()` en todos los botones y cierre por mouse sin forzar foco de vuelta al stage (cero estados "pegados" al cerrar o quitar hover).
-- **Subtítulos EN quemados estilo `platanus-pitch.mp4` (`whisper-cli` + Pillow + `ffmpeg overlay`):**
-  - `platanus-huddle.mp4` (`3,41 MB`, 6 cues traducidos de la conversación real de Pastor/César).
+- **Zero-scroll layout on desktop (`> 1000px`):** `.ms-panel` takes the exact viewport height (`clamp(500px, calc(100svh - var(--topbar-h) - 102px), 780px)`), the left column `.ms-col-text` has an internal `scroll-fade` when notes are long (Luigi), and the right column `.ms-col-media` has a single full-height Media Deck preserving the real aspect ratio (`object-fit: contain`) over an ambient blurred BG.
+- **Glass Scope Switcher (`.ms-scope-bar`):** floating `#/live`-style pill in the top-right corner of Luigi's stage (`Physical hardware` | `CAD blueprints`) with no second stacked deck and no scroll.
+- **Mute sync and focus/hover state fix:**
+  - Opening fullscreen keeps the deck video's current `muted` state (if it was muted, it opens muted; if it had sound, it opens with sound) and hides the audio control on `luigi-hardware.mp4` (silent).
+  - Replaced `:focus-within` with `:focus-visible` / `:has(:focus-visible)` + `if (e.detail) btn.blur()` on all buttons, and mouse close without forcing focus back to the stage (zero "stuck" states when closing or removing hover).
+- **Burned-in EN subtitles in the `platanus-pitch.mp4` style (`whisper-cli` + Pillow + `ffmpeg overlay`):**
+  - `platanus-huddle.mp4` (`3,41 MB`, 6 cues translated from Pastor/César's real conversation).
   - `platanus-floor.mp4` (`2,50 MB`, `♪ Music ♪`).
-  - `luigi-sim2real.mp4` (`11,50 MB`, 16 cues traducidos de la prueba real en piso).
+  - `luigi-sim2real.mp4` (`11,50 MB`, 16 cues translated from the real floor test).
 
-## Ajuste v9 — Ambient color-field 6×4, cross-fade suave, historia Platanus y subtítulos 1:1
+## Adjustment v9 — 6×4 ambient color field, smooth cross-fade, Platanus story and 1:1 subtitles
 
-- **Ambient BG inteligente solo de colores (`paintAmbient`, `<canvas class="ms-ambient" width="6" height="4">`):** muestrea una sola vez el 86% superior del frame (recortando tickers/subtítulos) a una matriz de `6×4` con `blur(46px) saturate(1.4) brightness(0.55)` — cero tickers bailando, cero siluetas/sillas moviéndose abajo y elimina el segundo `<video>` decodificando en paralelo.
-- **Transición cross-fade fluida (`420ms var(--ease)` + `scale(1.015 → 1)`):** espera a `loadeddata`/`onload` antes de intercambiar `.is-on` tanto en navegación manual (`←`/`→`) como en autoplay.
-- **Historia completa en pasado de Platanus Hack 26:** agregadas 3 tarjetas editoriales (`m1.notesTitle`, `m1.n1..n3`) en la columna izquierda con scroll interno suave igualando el ritmo de Luigi.
-- **Subtítulos EN 1:1 con `platanus-pitch.mp4`:** re-quemados con `Helvetica Neue Medium`, rectángulos rectos `0px` sin separación entre líneas (`line_gap = 0`, `rgba(0,0,0,200)`), idénticos al frame de Pastor.
+- **Smart color-only ambient BG (`paintAmbient`, `<canvas class="ms-ambient" width="6" height="4">`):** samples the top 86% of the frame once (cropping tickers/subtitles) into a `6×4` matrix with `blur(46px) saturate(1.4) brightness(0.55)` — zero dancing tickers, zero silhouettes/chairs moving at the bottom, and it removes the second `<video>` decoding in parallel.
+- **Fluid cross-fade transition (`420ms var(--ease)` + `scale(1.015 → 1)`):** waits for `loadeddata`/`onload` before swapping `.is-on`, both in manual navigation (`←`/`→`) and in autoplay.
+- **Full past-tense story of Platanus Hack 26:** added 3 editorial cards (`m1.notesTitle`, `m1.n1..n3`) in the left column with smooth internal scroll, matching Luigi's rhythm.
+- **1:1 EN subtitles with `platanus-pitch.mp4`:** re-burned with `Helvetica Neue Medium`, straight `0px` rectangles with no gap between lines (`line_gap = 0`, `rgba(0,0,0,200)`), identical to Pastor's frame.
 
-## Ajuste v10 — Historia real de Platanus Hack 26 (cero repetición), media mentor/sketch y aire en cards
+## Adjustment v10 — Real Platanus Hack 26 story (zero repetition), mentor/sketch media and breathing room in cards
 
-- **Historia real en ES/EN (`strings/milestones.js`):** intro concisa (2 líneas) + 4 tarjetas en pasado sin repetición: *De Real Steel a simulación física*, *El tembleque de pie y 60 M pasos en dos Macs*, *Mentoría con Sebastián Alcalá (cofundador de Wink)* y *Por qué seguimos después del domingo*.
-- **Media ampliada en Platanus (`8` ítems):** importados `platanus-mentor.mp4` (`1,0 MB`, silencioso → `silent: true`) y `platanus-sketch.jpg` (`83 KB`) desde `~/Code/portfolio`.
-- **Pulido UI (`.ms-notes`, `.ms-step`):** quitados los números `01..04` de todas las tarjetas (Platanus y Luigi) y aumentado el aire alrededor del divisor y del subtítulo (`margin-top: 12px; padding-top: 22px; gap: 16px`).
+- **Real story in ES/EN (`strings/milestones.js`):** concise intro (2 lines) + 4 past-tense cards with no repetition: *From Real Steel to physics simulation*, *The standing wobble and 60 M steps on two Macs*, *Mentorship with Sebastián Alcalá (co-founder of Wink)* and *Why we kept going after Sunday*.
+- **Expanded media in Platanus (`8` items):** imported `platanus-mentor.mp4` (`1,0 MB`, silent → `silent: true`) and `platanus-sketch.jpg` (`83 KB`) from `~/Code/portfolio`.
+- **UI polish (`.ms-notes`, `.ms-step`):** removed the `01..04` numbers from all cards (Platanus and Luigi) and increased the breathing room around the divider and subtitle (`margin-top: 12px; padding-top: 22px; gap: 16px`).
 
-- **Platanus reducido a 3 tarjetas:** quitada tarjeta de mentoría (`m1.n3`), dejando 3 beats limpios (*De Real Steel a simulación física*, *El tembleque de pie y 60 M de pasos*, *Por qué seguimos después del domingo*).
+- **Platanus reduced to 3 cards:** removed the mentorship card (`m1.n3`), leaving 3 clean beats (*From Real Steel to physics simulation*, *The standing wobble and 60 M steps*, *Why we kept going after Sunday*).
 
-- **Media de mentoría en alta calidad (`Platanus Hack 26`):** agregada foto `platanus-mentor-photo.jpg` (`1600×1066`, `365 KB`, convertida desde `~/Downloads/platanus-hack/1-25.png`) y reemplazado `platanus-mentor.mp4` por `IMG_2574.MOV` (`4K` → `1280×720` H.264 + AAC `+faststart`, `6,13 MB`, `30,4 s`, con subtítulo `[Mentorship session]`).
+- **High-quality mentorship media (`Platanus Hack 26`):** added the photo `platanus-mentor-photo.jpg` (`1600×1066`, `365 KB`, converted from `~/Downloads/platanus-hack/1-25.png`) and replaced `platanus-mentor.mp4` with `IMG_2574.MOV` (`4K` → `1280×720` H.264 + AAC `+faststart`, `6,13 MB`, `30,4 s`, with the subtitle `[Mentorship session]`).
 
-## Ajuste v11 — Luigi Sim-to-Real: 3 videos con subtítulos 1:1, CAD v1 + v2 y copy sin repetición
+## Adjustment v11 — Luigi Sim-to-Real: 3 videos with 1:1 subtitles, CAD v1 + v2 and copy without repetition
 
-- **3 videos de `~/Downloads/sim-to-real/` transcodificados a H.264 30 fps con subtítulos EN 1:1 (`Helvetica Neue Medium`, caja `0px` `rgba(0,0,0,200)`):**
-  - `luigi-sim2real.mp4` (`IMG_2316.MOV` → `720×960`, `18,41 MiB`, 16 subtítulos).
-  - `luigi-hardware.mp4` (`IMG_2312.MOV` → `1280×720`, `20,94 MiB`, 11 subtítulos de Luigi explicando APDS-9960, Arduino UNO, HC-SR04, L298N, motores 200 RPM, baterías 3.7 V y condensador 100 µF; habilitado audio real quitando `silent: true`).
-  - `luigi-calibration.mp4` (`IMG_2317.MOV` → `720×1280`, `5,35 MiB`, 3 subtítulos del sprint en piso).
-- **Planos CAD Lab 3 (v1) + Lab 4 (v2):** agregados `luigi-v2-robot.png` (`279 KB`) y `luigi-v2-chasis.png` (`147 KB`) desde `physics/models/luigi_lab4/renders/` al scope `CAD blueprints` de Luigi (`5` planos en total: 3 de v1 + 2 de v2).
-- **Historia de Luigi sin repetición (`web/src/screens/strings/milestones.js`):** reescrito `m2.intro` en pasado narrando cómo Ale conectó con su amigo Luigi D’Aquaro (Lab 3) para probar Sim-to-Real en metal real en una noche y sentar la base de Lab 4 (v2), dejando el detalle técnico a las 4 tarjetas (`m2.s1..s4`).
-- **Verificación:** inspeccionados visualmente los frames de los 3 videos, tamaños `< 25 MiB` (Cloudflare Pages) y `npm --prefix web run check && npm --prefix web run build` en verde (`828` claves, `583` lookups).
+- **3 videos from `~/Downloads/sim-to-real/` transcoded to H.264 30 fps with 1:1 EN subtitles (`Helvetica Neue Medium`, `0px` box `rgba(0,0,0,200)`):**
+  - `luigi-sim2real.mp4` (`IMG_2316.MOV` → `720×960`, `18,41 MiB`, 16 subtitles).
+  - `luigi-hardware.mp4` (`IMG_2312.MOV` → `1280×720`, `20,94 MiB`, 11 subtitles of Luigi explaining the APDS-9960, Arduino UNO, HC-SR04, L298N, 200 RPM motors, 3.7 V batteries and 100 µF capacitor; real audio enabled by removing `silent: true`).
+  - `luigi-calibration.mp4` (`IMG_2317.MOV` → `720×1280`, `5,35 MiB`, 3 subtitles from the floor sprint).
+- **Lab 3 (v1) + Lab 4 (v2) CAD drawings:** added `luigi-v2-robot.png` (`279 KB`) and `luigi-v2-chasis.png` (`147 KB`) from `physics/models/luigi_lab4/renders/` to Luigi's `CAD blueprints` scope (`5` drawings in total: 3 from v1 + 2 from v2).
+- **Luigi's story without repetition (`web/src/screens/strings/milestones.js`):** rewrote `m2.intro` in past tense, telling how Ale connected with his friend Luigi D’Aquaro (Lab 3) to test Sim-to-Real on real metal in one night and lay the base for Lab 4 (v2), leaving the technical detail to the 4 cards (`m2.s1..s4`).
+- **Verification:** visually inspected the frames of the 3 videos, sizes `< 25 MiB` (Cloudflare Pages) and `npm --prefix web run check && npm --prefix web run build` green (`828` keys, `583` lookups).
 
-## Ajuste v12 — Hardware solo videos, rotación vertical `IMG_2312`, subtítulos estandarizados y CAD regenerados desde `.step`
+## Adjustment v12 — Hardware videos only, vertical rotation of `IMG_2312`, standardized subtitles and CAD regenerated from `.step`
 
-- **Physical hardware (`web/src/screens/milestones.js`):** removidas las 2 fotos (`luigi-real-sensores.jpg`, `luigi-real-cables.jpg`); el scope queda exclusivamente con los 3 videos de Luigi.
-- **Rotación vertical + estandarización de subtítulos (estilo `platanus-pitch.mp4`):**
-  - `luigi-hardware.mp4` (`IMG_2312.MOV`) rotado con `transpose=2` a vertical `720×1280` (`22,55 MiB`, 11 cues).
-  - Re-quemados los 3 videos (`luigi-sim2real.mp4` `20,34 MiB`, `luigi-hardware.mp4` `22,55 MiB`, `luigi-calibration.mp4` `5,35 MiB`) con estilo unificado: `Helvetica Neue Medium`, caja redondeada `4px` `rgba(0,0,0,195)`, `line_gap = 2px`, tamaño proporcional (`22px` en `720×960` / `24px` en `720×1280`) y márgenes amplios idénticos a Platanus.
-- **4 planos CAD dark-studio regenerados desde cero a partir de los `.step` en `~/Downloads/` (`Laboratorio3_Robot_Gestos_sin_nombres_2.2.zip` + `LAB4.zip` vía `cascadio` + `trimesh` + `matplotlib` + `PIL`):**
-  - `luigi-cad-v1-iso.png` (`343 KB`) y `luigi-cad-v1-ortho.png` (`256 KB`) — Lab 3 (v1).
-  - `luigi-cad-v2-iso.png` (`288 KB`) y `luigi-cad-v2-ortho.png` (`218 KB`) — Lab 4 (v2, con cabeza servo radar).
-- **Verificación:** los 3 frames de video y los 4 planos CAD inspeccionados visualmente; `npm --prefix web run check && npm --prefix web run build` en verde.
+- **Physical hardware (`web/src/screens/milestones.js`):** removed the 2 photos (`luigi-real-sensores.jpg`, `luigi-real-cables.jpg`); the scope now holds only Luigi's 3 videos.
+- **Vertical rotation + subtitle standardization (`platanus-pitch.mp4` style):**
+  - `luigi-hardware.mp4` (`IMG_2312.MOV`) rotated with `transpose=2` to vertical `720×1280` (`22,55 MiB`, 11 cues).
+  - Re-burned the 3 videos (`luigi-sim2real.mp4` `20,34 MiB`, `luigi-hardware.mp4` `22,55 MiB`, `luigi-calibration.mp4` `5,35 MiB`) with a unified style: `Helvetica Neue Medium`, `4px` rounded box `rgba(0,0,0,195)`, `line_gap = 2px`, proportional size (`22px` at `720×960` / `24px` at `720×1280`) and wide margins identical to Platanus.
+- **4 dark-studio CAD drawings regenerated from scratch from the `.step` files in `~/Downloads/` (`Laboratorio3_Robot_Gestos_sin_nombres_2.2.zip` + `LAB4.zip` via `cascadio` + `trimesh` + `matplotlib` + `PIL`):**
+  - `luigi-cad-v1-iso.png` (`343 KB`) and `luigi-cad-v1-ortho.png` (`256 KB`) — Lab 3 (v1).
+  - `luigi-cad-v2-iso.png` (`288 KB`) and `luigi-cad-v2-ortho.png` (`218 KB`) — Lab 4 (v2, with radar servo head).
+- **Verification:** the 3 video frames and the 4 CAD drawings visually inspected; `npm --prefix web run check && npm --prefix web run build` green.
 
-## Ajuste v13 — Subtítulos 100% idénticos a Platanus Hack / Pastor en los 3 videos de Luigi
+## Adjustment v13 — Subtitles 100% identical to Platanus Hack / Pastor in Luigi's 3 videos
 
-- Re-quemados los 3 videos de `First physical Sim-to-Real` usando la función exacta de Platanus Hack (`Helvetica Neue Medium` `index=10`, rectángulo recto `0px`, `line_gap = 0`, `pad_x = 0.28×fs`, `pad_y = 0.16×fs`, `rgba(0,0,0,200)`, `margin_bottom = 7.8%` del alto) con tamaño escalado al mismo tamaño efectivo en pantalla (`fs = 28` en `720×960` y `fs = 34` en `720×1280` = `17px` efectivos en el deck, idénticos a Platanus) y auto-wrap balanceado al `84%` del ancho:
+- Re-burned the 3 `First physical Sim-to-Real` videos using the exact Platanus Hack function (`Helvetica Neue Medium` `index=10`, straight `0px` rectangle, `line_gap = 0`, `pad_x = 0.28×fs`, `pad_y = 0.16×fs`, `rgba(0,0,0,200)`, `margin_bottom = 7.8%` of the height) with the size scaled to the same effective on-screen size (`fs = 28` at `720×960` and `fs = 34` at `720×1280` = `17px` effective in the deck, identical to Platanus) and balanced auto-wrap at `84%` of the width:
   - `luigi-sim2real.mp4` (`20,29 MiB`, 16 cues).
   - `luigi-hardware.mp4` (`22,45 MiB`, 11 cues, vertical `720×1280`).
   - `luigi-calibration.mp4` (`5,34 MiB`, 3 cues, vertical `720×1280`).
-- **Fix fotos invisibles en visor fullscreen (`web/src/style.css`):** eliminada regla huérfana `.ms-v-photo:not(.is-loaded) { opacity: 0; }` (ahora `.ms-v-layer` controla el cross-fade vía `.is-on` tras `onload`) y reconstruido `web/dist/` (`vite build`) para que `vite preview` sirva los videos recién generados y el CSS corregido.
-- **Fix accesibilidad HUD de video en fullscreen (`web/src/screens/milestones.js`, `web/src/style.css`):** movida la barra `.ms-v-hud` fuera de `.ms-v-stage` a un slot dedicado `.ms-v-hud-slot` (`52px`) debajo del marco de video (`100dvh - 168px`), eliminando cualquier solapamiento entre controles del player y subtítulos en videos verticales y horizontales.
-- **Pre-Commit Delta Audit (`craft` / `data` / `motion` / `a11y`):** `0` archivos `> 25 MiB`, `0` `translateY` en hover, `0` `:focus-within`, `0` `backdrop-filter` anidado, `4/4` contadores con `tabular-nums`, `16/16` assets resueltos en disco; eliminados `4` archivos huérfanos sin referencias (`luigi-v2-chasis.png`, `luigi-v2-robot.png`, `platanus-3am-sim.mp4`, `platanus-team.jpg`) y verificado `npm --prefix web run check && npm --prefix web run build` en verde.
-- **Planos CAD originales de Luigi (`Lab 3 v1` + `Lab 4 v2`) con badge de versión:** reemplazados los renders propios por los 5 PNG originales limpios de Luigi (`luigi-cad-planta.png`, `luigi-cad-chasis.png`, `luigi-cad-frente.png`, `luigi-cad-wheel.png` de Lab 3 + `luigi-v2-chasis.png` de Lab 4, omitiendo ambos `render_robot.png` con z-fighting) y agregado pill bilingüe `.ms-deck-badge` / `.ms-v-badge` en esquina superior izquierda (`Lab 3 (v1)` vs `Lab 4 (v2)`) para que el usuario distinga cada versión sin ambigüedad.
-- **Simetría de 3 cards y badges unificados en Luigi:** reducidas las tarjetas técnicas de Luigi a 3 (`m2.s1..s3`, fusionando drivers `HC-SR04` + `APDS-9960`), agregados badges descriptivos también a los 3 videos de `Physical hardware` (`hw.v1.run`, `hw.v1.walk`, `hw.v1.sprint`), y alineado `.ms-deck-badge` 1:1 en altura (`40px`), `top: 14px`, tipografía `11px` uppercase y rim glass con `.ms-scope-bar`.
-- **Descompresión visual (mínima UI sobre media):** eliminados `.ms-deck-badge` y `.ms-v-badge` flotantes; en `CAD blueprints` la versión (`Lab 3 (v1)` / `Lab 4 (v2)`) se fusiona inline dentro del contador existente (`01 / 05 · Lab 3 (v1)`), dejando el borde superior libre solo para el switcher y los videos de `Physical hardware` completamente limpios.
-- **Simplificación de columna izquierda:** eliminado el chip repetitivo de fecha `.ms-kicker` (la fecha ya vive en el selector superior), equilibrados `m1.intro` y `m2.intro` a 3 líneas completas (~255 caracteres cada uno) y reducido el CTA a 1 solo botón primario por hito (`Abrir Simulaciones →` / `Simular Lab 3 →`).
+- **Fix for invisible photos in the fullscreen viewer (`web/src/style.css`):** removed the orphan rule `.ms-v-photo:not(.is-loaded) { opacity: 0; }` (now `.ms-v-layer` controls the cross-fade via `.is-on` after `onload`) and rebuilt `web/dist/` (`vite build`) so `vite preview` serves the newly generated videos and the fixed CSS.
+- **Accessibility fix for the fullscreen video HUD (`web/src/screens/milestones.js`, `web/src/style.css`):** moved the `.ms-v-hud` bar out of `.ms-v-stage` into a dedicated `.ms-v-hud-slot` (`52px`) below the video frame (`100dvh - 168px`), removing any overlap between player controls and subtitles on vertical and horizontal videos.
+- **Pre-Commit Delta Audit (`craft` / `data` / `motion` / `a11y`):** `0` files `> 25 MiB`, `0` `translateY` on hover, `0` `:focus-within`, `0` nested `backdrop-filter`, `4/4` counters with `tabular-nums`, `16/16` assets resolved on disk; removed `4` orphan files with no references (`luigi-v2-chasis.png`, `luigi-v2-robot.png`, `platanus-3am-sim.mp4`, `platanus-team.jpg`) and verified `npm --prefix web run check && npm --prefix web run build` green.
+- **Luigi's original CAD drawings (`Lab 3 v1` + `Lab 4 v2`) with a version badge:** replaced our own renders with Luigi's 5 clean original PNGs (`luigi-cad-planta.png`, `luigi-cad-chasis.png`, `luigi-cad-frente.png`, `luigi-cad-wheel.png` from Lab 3 + `luigi-v2-chasis.png` from Lab 4, leaving out both `render_robot.png` files with z-fighting) and added a bilingual pill `.ms-deck-badge` / `.ms-v-badge` in the top-left corner (`Lab 3 (v1)` vs `Lab 4 (v2)`) so the user can tell each version apart without ambiguity.
+- **Symmetry of 3 cards and unified badges in Luigi:** reduced Luigi's technical cards to 3 (`m2.s1..s3`, merging the `HC-SR04` + `APDS-9960` drivers), also added descriptive badges to the 3 `Physical hardware` videos (`hw.v1.run`, `hw.v1.walk`, `hw.v1.sprint`), and aligned `.ms-deck-badge` 1:1 in height (`40px`), `top: 14px`, `11px` uppercase type and glass rim with `.ms-scope-bar`.
+- **Visual decompression (minimal UI over media):** removed the floating `.ms-deck-badge` and `.ms-v-badge`; in `CAD blueprints` the version (`Lab 3 (v1)` / `Lab 4 (v2)`) merges inline into the existing counter (`01 / 05 · Lab 3 (v1)`), leaving the top edge free only for the switcher, and the `Physical hardware` videos completely clean.
+- **Left column simplification:** removed the repetitive date chip `.ms-kicker` (the date already lives in the top selector), balanced `m1.intro` and `m2.intro` to 3 full lines (~255 characters each) and reduced the CTA to 1 single primary button per milestone (`Abrir Simulaciones →` / `Simular Lab 3 →`).

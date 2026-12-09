@@ -1,43 +1,43 @@
 ---
-persona: Juan
-rama: juan/workflow
-sesion: 3c1c46ec-0668-47fa-87ad-fca493716c81
-inicio: 2026-10-23 23:30
-estado: en curso
+person: Juan
+branch: juan/workflow
+session: 3c1c46ec-0668-47fa-87ad-fca493716c81
+started: 2026-10-23 23:30
+status: in progress
 ---
 
-# Idea Tridi, roles y contrato
+# Tridi idea, roles and contract
 
-## Objetivo
+## Goal
 
-Pasar el esquema del cuaderno (captura → simulación → entrenar modelo → robot) a una idea escrita, con stack, roles y el formato de datos que une a los 4.
+Turn the notebook sketch (capture → simulation → train model → robot) into a written idea, with stack, roles and the data format that connects the 4 of us.
 
-## Qué se hizo
+## What was done
 
-- Decisión de la idea y el stack: [`../decisiones/2026-10-23-idea-tridi.md`](../decisiones/2026-10-23-idea-tridi.md).
-- Contrato en borrador: `PoseClip`, `RobotMotion`, `Policy` y precargadas ([`../contract.md`](../contract.md)).
-- Roles y carpetas en `status.md` y en la tabla de `AGENTS.md`.
-- Dos preguntas abiertas: quién entrena la política y qué robot.
-- Platanus marcó el commit `4e5b8ac` como "Submission Invalid" en Discord: `platanus-hack-project.jsonc` y `project-description.md` seguían con la plantilla. Se llenaron con Tridi y se agregó `scripts/check-submission.sh`, que `ship.sh` corre antes de mergear.
+- Decision on the idea and the stack: [`../decisiones/2026-10-23-idea-tridi.md`](../decisiones/2026-10-23-idea-tridi.md).
+- Draft contract: `PoseClip`, `RobotMotion`, `Policy` and preloaded clips ([`../contract.md`](../contract.md)).
+- Roles and folders in `status.md` and in the table in `AGENTS.md`.
+- Two open questions: who trains the policy and which robot.
+- Platanus marked commit `4e5b8ac` as "Submission Invalid" on Discord: `platanus-hack-project.jsonc` and `project-description.md` still had the template. They were filled in with Tridi and `scripts/check-submission.sh` was added, which `ship.sh` runs before merging.
 
-## Qué funcionó
+## What worked
 
-- `check-submission.sh` probado con los archivos de plantilla (falla con los mismos errores del bot) y con los llenos (pasa).
+- `check-submission.sh` tested with the template files (it fails with the same errors as the bot) and with the filled-in ones (it passes).
 
-## Qué no funcionó
+## What did not work
 
-- La primera versión del chequeo usaba `\s` en `sed -E`, que no existe en el sed de macOS: no detectaba `<FILL THIS>`. Ahora usa `[[:space:]]`.
+- The first version of the check used `\s` in `sed -E`, which does not exist in macOS sed: it did not detect `<FILL THIS>`. It now uses `[[:space:]]`.
 
-## Decisiones
+## Decisions
 
-- Lo que se entrena es una política neuronal pequeña (imitación + PPO), no un LLM: un LLM de texto no aprende control motor y el jurado técnico lo detecta.
-- MuJoCo para la física (Python para entrenar, WASM en la web) y render propio en three.js.
-- Entrenamiento en Macs (PyTorch MPS); la web desplegada corre políticas ya entrenadas en ONNX.
-- `deploy-url` apunta al repo hasta que exista el deploy de la web (el bot exige una URL válida). Hay que cambiarlo apenas haya deploy.
-- Sujeto: automático (más grande y central, seguido con ByteTrack) y click para cambiarlo.
+- What gets trained is a small neural policy (imitation + PPO), not an LLM: a text LLM does not learn motor control and the technical jury would notice.
+- MuJoCo for physics (Python for training, WASM on the web) and our own render in three.js.
+- Training on Macs (PyTorch MPS); the deployed web runs already-trained policies in ONNX.
+- `deploy-url` points to the repo until the web deploy exists (the bot requires a valid URL). It must be changed as soon as there is a deploy.
+- Subject: automatic (the largest and most central, tracked with ByteTrack) and a click to change it.
 
-## Sigue
+## Next
 
-- Los 4: revisar el contrato y aceptarlo o cambiarlo.
-- Decidir quién entrena y qué robot.
-- Juan: primer `PoseClip` desde un `.mp4` con varias personas (YOLO pose + ByteTrack + MediaPipe sobre el recorte).
+- All 4: review the contract and accept it or change it.
+- Decide who trains and which robot.
+- Juan: first `PoseClip` from an `.mp4` with several people (YOLO pose + ByteTrack + MediaPipe on the crop).

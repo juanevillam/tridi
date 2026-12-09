@@ -1,39 +1,39 @@
 ---
-persona: Juan
-rama: juan/movimiento-vivo
-sesion: 191d6a4c-cdba-4ea0-8295-b3114403cef7
-inicio: 2026-10-24 17:51
-estado: cerrada
+person: Juan
+branch: juan/movimiento-vivo
+session: 191d6a4c-cdba-4ea0-8295-b3114403cef7
+started: 2026-10-24 17:51
+status: closed
 ---
 
-# La caminata de la landing va al revés al subir
+# The landing walk plays in reverse when scrolling up
 
-## Objetivo
+## Goal
 
-Al hacer scroll hacia arriba en la landing, la caminata de Capture debía ir al revés, con el robot caminando hacia atrás, para que subir la página se lea como rebobinar la historia.
+When scrolling up on the landing, the Capture walk should play in reverse, with the robot walking backward, so that going up the page reads as rewinding the story.
 
-## Qué se hizo
+## What was done
 
-- `web/src/screens/home.js` (carpeta de César): la caminata ahora tiene su propio reloj (`walk`, `updateWalk`, `updateScrollDir`).
-  - Hacia abajo, todo sigue igual: el video lleva el reloj y el robot y el esqueleto lo siguen.
-  - Hacia arriba, el video queda en pausa y salta hacia atrás frame a frame. El robot y el esqueleto usan ese mismo tiempo, y en 0 vuelve al final del clip.
-  - Si se entra a Capture desde abajo, la caminata empieza al final del clip y no en el 0.
-- `DIR_PX = 0,5 px`: los movimientos más chicos no cambian la dirección. Es lo que mueve Lenis al frenar, y sin el umbral la dirección cambiaría al final de cada scroll.
+- `web/src/screens/home.js` (César's folder): the walk now has its own clock (`walk`, `updateWalk`, `updateScrollDir`).
+  - Scrolling down, everything stays the same: the video drives the clock and the robot and skeleton follow it.
+  - Scrolling up, the video stays paused and jumps backward frame by frame. The robot and skeleton use that same time, and at 0 it goes back to the end of the clip.
+  - If you enter Capture from below, the walk starts at the end of the clip and not at 0.
+- `DIR_PX = 0.5 px`: smaller movements do not change the direction. That is what Lenis moves when it slows down, and without the threshold the direction would change at the end of every scroll.
 
-## Qué funcionó
+## What worked
 
-- `vite build` pasa.
+- `vite build` passes.
 
-## Qué no funcionó
+## What did not work
 
-- No se probó en el navegador: el dev server de 5174 es de otro chat y el navegador de esta sesión no llega a él.
+- Not tested in the browser: the dev server on 5174 belongs to another chat and this session's browser cannot reach it.
 
-## Decisiones
+## Decisions
 
-- El video retrocede con seeks y no con `playbackRate` negativo, porque los navegadores no reproducen video al revés. Se hace un seek a la vez (`video.seeking`): pedir uno en cada frame dejaba al video atrasado y trabado.
+- The video goes backward with seeks and not with a negative `playbackRate`, because browsers do not play video in reverse. One seek at a time (`video.seeking`): asking for one every frame left the video behind and stuck.
 
-## Sigue
+## Next
 
-- Probarlo en el navegador, sobre todo que el video no se trabe al retroceder en el celular.
-- Hacia atrás, al pasar de 0 al final del clip, el robot salta sin suavizado. Hacia adelante sí se suaviza (`sampleLoopStart` en `physics/src/index.js`).
-- Avisarle a César: el cambio está en `web/`.
+- Test it in the browser, especially that the video does not get stuck when going backward on the phone.
+- Going backward, when passing from 0 to the end of the clip, the robot jumps without smoothing. Going forward it is smoothed (`sampleLoopStart` in `physics/src/index.js`).
+- Tell César: the change is in `web/`.

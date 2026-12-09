@@ -73,7 +73,7 @@ export function buildPoseClip(samples, { width, height, id = defaultId() }) {
   fixCameraOutliers(items);
 
   const validIdx = items.flatMap((s, k) => (s.valid ? [k] : []));
-  if (validIdx.length < 2) throw new Error(`se vio el cuerpo en ${validIdx.length} cuadros y hacen falta al menos 2: que se vean los hombros, los brazos y las manos`);
+  if (validIdx.length < 2) throw new Error(`the body was seen in ${validIdx.length} frames and at least 2 are needed: keep the shoulders, arms and hands in view`);
   items = items.slice(validIdx[0], validIdx.at(-1) + 1);
 
   // Resample to CLIP_FPS. Each output frame interpolates between the valid samples around it;

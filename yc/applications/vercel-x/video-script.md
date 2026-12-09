@@ -1,10 +1,10 @@
-# Vercel X: guion del video de introducción
+# Vercel X: intro video script
 
-Archivo: `tridi-vercel-x-intro-subtitled.mp4` (1:15, con subtítulos), guardado fuera del repo. Hablan **Pastor, Juan y Ale**. César no sale: se fue del equipo antes de grabar.
+File: `tridi-vercel-x-intro-subtitled.mp4` (1:15, with subtitles), stored outside the repo. **Pastor, Juan and Ale** speak. César is not in it: he left the team before recording.
 
-Abajo, el guion final por persona, tal como está en el documento de respuestas. Se comparó con una transcripción automática del audio (whisper.cpp `large-v3-turbo`, 9 dic 2026): coinciden frase por frase; las únicas diferencias son de reconocimiento de voz ("3D" por "Tridi", "PlatonOS" por "Platanus", "see" por "C").
+Below, the final script per person, as it is in the answers document. It was compared with an automatic transcript of the audio (whisper.cpp `large-v3-turbo`, Dec 9, 2026): they match sentence by sentence; the only differences are speech-recognition errors ("3D" for "Tridi", "PlatonOS" for "Platanus", "see" for "C").
 
-**[Todos, 0:00–0:02]**
+**[Everyone, 0:00–0:02]**
 Hi Vercel!
 
 **[Pastor, 0:02–0:24]**
@@ -19,4 +19,4 @@ Second dilemma: today, who pays in Venezuela and Latin America? We went straight
 **[Pastor, 1:00–1:15]**
 In just four weeks, we have simulation, real hardware, and our first industrial partner. Bring us to San Francisco and we'll scale on Vercel, test on real humanoids, and walk into Demo Day with paid pilots. Thank you.
 
-Las afirmaciones del video se revisan en [`answers.md`](answers.md#revisión-contra-lo-que-sabemos-9-dic-2026).
+The claims in the video are reviewed in [`answers.md`](answers.md#review-against-what-we-know-dec-9-2026).

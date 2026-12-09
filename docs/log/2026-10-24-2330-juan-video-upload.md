@@ -1,44 +1,44 @@
 ---
-persona: Juan
-rama: juan/movimiento-vivo
-sesion: fadb4492-a99c-43c8-a07a-3424eb9e6e85
-inicio: 2026-10-24 23:30
-estado: cerrada
+person: Juan
+branch: juan/movimiento-vivo
+session: fadb4492-a99c-43c8-a07a-3424eb9e6e85
+started: 2026-10-24 23:30
+status: closed
 ---
 
-# Subir video, prendido otra vez
+# Video upload, turned on again
 
-## Objetivo
+## Goal
 
-Que la tarjeta "Sube un video de una persona" deje de decir "Próximamente" y funcione con el servidor de videos.
+Make the "Sube un video de una persona" ("Upload a video of a person") card stop saying "Próximamente" ("Coming soon") and work with the video server.
 
-## Qué se hizo
+## What was done
 
-- `web/src/router.js`: la ruta `#/subir` vuelve.
-- `web/src/screens/home.js`: la tarjeta es un enlace ("Elegir un video →").
-- `web/src/screens/upload.js`: los enlaces a `#/simulaciones` (pantalla borrada) van a En vivo, a la entrega y al inicio.
-- `web/src/screens/live.js`: "Usar el teléfono" vuelve a buscar el servidor si al abrir la página no estaba (antes lo buscaba una sola vez, al cargar).
-- `data/live/src/api.js`: un `?api=` que ya no contesta (túnel de un `serve.sh` viejo) deja de ganar: se sigue con la URL guardada y el gist.
-- Nota en la [decisión](../decisiones/2026-10-24-web-solo-en-vivo-y-entrega.md).
+- `web/src/router.js`: the `#/subir` route comes back.
+- `web/src/screens/home.js`: the card is a link ("Elegir un video →" / "Choose a video →").
+- `web/src/screens/upload.js`: the links to `#/simulaciones` (deleted screen) go to Live, the delivery and the home page.
+- `web/src/screens/live.js`: "Usar el teléfono" ("Use the phone") looks for the server again if it was not there when the page opened (before, it looked only once, on load).
+- `data/live/src/api.js`: an `?api=` that no longer answers (tunnel from an old `serve.sh`) stops winning: it moves on to the saved URL and the gist.
+- Note in the [decision](../decisiones/2026-10-24-web-solo-en-vivo-y-entrega.md).
 
-## Qué funcionó
+## What worked
 
-- `npm run build` pasa. `#/subir` carga en el navegador; sin servidor muestra "Subir videos no está disponible ahora" con Reintentar, cámara y entrega.
+- `npm run build` passes. `#/subir` loads in the browser; without a server it shows "Subir videos no está disponible ahora" ("Uploading videos is not available right now") with Retry, camera and delivery.
 
-- La búsqueda nueva, probada en tridi-alpha con un `?api=` muerto y una URL guardada muerta: encuentra el túnel del gist y `/health` contesta.
-- En tridi-alpha, "Usar el teléfono" muestra el QR con el servidor encendido.
+- The new lookup, tested on tridi-alpha with a dead `?api=` and a dead saved URL: it finds the gist's tunnel and `/health` answers.
+- On tridi-alpha, "Usar el teléfono" shows the QR code with the server on.
 
-## Qué no funcionó
+## What did not work
 
-- La web no encontró el servidor que corría Pastor: el gist que lee (`78eb7f16…`, de Juan) estaba en `null`. Solo su dueño puede escribirlo, así que el `serve.sh` de otra persona no lo actualiza.
+- The web did not find the server Pastor was running: the gist it reads (`78eb7f16…`, Juan's) was at `null`. Only its owner can write it, so someone else's `serve.sh` does not update it.
 
-- El servidor viejo seguía corriendo desde otra copia del repo (`~/Code/platanus-hack-26-ve-team-26`, sin gist): ocupaba el puerto 8000 y el gist quedaba en `null`.
-- Probar el teléfono en `localhost:5176` no sirve: el servidor solo acepta CORS de `localhost:5173` y `5174`.
+- The old server was still running from another copy of the repo (`~/Code/platanus-hack-26-ve-team-26`, without the gist): it took port 8000 and the gist stayed at `null`.
+- Testing the phone on `localhost:5176` does not work: the server only accepts CORS from `localhost:5173` and `5174`.
 
-## Decisiones
+## Decisions
 
-- El botón estaba apagado en el código, no por el servidor: se prende en el código y el servidor decide si la pantalla deja subir.
+- The button was turned off in the code, not because of the server: it is turned on in the code and the server decides whether the screen allows uploading.
 
-## Sigue
+## Next
 
-- Para la demo: que Juan corra `data/serve.sh` (el gist se actualiza solo), o abrir la web con el `?api=` que imprime el `serve.sh` de Pastor.
+- For the demo: have Juan run `data/serve.sh` (the gist updates itself), or open the web with the `?api=` that Pastor's `serve.sh` prints.

@@ -1,16 +1,16 @@
-# Aplicaciones enviadas
+# Sent applications
 
-Una carpeta por aplicación (`w27/`, `vercel-x/`…), con:
+One folder per application (`w27/`, `vercel-x/`…), with:
 
-- `answers.md`: copia exacta de lo enviado, el día que se envió.
-- `README.md`: fecha de envío, quién envió, enlaces a los videos, y el resultado (entrevista sí/no, decisión, feedback).
-- `video-script.md`: lo que se dice en el video, por persona.
+- `answers.md`: exact copy of what was sent, on the day it was sent.
+- `README.md`: send date, who sent it, links to the videos, and the result (interview yes/no, decision, feedback).
+- `video-script.md`: what is said in the video, per person.
 
-Sirve para que cada aplicación nueva parta de la anterior y responda "qué cambió".
+It lets every new application start from the previous one and answer "what changed".
 
-| Batch | Enviada | Resultado |
+| Batch | Sent | Result |
 | --- | --- | --- |
-| [Winter 2027 (W27)](w27/README.md) | 2 nov 2026, cuatro fundadores | Pendiente (decisión antes del 11 dic) |
-| [Vercel X](vercel-x/README.md) | Antes del 29 nov 2026; la envió Pastor con Juan y Ale como participantes | Pendiente |
+| [Winter 2027 (W27)](w27/README.md) | Nov 2, 2026, four founders | Pending (decision before Dec 11) |
+| [Vercel X](vercel-x/README.md) | Before Nov 29, 2026; Pastor sent it with Juan and Ale as participants | Pending |
 
-Las respuestas de Vercel X aparecieron el 9 dic en el documento del que se copiaron al formulario (`vercel_x_answers_en.pdf`). Lección: guardar `answers.md` y el guion del video el mismo día de enviar cualquier aplicación.
+The Vercel X answers turned up on Dec 9 in the document they were copied from into the form (`vercel_x_answers_en.pdf`). Lesson: save `answers.md` and the video script on the same day any application is sent.

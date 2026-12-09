@@ -1,59 +1,59 @@
 ---
-sesion: 681d7f66-e9b3-48ed-a124-57b0942d8f43
-inicio: 2026-10-24 18:12
-estado: en curso
+session: 681d7f66-e9b3-48ed-a124-57b0942d8f43
+started: 2026-10-24 18:12
+status: in progress
 ---
 
-# Brazos que se mueven como los de una persona en En vivo
+# Arms that move like a person's in Live
 
-## Objetivo
+## Goal
 
-Juan reporta en En vivo: el robot no distingue palmas hacia adelante o hacia atrás, y al subir los codos a veces parece que baja las manos. Primero una ronda de planning; después hacer todo (Pastor está en el pitch y César en Simulaciones, así que se tocó `physics/` y la pantalla En vivo de `web/`).
+Juan reports in Live: the robot does not tell palms facing forward from palms facing backward, and when raising the elbows it sometimes looks like it lowers the hands. First a planning round; then do everything (Pastor is at the pitch and César on Simulations, so `physics/` and the Live screen of `web/` were touched).
 
-## Qué se hizo
+## What was done
 
-- Plan y resultado en [`docs/research/2026-10-24-brazos-humanos-en-vivo.md`](../research/2026-10-24-brazos-humanos-en-vivo.md) (tareas B0..B8).
-- `physics/scripts/check-gestures.mjs` (B0): gestos sintéticos con manos, en `npm run check`.
-- `retarget.js` (B1): `wrist_roll` y costo de la normal de la palma; (B4) brazo oculto espejado solo de perfil, `mirroredArm` en el resultado; (B6) lee la palma del modelo de manos si llega `hands`.
-- `clearance.js` (B8): pecho, el hombro va hacia adelante; `createLive().opened()`.
-- `index.js` `mimic`: devuelve `fixes` y pasa `pose.hands`.
-- `motion.js`: clips de cámara se reapuntan con `live` (palmas y muñecas).
-- `data/live/src/bones.js` (B2) + `check-bones.mjs`; `createLiveCapture({ hands })` con `HandLandmarker` (B6).
-- `web/src/screens/live.js`: `?debug` (distancia y arreglos) y casilla "Seguir las palmas de cerca".
+- Plan and result in [`docs/research/2026-10-24-brazos-humanos-en-vivo.md`](../research/2026-10-24-brazos-humanos-en-vivo.md) (tasks B0..B8).
+- `physics/scripts/check-gestures.mjs` (B0): synthetic gestures with hands, in `npm run check`.
+- `retarget.js` (B1): `wrist_roll` and a palm normal cost; (B4) hidden arm mirrored only in profile, `mirroredArm` in the result; (B6) reads the palm from the hand model if `hands` arrives.
+- `clearance.js` (B8): chest, the shoulder goes forward; `createLive().opened()`.
+- `index.js` `mimic`: returns `fixes` and passes `pose.hands`.
+- `motion.js`: camera clips are re-aimed with `live` (palms and wrists).
+- `data/live/src/bones.js` (B2) + `check-bones.mjs`; `createLiveCapture({ hands })` with `HandLandmarker` (B6).
+- `web/src/screens/live.js`: `?debug` (distance and fixes) and the "Seguir las palmas de cerca" ("Follow the palms up close") checkbox.
 
-- Escena más clara (prompt aparte): `SCENE_THEME` (`web/src/skeleton.js`), `--scene` y `--panel` de `#0f1112` (casi negro) a `#2b3034` (carbón), piso y grilla a juego. Afecta En vivo, la entrega y toda escena sin "mundo" de Simulaciones. Sin probar en el navegador: el límite de 5 servidores lo ocupan otros chats.
+- Brighter scene (separate prompt): `SCENE_THEME` (`web/src/skeleton.js`), `--scene` and `--panel` from `#0f1112` (almost black) to `#2b3034` (charcoal), floor and grid to match. It affects Live, the delivery and every Simulations scene without a "world". Not tested in the browser: the 5-server limit is taken by other chats.
 
-## Qué funcionó
+## What worked
 
-- `npm run check` de `physics/` y de `data/live` pasan enteros; builds de `web/` y `data/live` pasan.
-- Palmas: de 78–102° de error a menos de 45° en los 5 casos; 35° el peor con 2 cm de ruido.
-- Brazo oculto de frente: antes 22 cm de balanceo inventado, ahora 0,5 cm.
+- `npm run check` for `physics/` and `data/live` pass entirely; `web/` and `data/live` builds pass.
+- Palms: from 78–102° of error to under 45° in the 5 cases; 35° the worst with 2 cm of noise.
+- Hidden arm facing the camera: before 22 cm of invented swing, now 0.5 cm.
 
-## Qué no funcionó
+## What did not work
 
-- Primer pecho con el tope de 60° del hombro: quedaba a 4,1 cm (pedía 5). Hace falta 66°: tope del pecho en 90°.
-- El chequeo del tronco (pelvis a cintura) abría el brazo de costado y descruzaba los brazos: el pecho va antes.
-- No se pudo probar en el navegador: 5 servidores de otros chats ocupan el límite del folder, y no hay webcam en el panel.
+- First chest with the shoulder's 60° limit: it stayed at 4.1 cm (it needed 5). It takes 66°: chest limit at 90°.
+- The trunk check (pelvis to waist) opened the arm sideways and uncrossed the arms: the chest goes first.
+- Could not test in the browser: 5 servers from other chats take the folder's limit, and there is no webcam in the panel.
 
-- **En vivo dejó de seguir (roto en `b23e0e2`, arreglado en `98d25ed`):** al reescribir `matchHands` en `data/live/src/index.js` se borró la función `smoothed` que venía después. Cada cuadro con cuerpo tiraba `ReferenceError: smoothed is not defined` y el loop de la cámara moría: no salía el esqueleto y el estado quedaba en "Esperando el permiso de la cámara…". No lo vio ningún check: `vite build` no detecta nombres sin definir y `npm run check` no importa `index.js`. Se encontró en tridi-alpha con una cámara falsa (`caminar.mp4` recortado a la mitad de arriba en un canvas, como `getUserMedia`). Revisado con eslint `no-undef` todo lo tocado en la sesión: sin otros casos.
+- **Live stopped tracking (broken in `b23e0e2`, fixed in `98d25ed`):** when rewriting `matchHands` in `data/live/src/index.js`, the `smoothed` function that came after it was deleted. Every frame with a body threw `ReferenceError: smoothed is not defined` and the camera loop died: no skeleton showed up and the status stayed at "Esperando el permiso de la cámara…" ("Waiting for camera permission…"). No check caught it: `vite build` does not detect undefined names and `npm run check` does not import `index.js`. It was found on tridi-alpha with a fake camera (`caminar.mp4` cropped to the top half in a canvas, like `getUserMedia`). Everything touched in the session was reviewed with eslint `no-undef`: no other cases.
 
-- **El robot de En vivo no se podía girar con el mouse:** `4d5dd3e` (spinner de la marca) quitó `pointer-events: none` de `.robot-loading`. La capa se desvanece al cargar pero seguía encima del canvas y se quedaba con los arrastres. Vuelto en `style.css`; probado en tridi-alpha arrastrando sobre el robot (la cámara gira). Arregla también los paneles de Simulaciones, que usan la misma capa.
+- **The Live robot could not be rotated with the mouse:** `4d5dd3e` (brand spinner) removed `pointer-events: none` from `.robot-loading`. The layer fades out on load but stayed on top of the canvas and took the drags. Restored in `style.css`; tested on tridi-alpha dragging over the robot (the camera rotates). It also fixes the Simulations panels, which use the same layer.
 
-- **La web queda en En vivo y la entrega** ([decisión](../decisiones/2026-10-24-web-solo-en-vivo-y-entrega.md)): fuera Simulaciones (5 archivos y su ruta), subir video desactivado ("Próximamente"), En vivo sin grabación. Probado en tridi-alpha: 3 tarjetas en teléfono y escritorio, `#/simulaciones` abre la landing, En vivo sigue con la cámara falsa y sin errores en la consola.
+- **The web keeps Live and the delivery** ([decision](../decisiones/2026-10-24-web-solo-en-vivo-y-entrega.md)): Simulations removed (5 files and its route), video upload disabled ("Próximamente" / "Coming soon"), Live without recording. Tested on tridi-alpha: 3 cards on phone and desktop, `#/simulaciones` opens the landing, Live still works with the fake camera and no errors in the console.
 
-- **Palmas y dedos solos (B7 hecho):** sin casilla; en laptop el modelo de manos corre siempre, en cada cuadro mientras ve una mano y cada 6 si no (así de lejos cuesta un sexto). Manos Dex3 de Menagerie (`physics/models/dex3`, mismo commit que el G1, mallas 16,3 → 3,3 MB) dibujadas sobre las muñecas en vez de las de goma mientras el robot copia (`physics/src/dex3.js`); los dedos salen de `physics/src/fingers.js`, un IK por dedo en el marco de la mano (el medio sigue a medio, anular y meñique). `check-fingers`: abierta, puño, pulgar arriba, señalar y pinza vuelven con menos de 3° en las dos manos y con la mano girada; un pulgar arriba humano queda a 30° (el tope del pulgar del Dex3), con 1,6 ms por cuadro para dos manos. Probado en tridi-alpha: se bajan las 16 mallas y el modelo de manos, el robot copia sin errores. **Sin probar con dedos reales**: el video de prueba es de cuerpo entero y no hay webcam en el panel.
+- **Palms and fingers on their own (B7 done):** no checkbox; on laptop the hand model always runs, every frame while it sees a hand and every 6 if not (that way, at a distance, it costs a sixth). Dex3 hands from Menagerie (`physics/models/dex3`, same commit as the G1, meshes 16.3 → 3.3 MB) drawn on the wrists instead of the rubber ones while the robot copies (`physics/src/dex3.js`); the fingers come from `physics/src/fingers.js`, one IK per finger in the hand frame (the middle finger follows the middle, ring and pinky). `check-fingers`: open, fist, thumbs up, pointing and pinch come back within 3° in both hands and with the hand rotated; a human thumbs up stays at 30° (the Dex3 thumb limit), with 1.6 ms per frame for two hands. Tested on tridi-alpha: the 16 meshes and the hand model download, the robot copies without errors. **Not tested with real fingers**: the test video is full body and there is no webcam in the panel.
 
-- **Error mío: se perdió grabar y entrenar.** Al sacar Simulaciones quité también la grabación de En vivo, y con ella el paso de entrenar que venía después: solo quedaban prender y apagar la cámara. Vuelve en `web/src/screens/live.js` (grabación como antes, también con el teléfono) y `web/src/training.js` (restaurado, ahora con la caja de entrenar adentro: `trainBoxHTML` y `mountTrainBox`). Probado en tridi-alpha con la cámara falsa: graba, "Parar y guardar" guarda 25 s con 100 % visible y aparece "Entrenar al robot" habilitado. No lo apreté: lanza un entrenamiento real de ~30 min en la Mac.
+- **My mistake: recording and training were lost.** When removing Simulations I also removed recording from Live, and with it the training step that came after: only turning the camera on and off was left. It comes back in `web/src/screens/live.js` (recording as before, also with the phone) and `web/src/training.js` (restored, now with the training box inside: `trainBoxHTML` and `mountTrainBox`). Tested on tridi-alpha with the fake camera: it records, "Parar y guardar" ("Stop and save") saves 25 s at 100 % visible and "Entrenar al robot" ("Train the robot") shows up enabled. I did not press it: it launches a real ~30 min training on the Mac.
 
-- **Grabar lleva a la simulación; subir entrena solo** (pedido de Juan): Simulaciones vuelve (`simulations.js`, `gallery.js`, `stage.js`, `props.js` y la ruta), sin tarjeta en la portada; En vivo, tras "Parar y guardar", ofrece "Ver la simulación". La caja de entrenar vive en `training.js` y la usan Simulaciones y Subir; en Subir arranca sola al terminar. Probado en tridi-alpha con la cámara falsa: 15 s guardados → Simulaciones con el clip, la persona, el robot en la calle y "Entrenar al robot" habilitado. Subir con entrenamiento automático **sin probar**: lanzaría un entrenamiento real en la Mac.
+- **Recording leads to the simulation; upload trains on its own** (Juan's request): Simulations comes back (`simulations.js`, `gallery.js`, `stage.js`, `props.js` and the route), without a card on the home page; Live, after "Parar y guardar", offers "Ver la simulación" ("See the simulation"). The training box lives in `training.js` and Simulations and Upload use it; in Upload it starts on its own when finished. Tested on tridi-alpha with the fake camera: 15 s saved → Simulations with the clip, the person, the robot on the street and "Entrenar al robot" enabled. Upload with automatic training **not tested**: it would launch a real training on the Mac.
 
-## Decisiones
+## Decisions
 
-- B3 (pesar más el codo) no se hizo: con geometría exacta los codos ya salían bien; la causa era profundidad y espejo.
-- El modelo de manos asigna cada mano a la muñeca de la pose más cercana, no por la etiqueta de mano.
-- B7 (dedos Dex3) queda para decidir por el peso de las mallas.
+- B3 (weighting the elbow more) was not done: with exact geometry the elbows already came out right; the cause was depth and mirroring.
+- The hand model assigns each hand to the nearest pose wrist, not by the hand label.
+- B7 (Dex3 fingers) is still to be decided because of the mesh weight.
 
-## Sigue
+## Next
 
-- Probar con webcam real con `?debug`: palmas, codos hacia la cámara, brazos cruzados, casilla de manos.
-- Avisar a Pastor: se tocó `retarget.js`, `clearance.js`, `motion.js`, `index.js`. Avisar a César: `screens/live.js` y `style.css`.
+- Test with a real webcam with `?debug`: palms, elbows toward the camera, crossed arms, hands checkbox.
+- Tell Pastor: `retarget.js`, `clearance.js`, `motion.js`, `index.js` were touched. Tell César: `screens/live.js` and `style.css`.

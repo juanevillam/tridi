@@ -1,37 +1,37 @@
 ---
-persona: Juan
-rama: juan/landing-walk
-sesion: 1f1978e0-2209-4fc7-979b-a03519566c81
-inicio: 2026-10-24 14:40
-estado: cerrada
+person: Juan
+branch: juan/landing-walk
+session: 1f1978e0-2209-4fc7-979b-a03519566c81
+started: 2026-10-24 14:40
+status: closed
 ---
 
-# Llevar a `main` la caminata de Capture sin patinar (parche de la nube)
+# Bring Capture's walk without sliding to `main` (patch from the cloud)
 
-## Objetivo
+## Goal
 
-Shippear desde la Mac los dos commits de [`2026-10-24-1300-juan-landing-walk.md`](2026-10-24-1300-juan-landing-walk.md) (`plantFeet` en `physics/` y la landing con la cinta del esqueleto en `web/`), que la sesión en la nube dejó verificados pero no pudo subir.
+Ship from the Mac the two commits of [`2026-10-24-1300-juan-landing-walk.md`](2026-10-24-1300-juan-landing-walk.md) (`plantFeet` in `physics/` and the landing with the skeleton's ribbon in `web/`), which the cloud session left verified but could not push.
 
-## Qué se hizo
+## What was done
 
-- **Sesión en la nube del 24/10 a las 14:05** (`sesion: 99c4d9f2-109e-5749-a184-767fa45de1bd`): aplicó y verificó el parche sobre `main` = `9120f7a` (`git am -3` limpio; `npm run check` de `physics/` en verde con `the foot on the floor slides 0.13 m/s (median; 0.35 without plantFeet), under 0.2`; `npx vite build` de `web/` pasa; `scripts/check-submission.sh` pasa; `#capture` fotografiado en Chromium sin cabeza con el pie plantado, la grilla y la línea naranja). No pudo hacer push: `git push` 403, porque la app de GitHub de Claude no está instalada en `platanus-hack` y la cuenta conectada a Claude solo lee el repo por la API.
-- En la Mac: worktree `../tridi-walk` en `juan/landing-walk` desde `origin/main` (`9120f7a`, sin cambios desde la verificación) y `git am -3` del parche: aplica limpio y los 7 archivos quedan con los mismos blobs que el parche (`index` de cada diff).
-- La bitácora de la nube queda con `estado: cerrada` (commit aparte).
-- Juan avisó en el grupo antes de shippear; se shippea con `scripts/ship.sh "feat(web): Capture's walk with planted feet, and the skeleton's path on the floor"` y se borran el worktree y la rama local.
+- **Cloud session of 10/24 at 14:05** (`session: 99c4d9f2-109e-5749-a184-767fa45de1bd`): applied and verified the patch on `main` = `9120f7a` (clean `git am -3`; `npm run check` in `physics/` green with `the foot on the floor slides 0.13 m/s (median; 0.35 without plantFeet), under 0.2`; `npx vite build` in `web/` passes; `scripts/check-submission.sh` passes; `#capture` photographed in headless Chromium with the foot planted, the grid and the orange line). It could not push: `git push` 403, because Claude's GitHub app is not installed in `platanus-hack` and the account connected to Claude only reads the repo through the API.
+- On the Mac: worktree `../tridi-walk` on `juan/landing-walk` from `origin/main` (`9120f7a`, unchanged since the verification) and `git am -3` of the patch: it applies cleanly and the 7 files end up with the same blobs as the patch (`index` of each diff).
+- The cloud session log is left with `status: closed` (separate commit).
+- Juan told the group before shipping; it is shipped with `scripts/ship.sh "feat(web): Capture's walk with planted feet, and the skeleton's path on the floor"` and the worktree and the local branch are deleted.
 
-## Qué funcionó
+## What worked
 
-- Sin conflicto ni cambios en `main` desde `9120f7a`: no hizo falta repetir `npm run check` ni `vite build`.
+- No conflict and no changes on `main` since `9120f7a`: there was no need to repeat `npm run check` or `vite build`.
 
-## Qué no funcionó
+## What did not work
 
-- Al guardar el parche se perdió el espacio final de las dos líneas `-- `; se repuso con `sed` antes de `git am`.
+- When saving the patch, the trailing space of the two `-- ` lines was lost; it was restored with `sed` before `git am`.
 
-## Decisiones
+## Decisions
 
-- Ninguna nueva.
+- No new ones.
 
-## Sigue
+## Next
 
-- Avisar a Pastor (`physics/`: `plantFeet` en `motion.js` e `index.js`, medido en `check-smooth.mjs`, contado en el README) y a César (`web/src/skeleton.js`: grilla más clara y cinta naranja del recorrido de las caderas).
-- Lo pendiente de la sesión en la nube sigue en su "Sigue" (`g1-stand` 40 M / 4 de 4 en la web y el pitch, pose al caer, cámara por QR).
+- Tell Pastor (`physics/`: `plantFeet` in `motion.js` and `index.js`, measured in `check-smooth.mjs`, described in the README) and César (`web/src/skeleton.js`: lighter grid and an orange ribbon with the hips' path).
+- What is pending from the cloud session stays in its "Next" (`g1-stand` 40 M / 4 of 4 on the web and in the pitch, pose on falling, camera via QR).

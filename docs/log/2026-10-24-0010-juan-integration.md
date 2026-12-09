@@ -1,51 +1,51 @@
 ---
-persona: Juan
-rama: juan/data
-sesion: 5e198b2a-2bb0-49ce-aa61-97684d182e76
-inicio: 2026-10-24 00:10
-estado: cerrada
+person: Juan
+branch: juan/data
+session: 5e198b2a-2bb0-49ce-aa61-97684d182e76
+started: 2026-10-24 00:10
+status: closed
 ---
 
-# Integración de data/ con physics/ y web/
+# Integrating data/ with physics/ and web/
 
-## Objetivo
+## Goal
 
-Levantar las cuatro piezas (servidor de video con túnel, `data/live`, `physics/`, `web/`), pasar los clips reales de punta a punta y ver qué falta para que funcionen juntas.
+Bring up the four pieces (video server with tunnel, `data/live`, `physics/`, `web/`), run the real clips end to end and see what is missing for them to work together.
 
-## Qué se hizo
+## What was done
 
-- `data/serve.sh` con el túnel; subida del video de la corredora por el túnel con el cliente `uploadVideo`/`watchJob` desde Node.
-- `physics/`: `npm run check` y, en el navegador, los dos clips de `data/clips/` pasados cuadro a cuadro por `window.tridi.mimic`.
-- `web/`: build, y en el navegador la galería nueva de César (`eae933b`) con los dos clips reales.
-- `data/live`: un video como cámara (`stream`), grabar 8 s y armar el `PoseClip`.
-- **Arreglo en `data/`:** valores atípicos del ajuste a la cámara en la trayectoria de las caderas (`lift.py` y `data/live/src/poseclip.js`), y `correr-perfil` regenerado.
+- `data/serve.sh` with the tunnel; upload of the runner video through the tunnel with the `uploadVideo`/`watchJob` client from Node.
+- `physics/`: `npm run check` and, in the browser, the two clips from `data/clips/` passed frame by frame through `window.tridi.mimic`.
+- `web/`: build, and in the browser César's new gallery (`eae933b`) with the two real clips.
+- `data/live`: a video as the camera (`stream`), record 8 s and build the `PoseClip`.
+- **Fix in `data/`:** outliers of the camera fit in the hip trajectory (`lift.py` and `data/live/src/poseclip.js`), and `correr-perfil` regenerated.
 
-## Qué funcionó
+## What worked
 
-- **Servidor + túnel:** `/health` en 0,6 s, el preflight CORS desde `tridi-alpha.vercel.app` responde bien, subida de 3,2 MB en 1,2 s y el clip listo en 25 s, todo pasando por el túnel.
-- **physics:** `npm run check` pasa (caminar: 356/356 cuadros, 3,2 cm de error mediano, rumbo de 90°). En el navegador: caminar 356/356 cuadros a 2,2 ms cada uno; correr 89/92 cuadros con 2,0 cm.
-- **Ejes:** coinciden. El retargeting de Pastor usa solo direcciones, así que la traslación del clip no le molesta (mismo resultado con las caderas centradas o sin centrar). La conversión es contrato `(x, y, z)` → robot `(z, x, y)`. Hoy vive solo en `physics/scripts/check-retarget.mjs`.
-- **MediaPipe no está duplicado:** el botón Cámara de Pastor importa `createLiveCapture` de `tridi-live` (`physics/src/main.js`, `startCamera`). Lo único repetido es el paso de ejes: MediaPipe → contrato en `poseclip.js`, MediaPipe → robot en `physics/src/pose.js` y contrato → MediaPipe en el check de Pastor.
-- **web:** la galería muestra Caminar (11,9 s), Correr (3,8 s) y la marcha sintética; el esqueleto corre con el clip arreglado. El G1 se ve al lado, pero de pie y sin conexión con el clip.
-- **data/live:** 30 a 31 fps, 228/228 poses visibles y un clip de 240 cuadros a 30 fps.
+- **Server + tunnel:** `/health` in 0.6 s, the CORS preflight from `tridi-alpha.vercel.app` responds correctly, a 3.2 MB upload in 1.2 s and the clip ready in 25 s, all through the tunnel.
+- **physics:** `npm run check` passes (walking: 356/356 frames, 3.2 cm median error, 90° heading). In the browser: walking 356/356 frames at 2.2 ms each; running 89/92 frames with 2.0 cm.
+- **Axes:** they match. Pastor's retargeting uses only directions, so the clip's translation does not bother it (same result with the hips centered or not). The conversion is contract `(x, y, z)` → robot `(z, x, y)`. Today it lives only in `physics/scripts/check-retarget.mjs`.
+- **MediaPipe is not duplicated:** Pastor's Camera button imports `createLiveCapture` from `tridi-live` (`physics/src/main.js`, `startCamera`). The only repeated part is the axis step: MediaPipe → contract in `poseclip.js`, MediaPipe → robot in `physics/src/pose.js` and contract → MediaPipe in Pastor's check.
+- **web:** the gallery shows Walk (11.9 s), Run (3.8 s) and the synthetic march; the skeleton runs with the fixed clip. The G1 shows next to it, but standing and not connected to the clip.
+- **data/live:** 30 to 31 fps, 228/228 visible poses and a 240-frame clip at 30 fps.
 
-## Qué no funcionó
+## What did not work
 
-- **El clip de correr estaba mal:** en el primer cuadro la corredora entra cortada por el borde y el ajuste a la cámara la ponía 5 m más lejos. Como en cada eje gana la estimación que más se mueve, ese cuadro arrastraba todo el clip 6 m hacia la cámara, con un salto de 28 m/s. Ahora un ajuste que queda a más de 1,5 m de la mediana de su medio segundo se cambia por una interpolación. Resultado: el pico baja de 27,8 a 9,5 m/s y el promedio de 3,6 a 2,6 m/s. Caminar sale idéntico. El check de `data/live` cubre el caso y falla sin el arreglo.
-- En correr, la estimación por los pies da el sentido contrario (−4 m contra +12 m de la cámara): al correr de perfil la elección del pie apoyado falla. Por ahora gana la cámara, que es la buena. Queda anotado.
-- **En vivo la velocidad sale 50% más alta** que offline con el mismo video: 1,14 contra 0,74 m/s en los mismos 8 s (modelo `full` contra `heavy`). Falta revisarlo.
-- En vivo no se ve a la corredora: mide 26 px de ancho y no hay recorte de YOLO, así que da 0 cuadros. Para la webcam del stand no importa.
-- **Nadie usa todavía la trayectoria:** con `mimic` la pelvis del G1 se queda en (0, 0). Tampoco existe `loadClip`/`playClip`.
-- El servidor no sirve los clips precargados (`GET /clips/clip_2026-10-23_…` da 404). No hace falta: la web los empaqueta desde `data/clips/`.
-- La web todavía no lee `?api=`, así que el link de `serve.sh` abre la web sin servidor (W5 de César).
-- El pane del navegador no estaba visible para el usuario, pero `document.hidden` daba `false` y los fps fueron reales (30).
+- **The running clip was wrong:** in the first frame the runner enters cut off by the edge and the camera fit placed her 5 m farther away. Since on each axis the estimate that moves the most wins, that frame dragged the whole clip 6 m toward the camera, with a 28 m/s jump. Now a fit that ends up more than 1.5 m from the median of its half second is replaced by an interpolation. Result: the peak drops from 27.8 to 9.5 m/s and the average from 3.6 to 2.6 m/s. Walking comes out identical. The `data/live` check covers the case and fails without the fix.
+- In running, the estimate from the feet gives the opposite direction (−4 m versus +12 m from the camera): when running in profile, choosing the planted foot fails. For now the camera wins, which is the right one. It is noted.
+- **Live, the speed comes out 50% higher** than offline with the same video: 1.14 versus 0.74 m/s over the same 8 s (`full` versus `heavy` model). Still needs review.
+- Live, the runner is not seen: she is 26 px wide and there is no YOLO crop, so it gives 0 frames. For the booth webcam it does not matter.
+- **Nobody uses the trajectory yet:** with `mimic` the G1 pelvis stays at (0, 0). `loadClip`/`playClip` do not exist either.
+- The server does not serve the preloaded clips (`GET /clips/clip_2026-10-23_…` returns 404). It is not needed: the web bundles them from `data/clips/`.
+- The web does not read `?api=` yet, so the `serve.sh` link opens the web without a server (César's W5).
+- The browser pane was not visible to the user, but `document.hidden` returned `false` and the fps were real (30).
 
-## Decisiones
+## Decisions
 
-- Los cuadros con un ajuste a la cámara atípico se quedan en el clip (su pose está bien); solo se ignora su posición de cámara.
+- Frames with an outlier camera fit stay in the clip (their pose is fine); only their camera position is ignored.
 
-## Sigue
+## Next
 
-- **Pastor:** `playClip(clip)` en `createSimView` (`physics/src/index.js`), que reproduzca un `PoseClip` a su fps con la trayectoria de la pelvis (`qpos[0] = caderas.z`, `qpos[1] = caderas.x`) y `mirror: false`; pasar la conversión de ejes de `check-retarget.mjs` a `src/`; rumbo de los clips sacado del desplazamiento; decidir entre Render y la Mac para el servidor (hoy corre en la Mac con túnel).
-- **César:** en `stage.js` → `showClip`, llamar a `robot.playClip(clip)` cuando exista (mientras tanto, `robot.mimic` cuadro a cuadro); W4 con `createLiveCapture` + `view.mimic` como en `physics/src/main.js`, agregando `tridi-live` y el alias de MediaPipe en `web/vite.config.js`; W5 con `resolveApiUrl`/`checkApi` al arrancar.
-- **Juan:** revisar por qué en vivo la velocidad sale 50% más alta; mejorar la elección del pie apoyado al correr.
+- **Pastor:** `playClip(clip)` in `createSimView` (`physics/src/index.js`), which plays a `PoseClip` at its fps with the pelvis trajectory (`qpos[0] = caderas.z`, `qpos[1] = caderas.x`) and `mirror: false`; move the axis conversion from `check-retarget.mjs` to `src/`; clip heading taken from the displacement; decide between Render and the Mac for the server (today it runs on the Mac with a tunnel).
+- **César:** in `stage.js` → `showClip`, call `robot.playClip(clip)` when it exists (meanwhile, `robot.mimic` frame by frame); W4 with `createLiveCapture` + `view.mimic` as in `physics/src/main.js`, adding `tridi-live` and the MediaPipe alias in `web/vite.config.js`; W5 with `resolveApiUrl`/`checkApi` at startup.
+- **Juan:** check why the live speed comes out 50% higher; improve choosing the planted foot when running.

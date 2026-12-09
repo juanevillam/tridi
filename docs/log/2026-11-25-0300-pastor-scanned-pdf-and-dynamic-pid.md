@@ -1,37 +1,37 @@
-# Bitácora — Soporte para PDFs Escaneados + Diagrama 2D P&ID Dinámico con Resaltado Bidireccional de Tags
+# Session log: Support for Scanned PDFs + Dynamic 2D P&ID Diagram with Two-Way Tag Highlighting
 
-- **Fecha:** 2026-11-25
-- **Persona:** Pastor (`@torpass`)
-- **Rama:** `pastor/hardware-catalog-and-lab4`
-- **Tareas de Roadmap:** Punto 2 (`P-1` — PDFs escaneados → Vision automático) y Punto 3 (`C-1` — Diagrama 2D dinámico del plano subido + clic en tag)
+- **Date:** 2026-11-25
+- **Person:** Pastor (`@torpass`)
+- **Branch:** `pastor/hardware-catalog-and-lab4`
+- **Roadmap tasks:** Item 2 (`P-1`: scanned PDFs → automatic Vision) and Item 3 (`C-1`: dynamic 2D diagram of the uploaded drawing + click on tag)
 
-## Qué se hizo
+## What was done
 
-1. **Soporte completo para PDFs escaneados y multipágina (`web/src/pdf-render.js`, `physics/src/pid_assembler.js`):**
-   - Se instaló `pdfjs-dist` en `web/` con carga estrictamente bajo demanda (`import('../pdf-render.js')`), generando chunks separados (`pdf-render`: `1.38 kB`, `pdf`: `444 kB`, `pdf.worker.min.mjs`: `1.2 MB`) que añaden **0 bytes al First Paint** de `#/` y de los flujos vectoriales `.dxf`/`.pdf`.
-   - Cuando `extractBlueprintFromUpload()` detecta que un `.pdf` tiene `0` etiquetas CAD seleccionables (plano escaneado o fuentes `.shx` trazadas en AutoCAD), rasteriza la página en `<canvas>` sobre fondo blanco (`<= 1600 px`, JPEG `0.86`) y la envía en `1` sola llamada acotada a `/api/pid-analyze` (`mode: 'vision'`).
-   - Se añadió `extractEmbeddedJpegFromPdfBytes()` sin dependencias externas en `physics/src/pid_assembler.js` como respaldo para PDFs escaneados con streams `/DCTDecode` (útil también en pruebas headless Node).
-   - Se agregó selector compacto de páginas (`PDF Page 1/N`) en `#/assembler` cuando el PDF subido tiene múltiples páginas, permitiendo re-analizar la página 2..N en 1 clic si la página 1 es carátula.
+1. **Full support for scanned and multi-page PDFs (`web/src/pdf-render.js`, `physics/src/pid_assembler.js`):**
+   - Installed `pdfjs-dist` in `web/` with strictly on-demand loading (`import('../pdf-render.js')`), producing separate chunks (`pdf-render`: `1.38 kB`, `pdf`: `444 kB`, `pdf.worker.min.mjs`: `1.2 MB`) that add **0 bytes to the First Paint** of `#/` and of the vector `.dxf`/`.pdf` flows.
+   - When `extractBlueprintFromUpload()` detects that a `.pdf` has `0` selectable CAD labels (scanned drawing or `.shx` fonts traced in AutoCAD), it rasterizes the page into a `<canvas>` on a white background (`<= 1600 px`, JPEG `0.86`) and sends it in `1` single bounded call to `/api/pid-analyze` (`mode: 'vision'`).
+   - Added `extractEmbeddedJpegFromPdfBytes()` with no external dependencies in `physics/src/pid_assembler.js` as a fallback for scanned PDFs with `/DCTDecode` streams (also useful in headless Node tests).
+   - Added a compact page selector (`PDF Page 1/N`) in `#/assembler` when the uploaded PDF has multiple pages, so page 2..N can be re-analyzed in 1 click if page 1 is a cover page.
 
-2. **Motor determinista de Esquema 2D P&ID ANSI/ISA-5.1 (`physics/src/pid_diagram.js`):**
-   - Reemplazó el SVG genérico fijo de 1 tanque por `buildPidDiagramLayout(dag)` + `renderPidSchematicSvg(dag, opts)`.
-   - Usa coordenadas reales del plano (DXF o Vision) con relajación determinista anti-solapamiento (48 iteraciones) y altura adaptativa (`380..640 px` según número de tags), o layout de 5 carriles de proceso (*swimlanes* izquierda → derecha) cuando el archivo de origen no trae coordenadas (`PID_AUTO`).
-   - Dibuja simbología vectorial real ANSI/ISA-5.1 por prefijo (`TK` tanque con cabezales, `SL` silo con tolva cónica, `FV` válvula corbatín con actuador, `P` bomba con descarga, `M` motor, `SC`/`CV` transportador, `PK` estación empacadora/filtro prensa, burbujas ISA para `WT`/`LT`/`PT`/`TT`/`FT`/`AT` y enclavamientos `LSH`/`LSL`) + tuberías ortogonales Manhattan con flechas direccionales.
+2. **Deterministic ANSI/ISA-5.1 2D P&ID Schematic engine (`physics/src/pid_diagram.js`):**
+   - Replaced the fixed generic 1-tank SVG with `buildPidDiagramLayout(dag)` + `renderPidSchematicSvg(dag, opts)`.
+   - Uses real coordinates from the drawing (DXF or Vision) with deterministic anti-overlap relaxation (48 iterations) and adaptive height (`380..640 px` depending on the number of tags), or a layout of 5 process lanes (left → right *swimlanes*) when the source file has no coordinates (`PID_AUTO`).
+   - Draws real ANSI/ISA-5.1 vector symbols per prefix (`TK` tank with heads, `SL` silo with conical hopper, `FV` bowtie valve with actuator, `P` pump with discharge, `M` motor, `SC`/`CV` conveyor, `PK` packing station/filter press, ISA bubbles for `WT`/`LT`/`PT`/`TT`/`FT`/`AT` and `LSH`/`LSL` interlocks) + orthogonal Manhattan piping with direction arrows.
 
-3. **Resaltado bidireccional de tags e Inspector PLC en `#/assembler` (`web/src/screens/assembler.js`, `assembler.css`, `strings/assembler.js`):**
-   - La pestaña `I/O Schedule` ahora incluye la vista previa 2D sincronizada + tarjeta **Tag Inspector** (función ISA-5.1, bloque PLC, fail-safe, conexiones *Upstream/Downstream* clicables y direcciones `%I/%Q/%IW`).
-   - Hacer clic en un tag en la tabla de equipos, en la tabla `I/O Schedule` o directamente en el SVG (ratón o teclado `Enter`/`Space`) resalta el nodo, ilumina sus tuberías conectadas en `--signal` (`#c8ff2e`), atenúa el resto y sincroniza las filas correspondientes.
-   - La pestaña `Esquema 2D y Fallas` usa los pasos reales de secuencia (`aiSpec.plcSequenceSteps` o `controlNarrative`) y tags reales de sensor/motor de *esta* planta, actualizando las clases del SVG in-place sin destruir el foco de teclado y respetando `prefers-reduced-motion: reduce`.
+3. **Two-way tag highlighting and PLC Inspector in `#/assembler` (`web/src/screens/assembler.js`, `assembler.css`, `strings/assembler.js`):**
+   - The `I/O Schedule` tab now includes the synchronized 2D preview + a **Tag Inspector** card (ISA-5.1 function, PLC block, fail-safe, clickable *Upstream/Downstream* connections and `%I/%Q/%IW` addresses).
+   - Clicking a tag in the equipment table, in the `I/O Schedule` table or directly on the SVG (mouse or `Enter`/`Space` keys) highlights the node, lights up its connected pipes in `--signal` (`#c8ff2e`), dims the rest and syncs the matching rows.
+   - The `Esquema 2D y Fallas` tab uses the real sequence steps (`aiSpec.plcSequenceSteps` or `controlNarrative`) and the real sensor/motor tags of *this* plant, updating the SVG classes in place without losing keyboard focus and respecting `prefers-reduced-motion: reduce`.
 
-## Verificación
+## Verification
 
-- `npm --prefix physics run check` (incluyendo pruebas unitarias nuevas en `check-assembler.mjs` para PDF escaneado sintético, layout por coordenadas y swimlanes en 12..37 nodos y marcado de selección/fallas SVG).
-- `npm --prefix web run check` (`717` claves bilingües ES/EN, `481` lookups resueltos) y `npm --prefix web run build` (`vite build` en verde con chunks lazy de `pdfjs-dist`).
-- `wrangler@3.90.0 pages functions build functions` en verde.
+- `npm --prefix physics run check` (including new unit tests in `check-assembler.mjs` for a synthetic scanned PDF, coordinate-based layout and swimlanes with 12..37 nodes, and SVG selection/fault marking).
+- `npm --prefix web run check` (`717` bilingual ES/EN keys, `481` lookups resolved) and `npm --prefix web run build` (`vite build` green with lazy `pdfjs-dist` chunks).
+- `wrangler@3.90.0 pages functions build functions` green.
 
-- **Ajuste UX tras revisión visual:** Se promovió el **Esquema P&ID 2D Interactivo + HUD + Tag Inspector + botones de falla** al primer bloque visible de Step 2 (justo debajo de la barra superior y por encima de la documentación ejecutiva FDS), eliminando duplicación en el cajón técnico (que queda con 3 pestañas limpias: I/O, Código PLC y XML 3D). Se corrigió el espaciado vertical en `pid_diagram.js` (`minGapY: 74`) para evitar roce entre sensores superiores (`LT`/`LSH`) y silos (`SL`), y se fijó `min-height: 28px` en `.asm-tag-btn` para que no herede el `52px` global de `button` en `style.css`.
+- **UX adjustment after visual review:** The **Interactive 2D P&ID Schematic + HUD + Tag Inspector + fault buttons** was promoted to the first visible block of Step 2 (right under the top bar and above the executive FDS documentation), removing the duplication in the technical drawer (which keeps 3 clean tabs: I/O, PLC Code and 3D XML). Fixed the vertical spacing in `pid_diagram.js` (`minGapY: 74`) so the upper sensors (`LT`/`LSH`) do not touch the silos (`SL`), and set `min-height: 28px` on `.asm-tag-btn` so it does not inherit the global `52px` of `button` in `style.css`.
 
-## Próximos pasos
+## Next steps
 
-- Configurar `OPENROUTER_API_KEY` en Cloudflare Pages (`tridi`) con Juan + *Retry deployment* para activar `Vision` (fotos + PDFs escaneados) en `https://trytridi.com/#/assembler`.
-- Punto 4 (`P-2`): conectar "Ver Celda en 3D" al XML MuJoCo compilado del plano subido + layout real de 22 silos → 6 empaquetadoras.
+- Set `OPENROUTER_API_KEY` in Cloudflare Pages (`tridi`) with Juan + *Retry deployment* to turn on `Vision` (photos + scanned PDFs) at `https://trytridi.com/#/assembler`.
+- Item 4 (`P-2`): connect "Ver Celda en 3D" (View Cell in 3D) to the compiled MuJoCo XML of the uploaded drawing + the real layout of 22 silos → 6 packing machines.

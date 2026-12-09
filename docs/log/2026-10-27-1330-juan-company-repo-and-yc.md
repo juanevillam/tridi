@@ -1,41 +1,41 @@
 ---
-persona: Juan
-rama: juan/yc-research
-sesion: manual
-inicio: 2026-10-27 13:30
-estado: cerrada
+person: Juan
+branch: juan/yc-research
+session: manual
+started: 2026-10-27 13:30
+status: closed
 ---
 
-# Tridi pasa a repo de empresa y arranca la aplicación a YC
+# Tridi becomes a company repo and the YC application starts
 
-## Objetivo
+## Goal
 
-Seguir con Tridi después de Platanus Hack 26 en un repo privado propio, y centralizar todo lo de la aplicación a Y Combinator Winter 2027 (deadline 2 de noviembre, 8 pm PT).
+Keep going with Tridi after Platanus Hack 26 in our own private repo, and centralize everything for the Y Combinator Winter 2027 application (deadline November 2, 8 pm PT).
 
-## Qué se hizo
+## What was done
 
-- Repo privado `juanevillam/tridi`, clonado del `main` del hackathon con toda su historia. El repo del hackathon queda congelado; `Torpass/tridi` sigue sirviendo el demo; `juanevillam/tridi-data` se borró.
-- Se quitó todo lo de la entrega de Platanus (archivos de submission, check, espejo, skill `platanus-hack`); README nuevo.
-- `yc/`: borradores de cada pregunta, fundadores, narrativa, verdad de hoy, guiones de video, entrevista, legal y equity, plan día por día.
-- `yc/research/startups/`: directorio público de YC 2022-2027 (3.100+ startups) con `update.py`; fichas de robótica e IA física 2026; Latinoamérica; aplicaciones públicas y los 65 videos de 2022-2026 transcritos (`videos.py`).
-- Skill `/tridi` (`setup` y `estado`) y `AGENTS.md` con el mapa del repo, para que cualquiera del equipo y su agente arranquen con el mismo contexto.
-- Pitch presentado en `docs/pitch/tridi-pitch.pdf`. Ramas viejas `juan/training` y `backup/juan-pipeline-pre-rebase` borradas: `main` ya las superó.
+- Private repo `juanevillam/tridi`, cloned from the hackathon's `main` with its full history. The hackathon repo stays frozen; `Torpass/tridi` keeps serving the demo; `juanevillam/tridi-data` was deleted.
+- Everything from the Platanus delivery was removed (submission files, check, mirror, `platanus-hack` skill); new README.
+- `yc/`: drafts of each question, founders, narrative, truth today, video scripts, interview, legal and equity, day-by-day plan.
+- `yc/research/startups/`: public YC directory 2022-2027 (3,100+ startups) with `update.py`; profiles of robotics and physical AI 2026; Latin America; public applications and the 65 videos from 2022-2026 transcribed (`videos.py`).
+- `/tridi` skill (`setup` and `estado`) and `AGENTS.md` with the repo map, so anyone on the team and their agent start with the same context.
+- Pitch presented in `docs/pitch/tridi-pitch.pdf`. Old branches `juan/training` and `backup/juan-pipeline-pre-rebase` deleted: `main` already went past them.
 
-## Qué funcionó
+## What worked
 
-- El directorio de YC tiene un índice público y páginas con fundadores, Launch y, si la startup quiso, su aplicación y video.
+- The YC directory has a public index and pages with founders, Launch and, if the startup chose to, its application and video.
 
-## Qué no funcionó
+## What did not work
 
-- Los videos de Launch en YouTube no se pudieron ver (YouTube pide iniciar sesión); los de aplicación sí, desde YC.
+- The Launch videos on YouTube could not be watched (YouTube asks you to sign in); the application ones could, from YC.
 
-## Decisiones
+## Decisions
 
-- YC 2026 aceptó una docena de startups de datos para robots; Asimov (W26) es el competidor directo. Recomendación: posicionarnos como **capa de conversión de cuerpo entero** (video → movimiento que el robot puede ejecutar + política), no como vendedores de datos. Detalle en `yc/research/startups/robotics-and-physical-ai.md`.
+- YC 2026 accepted a dozen data-for-robots startups; Asimov (W26) is the direct competitor. Recommendation: position ourselves as a **whole-body conversion layer** (video → motion the robot can execute + policy), not as data sellers. Details in `yc/research/startups/robotics-and-physical-ai.md`.
 
-## Qué sigue
+## What comes next
 
-- Decidir fundadores, CEO y reparto (bloquea el formulario).
-- Conversaciones con dueños y laboratorios de G1 esta semana.
-- Benchmark contra retargeting crudo (GMR) y mejorar la caminata.
-- Grabar el video de fundadores y el demo; enviar el domingo 1 de noviembre.
+- Decide founders, CEO and split (blocks the form).
+- Conversations with G1 owners and labs this week.
+- Benchmark against raw retargeting (GMR) and improve the walk.
+- Record the founders video and the demo; submit on Sunday, November 1.

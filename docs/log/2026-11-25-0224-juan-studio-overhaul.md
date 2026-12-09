@@ -1,44 +1,44 @@
 ---
-persona: Juan
-rama: juan/studio-overhaul
-sesion: 2f23e59b-0e11-4250-ba0d-55b49515bf15
-inicio: 2026-11-25 02:24
-estado: abierta
+person: Juan
+branch: juan/studio-overhaul
+session: 2f23e59b-0e11-4250-ba0d-55b49515bf15
+started: 2026-11-25 02:24
+status: open
 ---
 
-# Studio Overhaul — Shell compartido y todas las pantallas internas
+# Studio Overhaul: Shared shell and every internal screen
 
-## Objetivo
+## Goal
 
-Llevar todas las pantallas internas de Tridi Studio (`#/simulations`, `#/live`, `#/camera`, `#/upload`, `#/delivery`, `#/assembler`, `#/milestones`, `#/net`) al 100% del estándar visual, motion, accesibilidad y responsiveness congelado en `docs/design-system.md` (Desktop `1440×900` / `1280×800` + Mobile `390×844` / `375×667`, ES + EN) con commits locales atómicos en `juan/studio-overhaul`, sin `git push` ni tocar `main` ni romper la Landing (`#/`).
+Bring every internal Tridi Studio screen (`#/simulations`, `#/live`, `#/camera`, `#/upload`, `#/delivery`, `#/assembler`, `#/milestones`, `#/net`) to 100% of the visual, motion, accessibility and responsiveness standard frozen in `docs/design-system.md` (Desktop `1440×900` / `1280×800` + Mobile `390×844` / `375×667`, ES + EN) with atomic local commits on `juan/studio-overhaul`, without `git push`, without touching `main` and without breaking the Landing (`#/`).
 
-## Qué se hizo
+## What was done
 
-1. **Shell compartido (`web/src/header.js`, `web/src/style.css`):**
-   - `.app-topbar` unificada con superficie Nivel 1 en `::before` (`transform: translateZ(0)`, cero `backdrop-filter` doble sobre WebGL), estado activo con barrita verde animada (`--signal`, `scaleX` en desktop / `scaleY` lateral en móvil), hover neutro en `@media (hover: hover) and (pointer: fine)` y dropdown de idioma limpio sin bordes anidados.
-   - Móvil `<= 1000px`: header attached full-width (`position: fixed; inset: 0 0 auto 0; border-radius: 0`), drawer fullscreen fade puro (`200ms ease`) con scroll lock (`html.style.overflow = 'hidden'`), grupo `Studio` colapsable con iconos 18px y globo de idioma a la izquierda de `X` (cierre automático al cambiar idioma).
-   - Clearance uniforme (`padding-top: calc(var(--topbar-h) + 12px)`) en todas las pantallas móviles.
+1. **Shared shell (`web/src/header.js`, `web/src/style.css`):**
+   - `.app-topbar` unified with a Level 1 surface in `::before` (`transform: translateZ(0)`, zero double `backdrop-filter` over WebGL), active state with an animated small green bar (`--signal`, `scaleX` on desktop / side `scaleY` on mobile), neutral hover in `@media (hover: hover) and (pointer: fine)` and a clean language dropdown without nested borders.
+   - Mobile `<= 1000px`: attached full-width header (`position: fixed; inset: 0 0 auto 0; border-radius: 0`), fullscreen drawer with pure fade (`200ms ease`) and scroll lock (`html.style.overflow = 'hidden'`), collapsible `Studio` group with 18px icons and the language globe to the left of `X` (closes automatically when the language changes).
+   - Uniform clearance (`padding-top: calc(var(--topbar-h) + 12px)`) on every mobile screen.
 2. **`#/simulations` (`web/src/screens/simulations.js`, `web/src/style.css`):**
-   - Progressive disclosure en móvil (`<= 720px`): `#stage` 3D protagonista arriba → barra primaria compacta `#playback-group` debajo → `#conditions-group` colapsado por defecto en `<details id="conditions-disclosure">` → galería horizontal `#gallery`.
-   - `touch-action: none` estrictamente en `.pane canvas`, superficies Nivel 2 (`rgb(10 12 16 / 0.84)`) sin `backdrop-filter` doble sobre WebGL, telemetría tabular sin CLS y fix de `<select>` (`-webkit-appearance: none` + `white-space: nowrap`).
-3. **`#/live` y `#/camera` (`web/src/screens/phone.js`, `web/src/style.css`):**
-   - `.live-grid` igualada a `--studio-stage-h` (`1fr 1fr` en desktop, apilada verticalmente en móvil `<= 900px`), `.live-dock` limpio en 1 fila sin `backdrop-filter` doble ni transición de `width/padding`, 1 solo CTA `--signal` por estado.
-   - `#/camera` (`phone.js`) actualizado con `.phone-topbar` (wordmark + selector de idioma), `.phone-stage` Nivel 2, `.phone-big` legible y CTA full-width en móvil.
+   - Progressive disclosure on mobile (`<= 720px`): 3D `#stage` as the main element on top → compact primary bar `#playback-group` below → `#conditions-group` collapsed by default in `<details id="conditions-disclosure">` → horizontal `#gallery`.
+   - `touch-action: none` strictly on `.pane canvas`, Level 2 surfaces (`rgb(10 12 16 / 0.84)`) without double `backdrop-filter` over WebGL, tabular telemetry without CLS and a `<select>` fix (`-webkit-appearance: none` + `white-space: nowrap`).
+3. **`#/live` and `#/camera` (`web/src/screens/phone.js`, `web/src/style.css`):**
+   - `.live-grid` matched to `--studio-stage-h` (`1fr 1fr` on desktop, stacked vertically on mobile `<= 900px`), clean one-row `.live-dock` without double `backdrop-filter` or a `width/padding` transition, a single `--signal` CTA per state.
+   - `#/camera` (`phone.js`) updated with `.phone-topbar` (wordmark + language selector), Level 2 `.phone-stage`, readable `.phone-big` and a full-width CTA on mobile.
 4. **`#/upload` (`web/src/style.css`):**
-   - `.upload-panel` Nivel 2 sin `backdrop-filter`, `.dropzone > span` corregido para contraste oscuro sobre CTA `--signal`, acentos azules heredados migrados a `--signal`, móvil con preview 16:9 arriba y toggle 2 columnas proporcional sin truncar etiquetas ES/EN.
+   - Level 2 `.upload-panel` without `backdrop-filter`, `.dropzone > span` fixed for dark contrast over the `--signal` CTA, inherited blue accents migrated to `--signal`, mobile with a 16:9 preview on top and a proportional 2-column toggle that does not truncate ES/EN labels.
 5. **`#/delivery` (`web/src/screens/delivery.css`, `web/src/scroll-fade.js`):**
-   - Toolbar sticky sin `backdrop-filter` sobre WebGL, 1 solo CTA verde principal (`.dl-jump`) con botones `.dl-get` en dark-glass neutro, cero bordes anidados en `.dl-formats > div`, `.dl-code` incluido en `mountScrollFade`, `touch-action: none` en canvas 3D, botones `.dl-play` circulares exactos (`34×34`) y `.dl-switcher` full-width en móvil.
+   - Sticky toolbar without `backdrop-filter` over WebGL, a single main green CTA (`.dl-jump`) with `.dl-get` buttons in neutral dark-glass, zero nested borders in `.dl-formats > div`, `.dl-code` included in `mountScrollFade`, `touch-action: none` on the 3D canvas, exactly circular `.dl-play` buttons (`34×34`) and full-width `.dl-switcher` on mobile.
 6. **`#/assembler` (`web/src/screens/assembler.js`, `web/src/screens/assembler.css`):**
-   - Flujo 2 pasos y tarjetas FDS unificadas a Nivel 2 (`rgb(10 12 16 / 0.84)`), cero bordes anidados en `.asm-hud-card`, `.asm-narrative-list li` y `.asm-comp-card`, CTA principal en `--signal`, toggle compacto `P&ID` / `CAD` en móvil (`58px` topbar sin solapamiento) y `.asm-drop-card` alineado a la izquierda en móvil.
-7. **Pantallas secundarias (`#/milestones`, `#/net` en `web/src/style.css`, `web/src/screens/net.js`):**
-   - `#/milestones` migrado a Nivel 2 sin `backdrop-filter`, 4-tier ink (`--ink-body` en prosa), cero bordes anidados en `.milestone-step`, hover encapsulado, lightbox con botones circulares sin doble blur, `.milestone-card` con `minmax(0, 1fr)` y `.milestone-badge` + `.milestone-tabs` adaptados a móvil sin clipping.
-   - `#/net` integrado a `.app-topbar`. *(Nota: `#/docs` y `#/team` no existen como rutas registradas en `web/src/router.js`.)*
+   - 2-step flow and FDS cards unified to Level 2 (`rgb(10 12 16 / 0.84)`), zero nested borders in `.asm-hud-card`, `.asm-narrative-list li` and `.asm-comp-card`, main CTA in `--signal`, compact `P&ID` / `CAD` toggle on mobile (`58px` topbar without overlap) and `.asm-drop-card` left-aligned on mobile.
+7. **Secondary screens (`#/milestones`, `#/net` in `web/src/style.css`, `web/src/screens/net.js`):**
+   - `#/milestones` migrated to Level 2 without `backdrop-filter`, 4-tier ink (`--ink-body` in prose), zero nested borders in `.milestone-step`, wrapped hover, lightbox with circular buttons and no double blur, `.milestone-card` with `minmax(0, 1fr)` and `.milestone-badge` + `.milestone-tabs` adapted to mobile without clipping.
+   - `#/net` integrated into `.app-topbar`. *(Note: `#/docs` and `#/team` do not exist as registered routes in `web/src/router.js`.)*
 
-## Qué funcionó
+## What worked
 
-- Verificación visual en navegador real (Desktop `1440×900` + Mobile `390×844`, ES + EN) en todos los bloques con `0` errores de consola y `0` overflow horizontal.
-- `npm --prefix physics run check` + `npm --prefix web run check` (`719` claves ES/EN) + `npm --prefix web run build` pasaron con `0` errores.
+- Visual verification in a real browser (Desktop `1440×900` + Mobile `390×844`, ES + EN) on every block with `0` console errors and `0` horizontal overflow.
+- `npm --prefix physics run check` + `npm --prefix web run check` (`719` ES/EN keys) + `npm --prefix web run build` passed with `0` errors.
 
-## Sigue
+## Next
 
-- Revisión final de Juan sobre `npm --prefix web run preview -- --host` en `juan/studio-overhaul` antes de `scripts/ship.sh`.
+- Juan's final review on `npm --prefix web run preview -- --host` on `juan/studio-overhaul` before `scripts/ship.sh`.

@@ -1,46 +1,46 @@
-# Startups que entraron a YC
+# Startups that got into YC
 
-Lo mismo que hicimos con los rivales de Platanus Hack, pero con YC: quién entra, qué hace, de dónde es, cómo se presentó. No es para copiar ideas (cada batch es distinto), sino para entender qué tipo de equipo y de historia entra, y contar la nuestra mejor.
+The same thing we did with the Platanus Hack rivals, but with YC: who gets in, what they do, where they are from, how they presented themselves. It is not to copy ideas (every batch is different), but to understand what kind of team and story gets in, and to tell ours better.
 
-Qué cubre (bajado el 27 de octubre de 2026):
+What it covers (downloaded on October 27, 2026):
 
-| Año | Batches | Startups | Para qué |
+| Year | Batches | Startups | What for |
 | --- | --- | --- | --- |
-| **2026** | Winter, Spring, Summer, Fall | **801** | **El foco:** análisis, fichas de robótica, Latinoamérica |
-| 2027 | Winter, Summer (las primeras publicadas) | 7 | Se completa cuando YC publique cada batch |
-| 2022-2025 | Todos | 2.335 | Comparar y ver hacia dónde va YC |
+| **2026** | Winter, Spring, Summer, Fall | **801** | **The focus:** analysis, robotics profiles, Latin America |
+| 2027 | Winter, Summer (the first ones published) | 7 | Filled in as YC publishes each batch |
+| 2022-2025 | All | 2.335 | Compare and see where YC is heading |
 
-Se actualiza con cada batch nuevo.
+It is updated with every new batch.
 
-## Archivos
+## Files
 
-| Archivo | Qué tiene |
+| File | What it has |
 | --- | --- |
-| [`analysis.md`](analysis.md) | **Empezar aquí.** Qué aprendimos de los 2026: qué entra, quiénes, y qué significa para Tridi |
-| [`robotics-and-physical-ai.md`](robotics-and-physical-ai.md) | Ficha de cada startup 2026 de robótica, IA física, simulación y datos para robots: competidores, clientes posibles y espejos de Tridi |
-| [`latin-america.md`](latin-america.md) | Startups 2026 con fundadores o sede en Latinoamérica |
-| [`public-applications.md`](public-applications.md) | Startups que publicaron su aplicación (respuestas y video): qué patrones tienen las respuestas y los videos |
-| [`videos.py`](videos.py) | Baja y transcribe los videos de aplicación públicos (whisper.cpp) |
-| [`public-applications-list.md`](public-applications-list.md) | La lista completa, de todos los años (generada) |
-| `2022-*.md` … `2027-*.md` | Todas las startups de cada batch, en tabla (generadas) |
+| [`analysis.md`](analysis.md) | **Start here.** What we learned from the 2026 startups: what gets in, who, and what it means for Tridi |
+| [`robotics-and-physical-ai.md`](robotics-and-physical-ai.md) | Profile of every 2026 startup in robotics, physical AI, simulation and robot data: competitors, possible customers and mirrors of Tridi |
+| [`latin-america.md`](latin-america.md) | 2026 startups with founders or headquarters in Latin America |
+| [`public-applications.md`](public-applications.md) | Startups that published their application (answers and video): what patterns the answers and videos have |
+| [`videos.py`](videos.py) | Downloads and transcribes the public application videos (whisper.cpp) |
+| [`public-applications-list.md`](public-applications-list.md) | The full list, from all years (generated) |
+| `2022-*.md` … `2027-*.md` | All the startups of each batch, in a table (generated) |
 
-## Cómo se actualiza
+## How to update it
 
 ```bash
-python3 yc/research/startups/update.py              # todos los batches de 2026 y 2027
-python3 yc/research/startups/update.py "Spring 2027" # uno solo
-python3 yc/research/startups/update.py 2024 2023     # todos los batches de esos años
-python3 yc/research/startups/update.py --publicas    # además, las aplicaciones públicas de todos los años
+python3 yc/research/startups/update.py              # all batches of 2026 and 2027
+python3 yc/research/startups/update.py "Spring 2027" # just one
+python3 yc/research/startups/update.py 2024 2023     # all batches of those years
+python3 yc/research/startups/update.py --publicas    # also, the public applications from all years
 ```
 
-Tarda unos 7 minutos por cada mil startups (pausa entre páginas para no cargar el sitio). Usa solo la biblioteca estándar de Python.
+It takes about 7 minutes per thousand startups (it pauses between pages so it does not load the site). It uses only the Python standard library.
 
-**De dónde salen los datos:** el directorio público de [ycombinator.com/companies](https://www.ycombinator.com/companies) (su índice de búsqueda y la página de cada startup). Los textos largos (descripciones, respuestas de aplicaciones) quedan en `cache/`, que no se versiona: son de YC y de los fundadores. Las tablas guardan datos y el one-liner.
+**Where the data comes from:** the public directory at [ycombinator.com/companies](https://www.ycombinator.com/companies) (its search index and each startup's page). Long texts (descriptions, application answers) stay in `cache/`, which is not versioned: they belong to YC and the founders. The tables keep data and the one-liner.
 
-**Lo que no es público:** el video y las respuestas de la aplicación solo se ven si la startup decidió publicarlos (pocas lo hacen). Las demás aplicaciones, los rechazos y las notas de los partners no son públicos.
+**What is not public:** the application video and answers are visible only if the startup decided to publish them (few do). The other applications, the rejections and the partners' notes are not public.
 
-## Al agregar un batch nuevo
+## When adding a new batch
 
-1. Correr `update.py` con el batch.
-2. Revisar el batch nuevo contra [`robotics-and-physical-ai.md`](robotics-and-physical-ai.md) y [`latin-america.md`](latin-america.md), y agregar fichas.
-3. Sumar lo nuevo a [`analysis.md`](analysis.md), con fecha.
+1. Run `update.py` with the batch.
+2. Check the new batch against [`robotics-and-physical-ai.md`](robotics-and-physical-ai.md) and [`latin-america.md`](latin-america.md), and add profiles.
+3. Add what is new to [`analysis.md`](analysis.md), with the date.

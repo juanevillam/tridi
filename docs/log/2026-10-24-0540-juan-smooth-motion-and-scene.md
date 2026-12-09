@@ -1,184 +1,184 @@
 ---
-persona: Juan
-rama: juan/pipeline
-sesion: 6501dd71-ba50-4750-a389-e56b3e374861
-inicio: 2026-10-24 05:40
-estado: en curso
+person: Juan
+branch: juan/pipeline
+session: 6501dd71-ba50-4750-a389-e56b3e374861
+started: 2026-10-24 05:40
+status: in progress
 ---
 
-# Movimiento fluido desde el origen y la escena del video
+# Smooth motion from the source and the video's scene
 
-## Objetivo
+## Goal
 
-Dos prioridades para la demo, en `data/`: (1) que el robot no tiemble, filtrando en el tiempo los 33 puntos de MediaPipe (offline y en vivo) y (2) ver el lugar del video: objetos que importan para un robot, en el piso respecto de la persona, como una "escena" por clip que Pastor convierte en geometría de MuJoCo.
+Two priorities for the demo, in `data/`: (1) that the robot does not shake, filtering MediaPipe's 33 points over time (offline and live) and (2) seeing the video's place: objects that matter for a robot, on the floor relative to the person, as a per-clip "scene" that Pastor turns into MuJoCo geometry.
 
-## Qué se hizo
+## What was done
 
-- `data/jitter.py`: mide un `PoseClip` (velocidad y aceleración cuadro a cuadro p50/p95 de caderas, rodillas, tobillos y pelvis; cuánto patina el pie de apoyo, cuánto se levantan los pies y cuánto avanza el cuerpo).
-- `data/smooth.py` + `data/lift.py`: Savitzky-Golay en los 33 puntos (0,4 s, orden 4) antes de reconstruir la trayectoria desde los pies, y en la trayectoria (0,6 s, orden 2, en lugar del promedio móvil de 0,2 s). `lift.py` separa la detección del post-proceso (`assemble`) y pierde un par de funciones duplicadas (`_mirror`, `_facing_flips` estaban dos veces).
-- `data/extract.py --id`: regenera una precargada con su mismo id.
-- Los tres `PoseClip` de `data/clips/` regenerados desde sus videos (Mixkit 4855, 4831 y NASM).
-- `data/live/src/oneeuro.js`: One Euro causal por punto, con el corte según la velocidad 3D de cada articulación (el mismo corte filtra su punto en la imagen). `createLiveCapture` lo aplica antes de `onPose` y de la grabación (`smooth: false` lo apaga). `poseclip.js` usa el mismo Savitzky-Golay que `lift.py` para la trayectoria. `npm run check` prueba los dos.
-- Números en [`../../data/README.md`](../../data/README.md#suavizado-temporal).
+- `data/jitter.py`: measures a `PoseClip` (frame-to-frame velocity and acceleration p50/p95 of hips, knees, ankles and pelvis; how much the stance foot slides, how much the feet lift and how much the body moves forward).
+- `data/smooth.py` + `data/lift.py`: Savitzky-Golay on the 33 points (0.4 s, order 4) before rebuilding the trajectory from the feet, and on the trajectory (0.6 s, order 2, instead of the 0.2 s moving average). `lift.py` separates detection from post-processing (`assemble`) and loses a couple of duplicated functions (`_mirror`, `_facing_flips` were there twice).
+- `data/extract.py --id`: regenerates a preloaded clip with its same id.
+- The three `PoseClip`s in `data/clips/` regenerated from their videos (Mixkit 4855, 4831 and NASM).
+- `data/live/src/oneeuro.js`: causal One Euro per point, with the cutoff based on each joint's 3D velocity (the same cutoff filters its point in the image). `createLiveCapture` applies it before `onPose` and before recording (`smooth: false` turns it off). `poseclip.js` uses the same Savitzky-Golay as `lift.py` for the trajectory. `npm run check` tests both.
+- Numbers in [`../../data/README.md`](../../data/README.md#temporal-smoothing).
 
-## Qué funcionó
+## What worked
 
-- Caminata: pelvis del robot (`RobotMotion`, retarget a una carpeta temporal) de 2,41 a 1,10 m/s de máximo en altura; aceleración p95 de los tobillos del `PoseClip` de 177 a 55 m/s²; ángulos de las piernas del robot de 161 a 93 rad/s² p95. Carrera: pelvis de 2,96 a 1,45 m/s. `valid_ratio` igual en los tres clips.
-- Lo que no debía cambiar no cambió: el rango de la rodilla del robot queda igual y el pie de apoyo patina menos.
-- En el navegador, con la caminata como cámara: aceleración p95 de rodillas y tobillos de 84 a 43 m/s², con ~1 cuadro de retraso.
-- Para elegir los valores, se guardaron las detecciones de MediaPipe y se barrieron ventanas sin volver a correr el modelo. El barrido reproduce exacto los números de antes con el código viejo.
+- Walk: robot pelvis (`RobotMotion`, retargeted to a temporary folder) from 2.41 to 1.10 m/s maximum in height; p95 ankle acceleration of the `PoseClip` from 177 to 55 m/s²; robot leg angles from 161 to 93 rad/s² p95. Run: pelvis from 2.96 to 1.45 m/s. `valid_ratio` the same in the three clips.
+- What should not change did not change: the robot's knee range stays the same and the stance foot slides less.
+- In the browser, with the walk as the camera: p95 acceleration of knees and ankles from 84 to 43 m/s², with ~1 frame of delay.
+- To choose the values, MediaPipe's detections were saved and windows were swept without running the model again. The sweep reproduces exactly the earlier numbers with the old code.
 
-## Qué no funcionó
+## What did not work
 
-- Primera versión con el mismo Savitzky-Golay (0,4 s, orden 4) también en la trayectoria: la pelvis se movía más de costado que con el promedio de 0,2 s (pasa más frecuencia alta). La trayectoria necesita su propia ventana, más larga.
-- Una ventana de 0,8 s en la trayectoria suaviza más pero deja patinar el pie de apoyo.
-- Error de razonamiento corregido: en los puntos de MediaPipe (centrados en la cadera) el pie apoyado no está quieto, se mueve hacia atrás a la velocidad de la marcha. Lo que protege el contacto en Savitzky-Golay es que deja pasar intacto lo que se mueve a velocidad constante.
+- First version with the same Savitzky-Golay (0.4 s, order 4) also on the trajectory: the pelvis moved more sideways than with the 0.2 s average (it lets more high frequency through). The trajectory needs its own, longer window.
+- A 0.8 s window on the trajectory smooths more but lets the stance foot slide.
+- Reasoning error corrected: in MediaPipe's points (centered on the hip) the planted foot is not still, it moves backward at walking speed. What protects contact in Savitzky-Golay is that it lets through untouched whatever moves at constant velocity.
 
-## Decisiones
+## Decisions
 
-- Savitzky-Golay offline (respeta lo rápido pero real, deja pasar intacto lo que va a velocidad constante); One Euro en vivo (causal, corte según la velocidad). El porqué de cada número está junto a él.
+- Savitzky-Golay offline (respects what is fast but real, lets through untouched what moves at constant velocity); One Euro live (causal, cutoff based on velocity). The reason for each number is next to it.
 
-## Sigue
+## Next
 
-- **Pastor:** `cd physics && npm run retarget -- ../data/clips/<clip>.json` para los tres clips y `npm run check`. En jumping jacks el retarget dice 94% al alcance (antes 98%).
-- Parte 2: la escena del video (contrato primero).
+- **Pastor:** `cd physics && npm run retarget -- ../data/clips/<clip>.json` for the three clips and `npm run check`. On jumping jacks the retarget says 94% within reach (98% before).
+- Part 2: the video's scene (contract first).
 
-## Parte 2: la escena del video
+## Part 2: the video's scene
 
-### Qué se hizo
+### What was done
 
-- Shipeado el suavizado (`56f8350`). Pastor había shipeado su propio filtro de pantalla en `physics/` (`f19c720`) y el formato de escenas (SIM-6, `352a1cc`) mientras tanto.
-- Contrato (`d8d7107`, shipeado aparte): sobre el formato de escenas de Pastor, sin cambiarlo, se suma lo de un video. `floor.friction_hint`; `pos = [z, x]` del `PoseClip` en metros de la persona; `physics/` multiplica `pos` (no `size`) por la escala del recorrido (×0,83) para que el robot pase junto a los muebles donde pasó la persona. También `GET /scenes/{clip_id}.json`.
-- `data/scene.py`: YOLO11m en el primer cuadro, piso bajo los pies de la persona en el espacio de la cámara, objetos ubicados por el rayo de la base de su caja, fondo típico por tipo, rumbo según el recorrido y objetos corridos fuera del recorrido. `lift.py` guarda los puntos en el espacio de la cámara y la focal (`Lifted.camera_points`, `focal`).
-- `data.extract` escribe la escena en `data/scenes/`. El servidor la genera junto al `PoseClip` y la sirve; los clips de la cámara llevan una vacía. `check_server` y `check_training` lo prueban; `data/check_scene.py` prueba la geometría con una cámara sintética.
+- Shipped the smoothing (`56f8350`). Pastor had shipped his own display filter in `physics/` (`f19c720`) and the scenes format (SIM-6, `352a1cc`) in the meantime.
+- Contract (`d8d7107`, shipped separately): on top of Pastor's scenes format, without changing it, the video part is added. `floor.friction_hint`; `pos = [z, x]` of the `PoseClip` in the person's meters; `physics/` multiplies `pos` (not `size`) by the path scale (×0.83) so the robot passes next to the furniture where the person passed. Also `GET /scenes/{clip_id}.json`.
+- `data/scene.py`: YOLO11m on the first frame, floor under the person's feet in camera space, objects placed by the ray of their box's base, typical depth per type, heading from the path, and objects pushed out of the path. `lift.py` saves the points in camera space and the focal length (`Lifted.camera_points`, `focal`).
+- `data.extract` writes the scene to `data/scenes/`. The server generates it together with the `PoseClip` and serves it; camera clips get an empty one. `check_server` and `check_training` test it; `data/check_scene.py` tests the geometry with a synthetic camera.
 
-### Qué funcionó
+### What worked
 
-- Geometría sintética: silla a 1 cm de su lugar y alto a 5 cm; la silla sobre el recorrido se corre 15 cm.
-- Videos reales: la altura de la cámara sale plausible (0,85 m en la caminata, 0,48 m sobre la arena en `decelera`, 3,8 m en la cámara de seguridad de `People-counting`), la silla de playa queda donde se ve y el auto a 40 m se descarta.
-- El "inodoro" que YOLO ve en `People-counting` es un molinete: queda fuera por el umbral de 0,35.
+- Synthetic geometry: chair within 1 cm of its place and height within 5 cm; the chair on the path is pushed 15 cm.
+- Real videos: the camera height comes out plausible (0.85 m in the walk, 0.48 m above the sand in `decelera`, 3.8 m in the `People-counting` security camera), the beach chair lands where it is seen and the car at 40 m is discarded.
+- The "toilet" YOLO sees in `People-counting` is a turnstile: it is left out by the 0.35 threshold.
 
-### Qué no funcionó
+### What did not work
 
-- **No hay precargada de cocina u oficina todavía.** YouTube pide sesión desde esta red, y `yt-dlp --cookies-from-browser chrome` no puede leer el perfil de Chrome (permiso de macOS, ni dentro ni fuera del sandbox ni en la Terminal de la app). Mixkit tiene oficinas llenas de gente sentada, sin nadie caminando de perfil. Pexels solo tiene tomas de frente y sin muebles. El mejor candidato es YouTube `YS91BvCJFsM` ("Alone Man walking in Office", 28 s: un hombre cruza de perfil una oficina con escritorios).
-- `check_server` con un `.mov` falla en "a done video stays for the 10-minute subject window" (`decelera_landscape.mov`). Ya fallaba en `main` antes de esta sesión (probado con `git stash`); con `.mp4` pasa todo. Queda pendiente.
-- La caja de una maceta vista desde arriba incluye las hojas (salía de 1,4 m): el ancho de los cilindros se limita al de su base típica.
+- **There is no kitchen or office preloaded clip yet.** YouTube asks for a login from this network, and `yt-dlp --cookies-from-browser chrome` cannot read the Chrome profile (macOS permission, neither inside nor outside the sandbox nor in the app's Terminal). Mixkit has offices full of seated people, with nobody walking in profile. Pexels only has front shots and no furniture. The best candidate is YouTube `YS91BvCJFsM` ("Alone Man walking in Office", 28 s: a man crosses an office with desks in profile).
+- `check_server` with a `.mov` fails at "a done video stays for the 10-minute subject window" (`decelera_landscape.mov`). It already failed on `main` before this session (tested with `git stash`); with `.mp4` everything passes. Left pending.
+- The box of a plant pot seen from above includes the leaves (it came out at 1.4 m): the width of the cylinders is limited to their typical base.
 
-### Decisiones
+### Decisions
 
-- Sin modelo de profundidad: el piso bajo los pies ya da la escala en metros. Un modelo de profundidad agrega una descarga y segundos por video, y su escala igual habría que anclarla en la persona.
-- El formato es el de Pastor (`id`, `title`, `movable`, `mass`, `why`); solo se sumó `floor`.
+- No depth model: the floor under the feet already gives the scale in meters. A depth model adds a download and seconds per video, and its scale would still have to be anchored to the person.
+- The format is Pastor's (`id`, `title`, `movable`, `mass`, `why`); only `floor` was added.
 
-### Sigue
+### Next
 
-- **Juan:** bajar `YS91BvCJFsM` desde una terminal con acceso a Chrome (o grabar a alguien caminando de perfil frente a sillas y mesas en el evento), y dejarlo como precargada con `--id` y su escena en `data/scenes/`.
-- **Pastor:** `cd physics && npm run retarget -- ../data/clips/<clip>.json` para los tres clips regenerados y `npm run check`. Cargar `GET /scenes/{clip_id}.json` (o `data/scenes/`) con `view.setScene`, multiplicando `pos` por la escala del recorrido.
+- **Juan:** download `YS91BvCJFsM` from a terminal with access to Chrome (or record someone walking in profile in front of chairs and tables at the event), and leave it as a preloaded clip with `--id` and its scene in `data/scenes/`.
+- **Pastor:** `cd physics && npm run retarget -- ../data/clips/<clip>.json` for the three regenerated clips and `npm run check`. Load `GET /scenes/{clip_id}.json` (or `data/scenes/`) with `view.setScene`, multiplying `pos` by the path scale.
 
-## Parte 3: la landing (pedido de Juan)
+## Part 3: the landing (Juan's request)
 
-Seis quejas: el robot siempre se tambalea (y se ve bugueado "en el giro"), la mano lejana desaparece en Capture, las etapas del Gym no van con el scroll, el plano de Policy tiembla en círculo, "Sube un video" está apagado y la navbar se pierde sobre el texto.
+Six complaints: the robot always wobbles (and looks buggy "in the turn"), the far hand disappears in Capture, the Gym stages do not follow the scroll, the Policy shot shakes in a circle, "Upload a video" is off and the navbar gets lost over the text.
 
-### Qué se encontró (diagnóstico en paralelo, medido en el navegador, en Node y en Python)
+### What was found (diagnosis in parallel, measured in the browser, in Node and in Python)
 
-- **El tambaleo es real y es la política:** `g1-stand` (v2, 40 M) no se queda quieta. Gira sobre el pie derecho a ~57°/s (una vuelta cada 6 s) golpeteando con el izquierdo, y la pelvis traza un círculo de ~45 cm. El premio de `training/env.py` no castiga girar. Lo mismo en el navegador, en Node y en el entorno de Python, así que no es un error del puerto a la web.
-- **La cámara lo amplificaba:** `viewer.follow()` pega la cámara a la pelvis cada cuadro, y la calle se deslizaba con cada paso. En el plano de Policy (piernas a 1,6 m) eso era el "círculo".
-- **El "giro":** al entrar a Capture la cámara orbitaba 166°. El robot giraba 90° de golpe (la caminata mira a +y) y saltaba 1,9 m (`view.seek` con el video donde se había pausado). Al pasar del Gym a Policy se reiniciaba el robot.
-- **La mano:** el esqueleto escondía los puntos con visibilidad < 0,5 (el codo izquierdo nunca llega). Los dos paneles 3D miraban desde el lado tapado. El brazo del robot quedaba congelado; Pastor lo arregló en paralelo (`24131af`: el brazo tapado copia al visible en fase opuesta).
-- **Gym:** el capítulo medía una pantalla, igual que su panel fijo, así que nunca se fijaba; las etapas iban con su propio reloj (decisión de César en `9a4a944` porque el scroll se sentía trabado).
-- **Navbar:** sin fondo; el texto del cierre pasa por debajo con el mismo color (contraste 1:1).
-- **Servidor de videos:** no estaba corriendo (ni `data.server` ni `cloudflared`); la web lo ve apagado. Juan pidió no prenderlo por ahora.
+- **The wobble is real and it is the policy:** `g1-stand` (v2, 40 M) does not stay still. It turns on the right foot at ~57°/s (one turn every 6 s) tapping with the left one, and the pelvis traces a circle of ~45 cm. The reward in `training/env.py` does not penalize turning. The same in the browser, in Node and in the Python environment, so it is not a bug in the web port.
+- **The camera amplified it:** `viewer.follow()` sticks the camera to the pelvis every frame, and the street slid with every step. In the Policy shot (legs at 1.6 m) that was the "circle".
+- **The "turn":** when entering Capture the camera orbited 166°. The robot turned 90° at once (the walk faces +y) and jumped 1.9 m (`view.seek` with the video where it had been paused). Going from Gym to Policy reset the robot.
+- **The hand:** the skeleton hid points with visibility < 0.5 (the left elbow never gets there). Both 3D panels looked from the hidden side. The robot's arm stayed frozen; Pastor fixed it in parallel (`24131af`: the hidden arm copies the visible one in opposite phase).
+- **Gym:** the chapter was one screen tall, the same as its fixed panel, so it never pinned; the stages ran on their own clock (César's decision in `9a4a944` because the scroll felt stuck).
+- **Navbar:** no background; the closing text passes under it with the same color (contrast 1:1).
+- **Video server:** it was not running (neither `data.server` nor `cloudflared`); the web sees it as off. Juan asked not to turn it on for now.
 
-### Qué se hizo
+### What was done
 
-- `physics/src/viewer.js` (commit aparte, opcional): `followTau`, la cámara se acerca a la pelvis con suavidad y corta cuando la pelvis salta más de 0,3 m en un cuadro (un reinicio, un clip que vuelve a empezar). Por defecto 0, como hoy en las otras pantallas. Revisado por un segundo agente: `npm run check` 116 ok, y con 0 da exactamente lo mismo que antes.
+- `physics/src/viewer.js` (separate commit, optional): `followTau`, the camera approaches the pelvis smoothly and cuts when the pelvis jumps more than 0.3 m in one frame (a reset, a clip that starts over). Default 0, as today in the other screens. Reviewed by a second agent: `npm run check` 116 ok, and with 0 it gives exactly the same as before.
 - `web/src/screens/home.js`, `landing.css`, `skeleton.js`:
-  - Cada plano dice qué tan rápido lo sigue la cámara.
-  - Policy muestra el robot entero, desde un poco arriba.
-  - Capture: la caminata empieza en el cuadro 0 con el video, girada para mirar a +x como el robot de pie. Se ve desde el lado que filmó el celular, y el robot y el esqueleto caminan hacia la derecha como el video.
-  - El esqueleto dibuja tenue el brazo estimado en vez de esconderlo.
-  - Del Gym a Policy no se reinicia el robot.
-  - El Gym mide 4 pantallas, una etapa por pantalla. Un ruedazo se frena en cada etapa hasta que el robot la muestra (la caída o el primer empujón, a los 2 s; máximo 2,5 s).
-  - La navbar pasa a vidrio oscuro con línea fina después del hero.
-- Probado en el navegador: tres ruedazos de 10 pasos se frenan en "No sirve", el robot se cae a 1,2 s y el siguiente gesto pasa a "Más o menos". La navbar sale sólida sobre el cierre y transparente arriba. Capture camina a la derecha de perfil, Policy muestra el robot entero. A 375 px no hay scroll lateral. `vite build` ok.
+  - Each shot says how fast the camera follows it.
+  - Policy shows the whole robot, from a little above.
+  - Capture: the walk starts at frame 0 with the video, rotated to face +x like the standing robot. It is seen from the side the phone filmed, and the robot and the skeleton walk to the right like the video.
+  - The skeleton draws the estimated arm faintly instead of hiding it.
+  - Going from Gym to Policy does not reset the robot.
+  - Gym is 4 screens tall, one stage per screen. A wheel flick stops at each stage until the robot shows it (the fall or the first push, at 2 s; at most 2.5 s).
+  - The navbar becomes dark glass with a thin line after the hero.
+- Tested in the browser: three wheel flicks of 10 steps stop at "Useless", the robot falls at 1.2 s and the next gesture moves to "So-so". The navbar comes out solid over the closing and transparent at the top. Capture walks to the right in profile, Policy shows the whole robot. At 375 px there is no horizontal scroll. `vite build` ok.
 
-### Qué no funcionó
+### What did not work
 
-- **`stand-v3`** (giro sumado al término "still", 10 M pasos desde v2, 16 min): sigue girando a −52°/s y se desplaza más (1 m contra 0,36 m). No se usa.
-- Nuestro brazo "estimado" (seguir la estimación de MediaPipe en vez de inventarlo) quedó descartado: Pastor shipeó su versión en `physics/` mientras tanto.
+- **`stand-v3`** (turning added to the "still" term, 10 M steps from v2, 16 min): it keeps turning at −52°/s and drifts more (1 m versus 0.36 m). Not used.
+- Our "estimated" arm (following MediaPipe's estimate instead of inventing it) was dropped: Pastor shipped his version in `physics/` in the meantime.
 
-### Sigue
+### Next
 
-- **`stand-v4`** entrenando en `../tridi-training` (rama `juan/training`): término propio para el giro (0,2; a 14°/s pierde la mitad) y otro para los pies quietos (0,1), 12 M pasos desde v2. Se acepta solo si gira menos de 5°/s y aguanta 4 de 4 empujones de 250 N; si no, se queda v2.
-- **Avisar a César:** el Gym vuelve a ir con el scroll (deshace `9a4a944`, con freno para que no se sienta trabado) y `skeleton.js` atenúa los brazos en vez de esconderlos (también en la galería).
-- **Avisar a Pastor:** `viewer.followTau` (opcional). La política de pie gira, y el entrenamiento `stand-v4` está en curso.
+- **`stand-v4`** training in `../tridi-training` (branch `juan/training`): its own term for turning (0.2; at 14°/s it loses half) and another for still feet (0.1), 12 M steps from v2. It is accepted only if it turns less than 5°/s and holds 4 of 4 pushes of 250 N; otherwise v2 stays.
+- **Tell César:** Gym follows the scroll again (undoes `9a4a944`, with a brake so it does not feel stuck) and `skeleton.js` dims the arms instead of hiding them (also in the gallery).
+- **Tell Pastor:** `viewer.followTau` (optional). The standing policy turns, and the `stand-v4` training is in progress.
 
-## Parte 4: la entrega (panel `#/entrega`)
+## Part 4: the delivery (panel `#/entrega`)
 
-Pedido de Juan: al terminar la demo, un panel donde se vea, se explore y se descargue lo que generó el entrenamiento. Es la prioridad #1 del análisis de pitch: pone "qué se entrega" frente al jurado.
+Juan's request: at the end of the demo, a panel where you can see, explore and download what the training generated. It is priority #1 of the pitch analysis: it puts "what gets delivered" in front of the jury.
 
-### Qué se hizo
+### What was done
 
-- Contrato (`0f47b73`, `c9a377f`, `96cd5a7`): sección "La entrega de un clip": `delivery.json` (resumen por mundo y por episodio, escalera de checkpoints, archivos con su peso), `replay.json` (cada episodio a 25 Hz, siempre con su última fila, fuerza de los pies como pico de cada tramo) y `GET /deliveries/{clip_id}/{nombre}`.
-- `training/deliver.py`: arma la carpeta. `data/deliveries/clip_2026-10-23_caminar-perfil_01/` es la entrega real de la caminata (2,4 MB, estática: va en el deploy y no depende de la Mac).
-- `data/server.py`: la cola de entrenamiento arma la entrega después del rollout; si falla, el entrenamiento queda `done` con nota. Solo sirve los nombres del contrato y nada hasta que exista `delivery.json`. `check_training` lo prueba.
-- `web/src/screens/delivery.js` (+ `.css`): repetición 3D del episodio elegido tal cual se grabó (`sim.puppet`, porque `playClip` apoyaría en el piso al robot caído), matriz 4 mundos × 8 episodios, 5 canales de telemetría sincronizados, escalera de checkpoints, descargas y guía de formatos. Tarjeta "La entrega" en el cierre de la landing; el texto de Policy ya dice lo que se entrega hoy.
-- Revisión por agentes: números recalculados desde `dataset.zip` (coinciden), endpoint probado contra rutas raras (404), prueba en navegador a 1440×900, 1280×720 y 375×812. 29 hallazgos, todos cerrados.
-- `training/watch.py`: monitor en vivo de un entrenamiento (`progress.csv`); redibuja la pantalla entera.
+- Contract (`0f47b73`, `c9a377f`, `96cd5a7`): section "The delivery of a clip": `delivery.json` (summary per world and per episode, checkpoint ladder, files with their size), `replay.json` (each episode at 25 Hz, always with its last row, feet force as the peak of each stretch) and `GET /deliveries/{clip_id}/{nombre}`.
+- `training/deliver.py`: builds the folder. `data/deliveries/clip_2026-10-23_caminar-perfil_01/` is the real delivery of the walk (2.4 MB, static: it goes in the deploy and does not depend on the Mac).
+- `data/server.py`: the training queue builds the delivery after the rollout; if it fails, the training stays `done` with a note. It only serves the contract's names and nothing until `delivery.json` exists. `check_training` tests it.
+- `web/src/screens/delivery.js` (+ `.css`): 3D replay of the chosen episode exactly as it was recorded (`sim.puppet`, because `playClip` would set the fallen robot on the floor), a 4 worlds × 8 episodes matrix, 5 synchronized telemetry channels, checkpoint ladder, downloads and a format guide. "The delivery" card at the landing's closing; the Policy text now says what gets delivered today.
+- Review by agents: numbers recomputed from `dataset.zip` (they match), endpoint tested against odd paths (404), browser test at 1440×900, 1280×720 and 375×812. 29 findings, all closed.
+- `training/watch.py`: live monitor of a training (`progress.csv`); redraws the whole screen.
 
-### Qué dicen los datos de la caminata (`g1-walk`, 20 M pasos)
+### What the walk data says (`g1-walk`, 20 M steps)
 
-| Mundo | Completos | De pie (media) |
+| World | Complete | Standing (mean) |
 | --- | --- | --- |
-| Plano | 0/8 | 4,1 s |
-| Piedras | 0/8 | 3,0 s |
-| Resbaloso | 0/8 | 1,6 s |
-| Viento | 0/8 | 0,8 s |
+| Flat | 0/8 | 4.1 s |
+| Stones | 0/8 | 3.0 s |
+| Slippery | 0/8 | 1.6 s |
+| Wind | 0/8 | 0.8 s |
 
-Sigue 3,54 s de 11,85 s. 24 de 32 episodios terminan por alejarse del recorrido, 8 por caída. Solo entrenó en piso plano. El panel lo muestra tal cual.
+It follows 3.54 s of 11.85 s. 24 of 32 episodes end by drifting away from the path, 8 by falling. It only trained on flat ground. The panel shows it as it is.
 
-### Política de pie: intentos de quitarle el giro
+### Standing policy: attempts to remove the turning
 
-| Corrida | Qué | Giro | Equilibrio |
+| Run | What | Turning | Balance |
 | --- | --- | --- | --- |
-| `g1-stand` (v2, 40 M) | la de hoy | −57°/s | 20 s, 4/4 empujones |
-| `stand-v3` (+10 M desde v2) | giro sumado a "still" (0,1) | −52°/s | — |
-| `stand-v4` (+12 M desde v2) | término "turn" 0,2 + "feet" 0,1 | −25°/s | — |
-| `stand-v5` (30 M desde cero, mismo premio) | | −0,9°/s | 4,6 s, 0/4 |
-| `stand-v6` (+16 M desde v5, detenida) | | | ~5 s, sin mejorar |
+| `g1-stand` (v2, 40 M) | today's | −57°/s | 20 s, 4/4 pushes |
+| `stand-v3` (+10 M from v2) | turning added to "still" (0.1) | −52°/s | — |
+| `stand-v4` (+12 M from v2) | "turn" term 0.2 + "feet" 0.1 | −25°/s | — |
+| `stand-v5` (30 M from scratch, same reward) | | −0.9°/s | 4.6 s, 0/4 |
+| `stand-v6` (+16 M from v5, stopped) | | | ~5 s, not improving |
 
-Conclusión: afinar desde v2 hereda el giro; desde cero con el premio nuevo no aprende a equilibrarse en 46 M pasos. Queda `g1-stand`. Sigue un análisis aparte.
+Conclusion: fine-tuning from v2 inherits the turning; from scratch with the new reward it does not learn to balance in 46 M steps. `g1-stand` stays. A separate analysis follows.
 
-## Parte 5: una postura quieta (`stand-v7`)
+## Part 5: a still stance (`stand-v7`)
 
-### Diagnóstico (medido)
+### Diagnosis (measured)
 
-- `g1-stand` gira porque el premio "quieto" solo mira la velocidad lineal de la pelvis: pivotar sobre un pie la deja en cero. Hasta 10 M pasos no giraba; entre 10 M y 20 M aprendió el pivote. Cada empujón lo recupera con una pirueta.
-- `stand-v5` sí se queda de pie sin empujones (a 10 M era la postura ideal: 0,7°/s, 9 cm, sin pisadas) pero muere en el primer empujón de 250 N: nunca aprendió a dar el paso porque se lo cobraba desde el paso 0. Dar el paso es física: 250 N mueven la pelvis a 0,7 m/s, fuera del pie; los tobillos del G1 (kp 20) son 5× más blandos que lo que exige equilibrarse parado.
-- Castigos `exp(-x²/σ)` saturados no tienen gradiente (por eso `v4` no soltó los pies). PPO sin entropía: la exploración se cierra sola.
+- `g1-stand` turns because the "still" reward only looks at the pelvis's linear velocity: pivoting on one foot leaves it at zero. Up to 10 M steps it did not turn; between 10 M and 20 M it learned the pivot. It recovers from each push with a pirouette.
+- `stand-v5` does stay standing without pushes (at 10 M it was the ideal stance: 0.7°/s, 9 cm, no steps) but dies at the first 250 N push: it never learned to take the step because it was charged for it from step 0. Taking the step is physics: 250 N move the pelvis at 0.7 m/s, outside the foot; the G1's ankles (kp 20) are 5× softer than what balancing in place requires.
+- Saturated `exp(-x²/σ)` penalties have no gradient (that is why `v4` did not let go of the feet). PPO without entropy: exploration closes on its own.
 
-### Qué se hizo
+### What was done
 
-- `training/evaluate.py`: además de segundos de pie y empujones, mide giro (°/s), desplazamiento (m), pisadas/s y brusquedad, para `.pt` y `.onnx`, con el desglose de qué lado del empujón falla.
-- `training/env.py` `Stance` + `ppo.py --reward/--push-every/--std/--seed`: castigo cuadrático al giro, castigo a los pies y premio por tenerlos apoyados solo cuando no hubo empujón en los últimos `calm_s`, suavidad configurable, total nunca bajo 0. Todo apagado por defecto: el premio base es idéntico bit a bit.
-- `training/watch.py`: monitor en vivo.
+- `training/evaluate.py`: besides seconds standing and pushes, it measures turning (°/s), displacement (m), steps/s and jerkiness, for `.pt` and `.onnx`, with the breakdown of which push side fails.
+- `training/env.py` `Stance` + `ppo.py --reward/--push-every/--std/--seed`: quadratic penalty on turning, penalty on the feet and reward for keeping them planted only when there was no push in the last `calm_s`, configurable smoothness, total never below 0. All off by default: the base reward is bit-for-bit identical.
+- `training/watch.py`: live monitor.
 
-### Resultados
+### Results
 
-| Política | Gira | Se va | Pisadas/s | Acción | Empujones 250 N |
+| Policy | Turns | Drifts | Steps/s | Action | 250 N pushes |
 | --- | --- | --- | --- | --- | --- |
-| `g1-stand` (hoy) | 55°/s | 0,36 m | 3,9 | 0,227 | 4/4 |
-| `stand-v5` @30 M | 1,0 | 0,54 | 0,3 | 0,217 | 0/4 |
-| `stand-v7b` @8 M (desde `g1-stand`, turn 0,3 feet 0,5 planted 0,1 rate 0,02, empujones 50–300 N cada 4–8 s, std 0,3) | 0,8 | 0,13 | 0,3 | 0,024 | 3,2/4 |
-| `stand-v7b` @12 M | 0,6 | 0,12 | 0,1 | 0,023 | 2,6/4 (adelante 1, izq 1, atrás 0,4, der 0,4) |
+| `g1-stand` (today) | 55°/s | 0.36 m | 3.9 | 0.227 | 4/4 |
+| `stand-v5` @30 M | 1.0 | 0.54 | 0.3 | 0.217 | 0/4 |
+| `stand-v7b` @8 M (from `g1-stand`, turn 0.3 feet 0.5 planted 0.1 rate 0.02, pushes 50–300 N every 4–8 s, std 0.3) | 0.8 | 0.13 | 0.3 | 0.024 | 3.2/4 |
+| `stand-v7b` @12 M | 0.6 | 0.12 | 0.1 | 0.023 | 2.6/4 (front 1, left 1, back 0.4, right 0.4) |
 
-La postura quieta está resuelta y 10× más suave. Falta la recuperación lateral sin pirueta. `stand-v7c` (en curso al cerrar): continúa `v7b` con empujones de 150–350 N y `calm_s=2`.
+The still stance is solved and 10× smoother. Sideways recovery without a pirouette is still missing. `stand-v7c` (in progress at close): continues `v7b` with pushes of 150–350 N and `calm_s=2`.
 
-### Sigue (comandos)
+### Next (commands)
 
 ```bash
-uv run --project training python -m training.evaluate training/runs/stand-v7c/step_*.pt   # acepta si gira < 5°/s, se va < 0,15 m y aguanta 4 de 4
-uv run --project training python -m training.export training/runs/stand-v7c/step_<N>.pt --id g1-stand --task stand   # reemplaza la política de hoy
-cd physics && npm run check    # y probar Empujar en la web
+uv run --project training python -m training.evaluate training/runs/stand-v7c/step_*.pt   # accept if it turns < 5°/s, drifts < 0.15 m and holds 4 of 4
+uv run --project training python -m training.export training/runs/stand-v7c/step_<N>.pt --id g1-stand --task stand   # replaces today's policy
+cd physics && npm run check    # and test Push on the web
 ```
 
-Si gana: `g1-stand` pasa a 58 M pasos; actualizar la escalera del Gym (`web/src/screens/home.js` GYM_STAGES), `web/src/policies.js`, la tabla de `training/README.md`, `training-curve.json` y el pitch. Si no pasa, queda `g1-stand` y lo demás ya está en `main`.
+If it wins: `g1-stand` goes to 58 M steps; update the Gym ladder (`web/src/screens/home.js` GYM_STAGES), `web/src/policies.js`, the table in `training/README.md`, `training-curve.json` and the pitch. If it does not pass, `g1-stand` stays and the rest is already on `main`.

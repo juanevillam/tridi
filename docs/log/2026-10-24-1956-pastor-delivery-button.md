@@ -1,57 +1,57 @@
 ---
-persona: Pastor
-rama: pastor/fisica
-sesion: 3310e0cf-2178-48c1-82df-2369fafc667d
-inicio: 2026-10-24 19:56
-estado: en curso
+person: Pastor
+branch: pastor/fisica
+session: 3310e0cf-2178-48c1-82df-2369fafc667d
+started: 2026-10-24 19:56
+status: in progress
 ---
 
-# Un botón de la landing a la entrega
+# A button from the landing to the delivery
 
-## Objetivo
+## Goal
 
-Que el capítulo "Tridi Policy" de la landing, que habla de la política entrenada y de los datos, lleve a la página donde se ven (`#/entrega`).
+The landing's "Tridi Policy" chapter, which talks about the trained policy and the data, should lead to the page where they are shown (`#/entrega`).
 
-## Qué se hizo
+## What was done
 
-- Rama sincronizada con `main` (rebase sin conflictos).
-- `web/src/screens/home.js` y `web/src/landing/landing.css` (carpeta de César y Juan): botón "Ver los datos entrenados →" bajo la nota del capítulo Policy, con el estilo de "Empújalo" (`btn btn-signal btn-small`) y `data-warm`, que precarga la pantalla de la entrega al pasar el mouse. En celular la nota se oculta pero el botón queda.
+- Branch synced with `main` (rebase without conflicts).
+- `web/src/screens/home.js` and `web/src/landing/landing.css` (César's and Juan's folder): button "Ver los datos entrenados →" ("See the trained data →") under the Policy chapter's note, with the "Empújalo" ("Push it") style (`btn btn-signal btn-small`) and `data-warm`, which preloads the delivery screen on mouse hover. On phone the note is hidden but the button stays.
 
-## Qué funcionó
+## What worked
 
-- En el navegador: el botón aparece en el capítulo Policy en escritorio y a 375 px (sin scroll horizontal), y abre `#/entrega` con la entrega de Caminar. `vite build` pasa.
+- In the browser: the button shows up in the Policy chapter on desktop and at 375 px (no horizontal scroll), and opens `#/entrega` with the Walk delivery. `vite build` passes.
 
-## Qué no funcionó
+## What did not work
 
-- Nada del botón. La consola muestra errores de CORS contra un túnel de `trycloudflare.com` que el gist del servidor de videos todavía publica y que ya no responde: es el servidor de videos, no este cambio.
+- Nothing about the button. The console shows CORS errors against a `trycloudflare.com` tunnel that the video server's gist still publishes and that no longer responds: that is the video server, not this change.
 
-## Sigue
+## Next
 
-- Avisar a César y Juan del botón en la landing.
-- Pendiente de la sesión anterior: el despliegue del servidor en Render (`data/Dockerfile` y `.dockerignore` sin commitear, sin probar).
+- Tell César and Juan about the button on the landing.
+- Pending from the previous session: the server deployment on Render (`data/Dockerfile` and `.dockerignore` not committed, not tested).
 
-## Parte 2: el botón también en la caja Entrenar
+## Part 2: the button also in the Train box
 
-- Pastor buscaba el botón en Simulaciones, no en la landing (lo vio por captura). `web/src/training.js` (de César): "Ver los datos entrenados →" en la caja "Entrenar al robot con este movimiento", bajo el botón de entrenar, visible aunque el servidor esté apagado. Abre `#/entrega` (la entrega de Caminar). El botón de la landing se queda.
-- Probado en local con un clip de cámara de prueba: aparece en la caja y abre la entrega. `vite build` pasa.
+- Pastor was looking for the button in Simulations, not on the landing (he saw it in a screenshot). `web/src/training.js` (César's): "Ver los datos entrenados →" in the "Entrenar al robot con este movimiento" ("Train the robot with this motion") box, under the train button, visible even when the server is off. It opens `#/entrega` (the Walk delivery). The landing button stays.
+- Tested locally with a test camera clip: it shows up in the box and opens the delivery. `vite build` passes.
 
-## Parte 3: el esqueleto sobre la persona en el video de la landing
+## Part 3: the skeleton over the person in the landing video
 
-- **Qué pasó:** Pastor notó que en Capture de la landing no hay tracking sobre la persona del video. Nunca lo hubo: desde `2c67918` (Juan) la landing muestra el video y, aparte, el esqueleto 3D. El dibujo sobre el video lo agregó César en Simulaciones (`114b22e`) y en el ejemplo de Subir (`59d8b8b`); en Simulaciones sigue funcionando.
-- **`web/src/video-overlay.js`** (de César): el dibujo se separa en `createPoseDrawing(video, canvas, { fit })`, que dibuja el cuadro más cercano del archivo de poses con el ajuste del video (`contain` o `cover`). `createVideoOverlay` (Simulaciones, Subir) lo usa igual que antes.
-- **Landing** (`screens/home.js`, `landing/landing.css`, de Juan y César): un canvas sobre el video de Capture dibuja `caminar.pose2d.json` con `cover`, en el mismo reloj que ya mueve video, esqueleto 3D y robot (`walk.t`), así también retrocede cuando el scroll sube.
+- **What happened:** Pastor noticed that in the landing's Capture there is no tracking over the person in the video. There never was: since `2c67918` (Juan) the landing shows the video and, separately, the 3D skeleton. The drawing over the video was added by César in Simulations (`114b22e`) and in the Upload example (`59d8b8b`); in Simulations it still works.
+- **`web/src/video-overlay.js`** (César's): the drawing is split out into `createPoseDrawing(video, canvas, { fit })`, which draws the nearest frame from the poses file with the video's fit (`contain` or `cover`). `createVideoOverlay` (Simulations, Upload) uses it the same as before.
+- **Landing** (`screens/home.js`, `landing/landing.css`, Juan's and César's): a canvas over the Capture video draws `caminar.pose2d.json` with `cover`, on the same clock that already moves the video, 3D skeleton and robot (`walk.t`), so it also goes backward when scrolling up.
 
-### Qué funcionó
+### What worked
 
-- En el navegador: escritorio y 375 px, el esqueleto queda sobre el cuerpo; al subir el scroll el video retrocede y el dibujo cambia con él; Simulaciones sigue dibujando sobre su video. Sin errores nuevos en la consola. `vite build` pasa.
+- In the browser: desktop and 375 px, the skeleton sits on the body; when scrolling up the video goes backward and the drawing changes with it; Simulations still draws over its video. No new errors in the console. `vite build` passes.
 
-### Sigue
+### Next
 
-- Avisar a Juan y César (landing y `video-overlay.js` son suyos).
+- Tell Juan and César (the landing and `video-overlay.js` are theirs).
 
-## Parte 4: los archivos de entrega al día
+## Part 4: the submission files up to date
 
-- `platanus-hack-project.jsonc` y `project-description.md` (pedido de Pastor) estaban llenos desde el viernes 22:52 (la validación pasaba), pero con la idea del primer día ("un robot simulado que aprende a moverse solo"). Ahora cuentan el producto actual con las palabras de la landing ("Robots que aprenden de un video"): captura → esqueleto 3D → G1 en MuJoCo → práctica con física → la política (ONNX) y los datos probados en 4 mundos; qué se puede probar en la web; y dónde estamos, con cifras medidas (de pie 20 s y 3,6 de 4 empujones de 250 N con 60 M pasos; la caminata sigue 3,5 s de 11,8 s) y lo que viene como plan.
-- Revisado contra lo que es verdad hoy: la imitación entrenó sin empujones, y la cámara del teléfono y el entrenamiento pasan por el servidor de videos; las frases lo dicen así. `scripts/check-submission.sh` pasa y el `.jsonc` es JSON válido sin comentarios.
-- Ojo: la tabla "Qué es verdad hoy y qué es plan" de `docs/pitch/pitch-producto.md` está atrasada (dice que la imitación no aprende y que la web no usa la cola); es de Ale.
-- **Segunda vuelta (pedido de Pastor):** `project-description.md` pasa a ser el texto del equipo (Capture, Gym, Policy; el problema; cómo lo construimos; dónde estamos; pruébalo), con 5 frases corregidas contra el repo: 60 M pasos sin los "73 minutos" (eran de la versión de 40 M); los cuatro ambientes son la prueba, no el entrenamiento; "listo para un robot real" pasa a "en ONNX; probarlo en un G1 real es lo que sigue"; "aguanta la mayoría de los empujones de 250 N" (3,6 de 4); "Ver el laboratorio" pasa a "Ver la entrega" (la portada ya no enlaza Simulaciones). La frase corta del `.jsonc`: "Convertimos un video común en data para robots humanoides."
+- `platanus-hack-project.jsonc` and `project-description.md` (Pastor's request) had been filled in since Friday 22:52 (validation passed), but with the first day's idea ("un robot simulado que aprende a moverse solo" / "a simulated robot that learns to move on its own"). Now they describe the current product with the landing's words ("Robots que aprenden de un video" / "Robots that learn from a video"): capture → 3D skeleton → G1 in MuJoCo → practice with physics → the policy (ONNX) and the data tested in 4 worlds; what can be tried on the web; and where we are, with measured figures (standing 20 s and 3.6 of 4 pushes of 250 N with 60 M steps; the walk lasts 3.5 s of 11.8 s) and what comes next as a plan.
+- Checked against what is true today: imitation trained without pushes, and the phone camera and training go through the video server; the sentences say so. `scripts/check-submission.sh` passes and the `.jsonc` is valid JSON without comments.
+- Heads up: the "Qué es verdad hoy y qué es plan" ("What is true today and what is plan") table in `docs/pitch/pitch-producto.md` is out of date (it says imitation does not learn and that the web does not use the queue); it is Ale's.
+- **Second pass (Pastor's request):** `project-description.md` becomes the team's text (Capture, Gym, Policy; the problem; how we built it; where we are; try it), with 5 sentences corrected against the repo: 60 M steps without the "73 minutes" (those were from the 40 M version); the four environments are the test, not the training; "listo para un robot real" ("ready for a real robot") becomes "en ONNX; probarlo en un G1 real es lo que sigue" ("in ONNX; testing it on a real G1 is what comes next"); "aguanta la mayoría de los empujones de 250 N" ("withstands most of the 250 N pushes") (3.6 of 4); "Ver el laboratorio" ("See the lab") becomes "Ver la entrega" ("See the delivery") (the home page no longer links to Simulations). The short sentence in the `.jsonc`: "Convertimos un video común en data para robots humanoides." ("We turn an ordinary video into data for humanoid robots.")
