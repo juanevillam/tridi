@@ -32,16 +32,16 @@ The code was born at Platanus Hack 26, in a **public** repo of the `platanus-hac
 
 ## Deploy
 
-The live demo comes from the public mirror `Torpass/tridi` (Pastor's account), which copies the hackathon repo. Options:
+The live demo (`tridi-alpha.vercel.app`) is served by Vercel from the `Torpass/tridi` mirror (Pastor's account), which `.github/workflows/mirror.yml` syncs from `main` on every push, without `yc/` or `docs/meetings/`. Options:
 
 - **Leave it as it is** while the application lasts: the demo keeps working and we touch nothing.
-- **Move the deploy to this private repo** once the product continues here: a Vercel project connected to `juanevillam/tridi` (or to a Tridi GitHub organization), with its own domain.
+- **Move the deploy to this repo** once the product continues here: a Vercel project connected to `juanevillam/tridi` (or to a Tridi GitHub organization), with its own domain.
 
-This repo has no mirror (`scripts/mirror.sh` was deleted), so nothing private reaches the public mirror.
+The mirror never carries `yc/` or `docs/meetings/`: the workflow refuses to push if either is present.
 
 ## Where the repo lives
 
-Today in Juan's personal account (`juanevillam/tridi`, private). Once the founders are defined, it is worth creating a **`tridi` GitHub organization** (if the name is free) and transferring it: `gh repo transfer` keeps history, issues and redirects.
+Today in Juan's personal account (`juanevillam/tridi`, public for now, by Juan's decision, while YC and Vercel X evaluate it; after their answers it is split into a public repo and a private one). Once the founders are defined, it is worth creating a **`tridi` GitHub organization** (if the name is free) and transferring it: `gh repo transfer` keeps history, issues and redirects.
 
 ## Visa (if we get in)
 

@@ -2,7 +2,7 @@
 
 Everything about the YC application, in one place. This is our first time applying. Agreed plan: **Winter 2027 now**, and in 2027 apply to every batch (Spring, Summer, Fall, Winter 2028) until we get in.
 
-> Private repo. Nothing in `yc/` goes to a public repo or to the deploy mirror (this repo has no mirror).
+> `juanevillam/tridi` is **public** for now (Juan's decision, Dec 8, 2026, while YC and Vercel X evaluate it), so this folder can be read. It never goes to the `Torpass/tridi` mirror that Vercel serves. Keep secrets out of it; after the answers the repo is split into a public one and a private one.
 
 ## Dates that matter (Winter 2027)
 
@@ -52,7 +52,7 @@ Before sending, open the real form: YC changes questions between batches. The on
 
 | Piece | Status |
 | --- | --- |
-| Private repo with all the hackathon code and its history | Done (Oct 27) |
+| Company repo with all the hackathon code and its history (`juanevillam/tridi`, public for now) | Done (Oct 27) |
 | Drafts of every answer | First version (Oct 27): needs team review and the TODOs |
 | Decide who the founders are, the CEO and the split | Done for W27: four, Pastor CEO, 25 % each. Today there are three (César left) |
 | Founder video | Done: [`applications/w27/video-script.md`](applications/w27/video-script.md) |
